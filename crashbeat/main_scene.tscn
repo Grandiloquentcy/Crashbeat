@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cgnobuef4gal2"]
+
+[ext_resource type="PackedScene" uid="uid://15og2tgtqi6g" path="res://objects/player.tscn" id="1_0f027"]
+[ext_resource type="Texture2D" uid="uid://ct7avqp1ghcy4" path="res://art/background.png" id="1_2c62f"]
+[ext_resource type="PackedScene" uid="uid://cijocgtdsuhx7" path="res://objects/wall.tscn" id="3_gyfs4"]
+
+[node name="MainScene" type="Node2D" unique_id=216436607]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=962830030]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="CanvasLayer" unique_id=649401920]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="CanvasLayer/ParallaxBackground" unique_id=1904718600]
+motion_scale = Vector2(0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/ParallaxBackground/ParallaxLayer" unique_id=992006979]
+position = Vector2(694.00006, 366.99994)
+scale = Vector2(0.73333347, 0.74444443)
+texture = ExtResource("1_2c62f")
+
+[node name="Player" parent="." unique_id=433887511 instance=ExtResource("1_0f027")]
+position = Vector2(821, 440)
+
+[node name="Wall" parent="." unique_id=1383604910 instance=ExtResource("3_gyfs4")]
+position = Vector2(1236, 576)
+
+[node name="Wall2" parent="." unique_id=1439246843 instance=ExtResource("3_gyfs4")]
+position = Vector2(408, 259)
+
+[node name="Wall3" parent="." unique_id=775580185 instance=ExtResource("3_gyfs4")]
+position = Vector2(207.00002, 604)
