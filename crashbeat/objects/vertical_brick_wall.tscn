@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cm1j2au5udws3"]
+
+[ext_resource type="Texture2D" uid="uid://nhicecxu86bj" path="res://art/Crashbeat_wall.png" id="1_pn3q8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0vtxm"]
+size = Vector2(165, 267)
+
+[node name="Vertical_brick_wall" type="StaticBody2D" unique_id=231692352]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1152585947]
+position = Vector2(72.5, 123.5)
+shape = SubResource("RectangleShape2D_0vtxm")
+
+[node name="CrashbeatWall" type="Sprite2D" parent="." unique_id=1605067605]
+position = Vector2(73, 122.5)
+scale = Vector2(0.25250837, 0.9330986)
+texture = ExtResource("1_pn3q8")

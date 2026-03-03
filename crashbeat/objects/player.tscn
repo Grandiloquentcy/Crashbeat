@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://1wehcclpek11" path="res://objects/sprite.tscn" id="2_uxov2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hqtel"]
-radius = 84.37
+radius = 84.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
 radius = 228.01
@@ -20,6 +20,8 @@ shape = SubResource("CircleShape2D_hqtel")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1891412216]
 
 [node name="HitBox" type="Area2D" parent="." unique_id=639609445]
+position = Vector2(1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=705880235]
+position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_onrkg")
