@@ -6,16 +6,9 @@
 
 [node name="MainScene" type="Node2D" unique_id=216436607]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=962830030]
-
-[node name="ParallaxBackground" type="ParallaxBackground" parent="CanvasLayer" unique_id=649401920]
-
-[node name="ParallaxLayer" type="ParallaxLayer" parent="CanvasLayer/ParallaxBackground" unique_id=1904718600]
-motion_scale = Vector2(0, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/ParallaxBackground/ParallaxLayer" unique_id=992006979]
-position = Vector2(694.00006, 366.99994)
-scale = Vector2(0.73333347, 0.74444443)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1277087719]
+position = Vector2(937, 478.00003)
+scale = Vector2(1.5229168, 2.0245368)
 texture = ExtResource("1_2c62f")
 
 [node name="Player" parent="." unique_id=433887511 instance=ExtResource("1_0f027")]
