@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dl16abkouusak"]
+
+[ext_resource type="Texture2D" uid="uid://dowca20bbnbhu" path="res://art/wall_spritesheet.png" id="1_r71v4"]
+
+[node name="Wall" type="Sprite2D" unique_id=1383604910]
+position = Vector2(-0.99998474, -6)
+scale = Vector2(4.6575, 4.5125)
+texture = ExtResource("1_r71v4")
+region_enabled = true
+region_rect = Rect2(15, 138, 50, 40)

@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://15og2tgtqi6g" path="res://objects/player.tscn" id="1_0f027"]
 [ext_resource type="Texture2D" uid="uid://ct7avqp1ghcy4" path="res://art/background.png" id="1_2c62f"]
+[ext_resource type="Script" uid="uid://bc063akmy48v3" path="res://objects/main_scene.gd" id="1_r2qrm"]
 [ext_resource type="PackedScene" uid="uid://d22ogwik5n52x" path="res://objects/brick_wall.tscn" id="3_gyfs4"]
 [ext_resource type="PackedScene" uid="uid://bbwgdak8x5k0a" path="res://objects/oak_tree.tscn" id="4_d5x1h"]
 
 [node name="MainScene" type="Node2D" unique_id=216436607]
+script = ExtResource("1_r2qrm")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=962830030]
 
