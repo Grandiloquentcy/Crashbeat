@@ -2,9 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://15og2tgtqi6g" path="res://objects/player.tscn" id="1_0f027"]
 [ext_resource type="Texture2D" uid="uid://ct7avqp1ghcy4" path="res://art/background.png" id="1_2c62f"]
+[ext_resource type="Script" uid="uid://b28f5yxfrccgt" path="res://main_scene.gd" id="1_8mm7a"]
 [ext_resource type="PackedScene" uid="uid://cijocgtdsuhx7" path="res://objects/wall.tscn" id="3_gyfs4"]
 
 [node name="MainScene" type="Node2D" unique_id=216436607]
+script = ExtResource("1_8mm7a")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1277087719]
 position = Vector2(937, 478.00003)

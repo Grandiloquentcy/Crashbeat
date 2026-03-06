@@ -15,6 +15,11 @@ run/main_scene="uid://cgnobuef4gal2"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://art/icon.svg"
 
+[autoload]
+
+AudioConductor="*uid://b3sdm1ube28b2"
+Signals="*uid://bg1v6oj7dwitr"
+
 [input]
 
 move_left={

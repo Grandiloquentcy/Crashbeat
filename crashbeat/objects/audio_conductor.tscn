@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b3sdm1ube28b2"]
+
+[ext_resource type="Script" uid="uid://cypuir1q3lg24" path="res://objects/music_player.gd" id="1_0mb5h"]
+[ext_resource type="Script" uid="uid://d2wxoutkhjscj" path="res://objects/audio_conductor.gd" id="1_rwb3n"]
+[ext_resource type="Script" uid="uid://b8wl1cbr3en7l" path="res://objects/metronome_player.gd" id="3_04n2h"]
+
+[node name="AudioConductor" type="Node2D" unique_id=1381017229]
+script = ExtResource("1_rwb3n")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=493598273]
+unique_name_in_owner = true
+script = ExtResource("1_0mb5h")
+
+[node name="MetronomePlayer" type="AudioStreamPlayer" parent="." unique_id=910241307]
+unique_name_in_owner = true
+script = ExtResource("3_04n2h")
