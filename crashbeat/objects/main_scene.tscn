@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cgnobuef4gal2"]
+
+[ext_resource type="PackedScene" uid="uid://15og2tgtqi6g" path="res://objects/player.tscn" id="1_0f027"]
+[ext_resource type="Texture2D" uid="uid://ct7avqp1ghcy4" path="res://art/background.png" id="1_2c62f"]
+[ext_resource type="PackedScene" uid="uid://d22ogwik5n52x" path="res://objects/brick_wall.tscn" id="3_gyfs4"]
+[ext_resource type="PackedScene" uid="uid://bbwgdak8x5k0a" path="res://objects/oak_tree.tscn" id="4_d5x1h"]
+
+[node name="MainScene" type="Node2D" unique_id=216436607]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=962830030]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="CanvasLayer" unique_id=649401920]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="CanvasLayer/ParallaxBackground" unique_id=1904718600]
+motion_scale = Vector2(0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/ParallaxBackground/ParallaxLayer" unique_id=992006979]
+position = Vector2(828.49994, 452.49997)
+scale = Vector2(0.8557291, 0.8175927)
+texture = ExtResource("1_2c62f")
+
+[node name="Player" parent="." unique_id=433887511 instance=ExtResource("1_0f027")]
+position = Vector2(821, 440)
+
+[node name="BrickWall" parent="." unique_id=1958399753 instance=ExtResource("3_gyfs4")]
+position = Vector2(294, 137)
+
+[node name="BrickWall2" parent="." unique_id=1202937666 instance=ExtResource("3_gyfs4")]
+position = Vector2(1183, 647)
+
+[node name="BrickWall3" parent="." unique_id=479318161 instance=ExtResource("3_gyfs4")]
+position = Vector2(398, 667)
+
+[node name="oak_tree" parent="." unique_id=832169725 instance=ExtResource("4_d5x1h")]
+position = Vector2(1218, 171)
+
+[node name="oak_tree2" parent="." unique_id=932496150 instance=ExtResource("4_d5x1h")]
+position = Vector2(625, 191)
+
+[node name="oak_tree3" parent="." unique_id=1277933356 instance=ExtResource("4_d5x1h")]
+position = Vector2(57, 420)

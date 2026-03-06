@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dw2enxfo1dixi"]
+
+[ext_resource type="Texture2D" uid="uid://bjksc1tticvjj" path="res://art/goog.png" id="1_votjl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_votjl"]
+radius = 144.08678
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w4ann"]
+radius = 459.0
+
+[node name="WanderEnemy" type="CharacterBody2D" unique_id=1651096695]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1383464975]
+texture = ExtResource("1_votjl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=713863992]
+shape = SubResource("CircleShape2D_votjl")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1373170190]
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1334534172]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1196179032]
+shape = SubResource("CircleShape2D_w4ann")

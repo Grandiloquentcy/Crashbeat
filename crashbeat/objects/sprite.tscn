@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://1wehcclpek11"]
 
-[ext_resource type="Texture2D" uid="uid://mw17umcvvkod" path="res://art/circle.png" id="1_mi0xi"]
+[ext_resource type="Texture2D" uid="uid://n4tba1njeop2" path="res://art/Crashbeat_character1.png" id="1_mi0xi"]
 
 [node name="Sprite" type="Node2D" unique_id=2127741965]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1643821007]
-scale = Vector2(0.37402344, 0.36816406)
+[node name="CrashbeatCharacter1" type="Sprite2D" parent="." unique_id=661025093]
+texture_filter = 1
+position = Vector2(3.8146973e-06, 1)
+scale = Vector2(5.7812505, 5.71875)
 texture = ExtResource("1_mi0xi")
