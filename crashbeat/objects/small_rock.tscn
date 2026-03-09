@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vjf3t5k1d7ms"]
 
-[ext_resource type="Texture2D" uid="uid://3vd0atfqf0yq" path="res://art/Crashbeat_small_rock.png" id="1_odfuv"]
+[ext_resource type="Texture2D" path="res://art/Crashbeat_small_rock.png" id="1_odfuv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_aju3q"]
 radius = 29.017237

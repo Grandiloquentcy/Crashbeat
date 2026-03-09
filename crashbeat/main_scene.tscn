@@ -3,12 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://15og2tgtqi6g" path="res://objects/player.tscn" id="1_0f027"]
 [ext_resource type="Texture2D" uid="uid://ct7avqp1ghcy4" path="res://art/background.png" id="1_2c62f"]
 [ext_resource type="PackedScene" uid="uid://d22ogwik5n52x" path="res://objects/brick_wall.tscn" id="3_7ycvg"]
-[ext_resource type="PackedScene" path="res://objects/small_rock.tscn" id="4_d5x1h"]
+[ext_resource type="PackedScene" uid="uid://vjf3t5k1d7ms" path="res://objects/small_rock.tscn" id="4_d5x1h"]
 [ext_resource type="PackedScene" uid="uid://bbwgdak8x5k0a" path="res://objects/oak_tree.tscn" id="4_wr18j"]
 [ext_resource type="PackedScene" uid="uid://cm1j2au5udws3" path="res://objects/vertical_brick_wall.tscn" id="5_qwutr"]
 [ext_resource type="PackedScene" uid="uid://fe13vmhpghih" path="res://objects/small_bones.tscn" id="6_671wp"]
 [ext_resource type="PackedScene" uid="uid://btxpaoxopg2uk" path="res://objects/river_tile.tscn" id="8_mo76n"]
 [ext_resource type="PackedScene" uid="uid://dkijw68qgkadj" path="res://objects/bridge.tscn" id="9_42l1d"]
+[ext_resource type="PackedScene" uid="uid://dw2enxfo1dixi" path="res://objects/wander_enemy.tscn" id="10_wr18j"]
 
 [sub_resource type="GDScript" id="GDScript_gyfs4"]
 script/source = "extends Node2D
@@ -17,6 +18,11 @@ func _ready():
 	AudioConductor.metronome_enabled = true
 	AudioConductor.play_music(preload(\"res://music/Creo - Dimension.mp3\"), 120.0)
 "
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_wr18j"]
+vertices = PackedVector2Array(2372.0234, 1550, -509.0078, 1550, -511.97656, -591.0469, 2376.9688, -605.9375)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-522, -601, 2387, -616, 2382, 1560, -519, 1560)])
 
 [node name="MainScene" type="Node2D" unique_id=216436607]
 script = SubResource("GDScript_gyfs4")
@@ -124,3 +130,15 @@ position = Vector2(-353, 1024)
 
 [node name="Small_rock4" parent="Ysort" unique_id=106633212 instance=ExtResource("4_d5x1h")]
 position = Vector2(-416, 276)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=617316484]
+navigation_polygon = SubResource("NavigationPolygon_wr18j")
+
+[node name="WanderEnemy" parent="." unique_id=1651096695 instance=ExtResource("10_wr18j")]
+position = Vector2(1537, 1035)
+
+[node name="WanderEnemy2" parent="." unique_id=2041717516 instance=ExtResource("10_wr18j")]
+position = Vector2(1704, -279)
+
+[node name="WanderEnemy3" parent="." unique_id=2008866526 instance=ExtResource("10_wr18j")]
+position = Vector2(-301, -10)

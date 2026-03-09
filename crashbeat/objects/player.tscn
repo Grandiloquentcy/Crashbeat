@@ -4,12 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://1wehcclpek11" path="res://objects/sprite.tscn" id="2_uxov2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hqtel"]
-radius = 84.0
+radius = 34.0147
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
 radius = 228.01
 
-[node name="Player" type="CharacterBody2D" unique_id=433887511]
+[node name="Player" type="CharacterBody2D" unique_id=433887511 groups=["player"]]
 script = ExtResource("1_ykyjo")
 
 [node name="Sprite" parent="." unique_id=2127741965 instance=ExtResource("2_uxov2")]
