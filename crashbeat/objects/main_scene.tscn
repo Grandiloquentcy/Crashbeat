@@ -17,7 +17,7 @@ script = ExtResource("1_r2qrm")
 motion_scale = Vector2(0, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/ParallaxBackground/ParallaxLayer" unique_id=992006979]
-position = Vector2(828.49994, 452.49997)
+position = Vector2(797, 456)
 scale = Vector2(0.8557291, 0.8175927)
 texture = ExtResource("1_2c62f")
 

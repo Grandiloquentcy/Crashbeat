@@ -3,7 +3,7 @@ extends CharacterBody2D
 #variables here for easy editing
 var speed: float = 60.0
 var chase_speed: float = 120.0
-var detection_radius: float = 200.0
+var detection_radius: float = 450.0
 var wander_radius: float = 120.0
 var wait_min: float = 1.0
 var wait_max: float = 3.0
