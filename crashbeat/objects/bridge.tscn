@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dkijw68qgkadj"]
+
+[ext_resource type="Texture2D" uid="uid://cwqc1h5o81bpt" path="res://art/bridge.png" id="1_an2wo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvmcf"]
+size = Vector2(388.5, 111.75)
+
+[node name="Bridge" type="StaticBody2D" unique_id=1131125970]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1153715105]
+position = Vector2(-3.25, 91.125)
+shape = SubResource("RectangleShape2D_jvmcf")
+
+[node name="Bridge" type="Sprite2D" parent="." unique_id=64952084]
+texture_filter = 1
+position = Vector2(-5, -59.98439)
+scale = Vector2(13.121095, 13.374023)
+texture = ExtResource("1_an2wo")
