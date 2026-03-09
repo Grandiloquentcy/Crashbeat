@@ -46,8 +46,15 @@ position = Vector2(2578, 686)
 [node name="ParallaxLayer" type="ParallaxLayer" parent="CanvasLayer/ParallaxBackground" unique_id=1904718600]
 motion_scale = Vector2(0, 0)
 
+<<<<<<< HEAD
 [node name="YsortObjects" type="Node2D" parent="." unique_id=2076071760]
 y_sort_enabled = true
+=======
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/ParallaxBackground/ParallaxLayer" unique_id=992006979]
+position = Vector2(797, 456)
+scale = Vector2(0.8557291, 0.8175927)
+texture = ExtResource("1_2c62f")
+>>>>>>> 8b7f487c23e28923d5938a32e26008c6bc87fffc
 
 [node name="oak_tree4" parent="YsortObjects" unique_id=726908555 instance=ExtResource("4_d5x1h")]
 position = Vector2(1823, 410)

@@ -15,7 +15,7 @@ var current_bpm: float: # stores bpm of current song
 		# happen in some other way (the answer is yes!) 
 		current_bpm = new_bpm
 		# calculates interval at which each beat should play based on bpm
-		beat_interval = 60 / current_bpm
+		beat_interval = 60.0 / current_bpm
 # counts running total of time elapsed every frame
 var frame_time_counter: float = 0.0
 

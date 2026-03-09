@@ -2,7 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://15og2tgtqi6g" path="res://objects/player.tscn" id="1_0f027"]
 [ext_resource type="Texture2D" uid="uid://ct7avqp1ghcy4" path="res://art/background.png" id="1_2c62f"]
-[ext_resource type="PackedScene" uid="uid://dl16abkouusak" path="res://objects/wall.tscn" id="3_gyfs4"]
+[ext_resource type="PackedScene" uid="uid://d22ogwik5n52x" path="res://objects/brick_wall.tscn" id="3_7ycvg"]
+[ext_resource type="PackedScene" path="res://objects/small_rock.tscn" id="4_d5x1h"]
+[ext_resource type="PackedScene" uid="uid://bbwgdak8x5k0a" path="res://objects/oak_tree.tscn" id="4_wr18j"]
+[ext_resource type="PackedScene" uid="uid://cm1j2au5udws3" path="res://objects/vertical_brick_wall.tscn" id="5_qwutr"]
+[ext_resource type="PackedScene" uid="uid://fe13vmhpghih" path="res://objects/small_bones.tscn" id="6_671wp"]
+[ext_resource type="PackedScene" uid="uid://btxpaoxopg2uk" path="res://objects/river_tile.tscn" id="8_mo76n"]
+[ext_resource type="PackedScene" uid="uid://dkijw68qgkadj" path="res://objects/bridge.tscn" id="9_42l1d"]
 
 [sub_resource type="GDScript" id="GDScript_gyfs4"]
 script/source = "extends Node2D
@@ -20,14 +26,101 @@ position = Vector2(937, 478.00003)
 scale = Vector2(1.5229168, 2.0245368)
 texture = ExtResource("1_2c62f")
 
-[node name="Player" parent="." unique_id=433887511 instance=ExtResource("1_0f027")]
+[node name="Bridge" parent="." unique_id=1131125970 instance=ExtResource("9_42l1d")]
+position = Vector2(39, 434)
+
+[node name="Ysort" type="Node2D" parent="." unique_id=808970311]
+y_sort_enabled = true
+
+[node name="Player" parent="Ysort" unique_id=433887511 instance=ExtResource("1_0f027")]
 position = Vector2(821, 440)
 
-[node name="Wall" parent="." unique_id=1383604910 instance=ExtResource("3_gyfs4")]
-position = Vector2(1236, 576)
+[node name="BrickWall" parent="Ysort" unique_id=878792049 instance=ExtResource("3_7ycvg")]
+position = Vector2(962, -111)
 
-[node name="Wall2" parent="." unique_id=1439246843 instance=ExtResource("3_gyfs4")]
-position = Vector2(408, 259)
+[node name="BrickWall2" parent="Ysort" unique_id=1363981377 instance=ExtResource("3_7ycvg")]
+position = Vector2(903, 934)
 
-[node name="Wall3" parent="." unique_id=775580185 instance=ExtResource("3_gyfs4")]
-position = Vector2(207.00002, 604)
+[node name="BrickWall3" parent="Ysort" unique_id=1363039987 instance=ExtResource("3_7ycvg")]
+position = Vector2(1375, -111)
+
+[node name="Vertical_brick_wall" parent="Ysort" unique_id=231692352 instance=ExtResource("5_qwutr")]
+position = Vector2(570, 848)
+
+[node name="Vertical_brick_wall2" parent="Ysort" unique_id=445503966 instance=ExtResource("5_qwutr")]
+position = Vector2(1585, -272)
+
+[node name="oak_tree" parent="Ysort" unique_id=726908555 instance=ExtResource("4_wr18j")]
+position = Vector2(1656, 781)
+
+[node name="oak_tree2" parent="Ysort" unique_id=467458806 instance=ExtResource("4_wr18j")]
+position = Vector2(1969, 0)
+
+[node name="oak_tree3" parent="Ysort" unique_id=1790355026 instance=ExtResource("4_wr18j")]
+position = Vector2(440, 864)
+
+[node name="oak_tree4" parent="Ysort" unique_id=1849267941 instance=ExtResource("4_wr18j")]
+position = Vector2(654, -201)
+
+[node name="oak_tree5" parent="Ysort" unique_id=1407754870 instance=ExtResource("4_wr18j")]
+position = Vector2(1151, 1261)
+
+[node name="oak_tree6" parent="Ysort" unique_id=2037415092 instance=ExtResource("4_wr18j")]
+position = Vector2(2045, 1203)
+
+[node name="oak_tree7" parent="Ysort" unique_id=1611569147 instance=ExtResource("4_wr18j")]
+position = Vector2(1460, 405)
+
+[node name="oak_tree8" parent="Ysort" unique_id=450992859 instance=ExtResource("4_wr18j")]
+position = Vector2(1209, -439)
+
+[node name="River_tile" parent="Ysort" unique_id=1715425578 instance=ExtResource("8_mo76n")]
+position = Vector2(35, 802)
+
+[node name="River_tile2" parent="Ysort" unique_id=1014321131 instance=ExtResource("8_mo76n")]
+position = Vector2(27, 1223)
+
+[node name="River_tile3" parent="Ysort" unique_id=1625750558 instance=ExtResource("8_mo76n")]
+position = Vector2(19, 1637)
+
+[node name="River_tile4" parent="Ysort" unique_id=508525646 instance=ExtResource("8_mo76n")]
+position = Vector2(27, -44)
+
+[node name="River_tile5" parent="Ysort" unique_id=1802644969 instance=ExtResource("8_mo76n")]
+position = Vector2(39, -464)
+
+[node name="oak_tree9" parent="Ysort" unique_id=1900931162 instance=ExtResource("4_wr18j")]
+position = Vector2(-328, -318)
+
+[node name="oak_tree10" parent="Ysort" unique_id=1392024637 instance=ExtResource("4_wr18j")]
+position = Vector2(-462, 175)
+
+[node name="oak_tree11" parent="Ysort" unique_id=112960337 instance=ExtResource("4_wr18j")]
+position = Vector2(-399, 919)
+
+[node name="oak_tree12" parent="Ysort" unique_id=820144233 instance=ExtResource("4_wr18j")]
+position = Vector2(2129, 690)
+
+[node name="Small_rock" parent="Ysort" unique_id=971203486 instance=ExtResource("4_d5x1h")]
+position = Vector2(132, 908)
+
+[node name="Small_rock2" parent="Ysort" unique_id=855768242 instance=ExtResource("4_d5x1h")]
+position = Vector2(471, 966)
+
+[node name="Small_rock3" parent="Ysort" unique_id=937246587 instance=ExtResource("4_d5x1h")]
+position = Vector2(1423, 515)
+
+[node name="Small_Bones" parent="Ysort" unique_id=1255846968 instance=ExtResource("6_671wp")]
+position = Vector2(1511, 486)
+
+[node name="Small_Bones2" parent="Ysort" unique_id=417579555 instance=ExtResource("6_671wp")]
+position = Vector2(395, 970)
+
+[node name="Small_Bones3" parent="Ysort" unique_id=1902945832 instance=ExtResource("6_671wp")]
+position = Vector2(1197, 1363)
+
+[node name="Small_Bones4" parent="Ysort" unique_id=1301593753 instance=ExtResource("6_671wp")]
+position = Vector2(-353, 1024)
+
+[node name="Small_rock4" parent="Ysort" unique_id=106633212 instance=ExtResource("4_d5x1h")]
+position = Vector2(-416, 276)
