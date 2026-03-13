@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bna63w7v7dvnx"]
 
-[ext_resource type="Script" uid="uid://cgdvmdw7lv17k" path="res://sniper_enemy.gd" id="1_e722a"]
+[ext_resource type="Script" uid="uid://cgdvmdw7lv17k" path="res://objects/sniper_enemy.gd" id="1_e722a"]
 [ext_resource type="Texture2D" uid="uid://mbnmk4xt8857" path="res://art/gabe.jpg" id="2_e722a"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_elphr"]

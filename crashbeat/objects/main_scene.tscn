@@ -5,12 +5,21 @@
 [ext_resource type="Script" uid="uid://bc063akmy48v3" path="res://objects/main_scene.gd" id="1_r2qrm"]
 [ext_resource type="PackedScene" uid="uid://d22ogwik5n52x" path="res://objects/brick_wall.tscn" id="3_gyfs4"]
 [ext_resource type="PackedScene" uid="uid://bbwgdak8x5k0a" path="res://objects/oak_tree.tscn" id="4_d5x1h"]
-[ext_resource type="PackedScene" path="res://objects/small_bones.tscn" id="6_a8md5"]
+[ext_resource type="PackedScene" uid="uid://fe13vmhpghih" path="res://objects/small_bones.tscn" id="6_a8md5"]
 [ext_resource type="PackedScene" uid="uid://cm1j2au5udws3" path="res://objects/vertical_brick_wall.tscn" id="7_co6oc"]
-[ext_resource type="PackedScene" path="res://objects/river_tile.tscn" id="8_kewpi"]
-[ext_resource type="PackedScene" path="res://objects/bridge.tscn" id="9_kwrl8"]
-[ext_resource type="PackedScene" path="res://objects/small_rock.tscn" id="10_kwrl8"]
+[ext_resource type="PackedScene" uid="uid://btxpaoxopg2uk" path="res://objects/river_tile.tscn" id="8_kewpi"]
+[ext_resource type="PackedScene" uid="uid://dkijw68qgkadj" path="res://objects/bridge.tscn" id="9_kwrl8"]
+[ext_resource type="PackedScene" uid="uid://vjf3t5k1d7ms" path="res://objects/small_rock.tscn" id="10_kwrl8"]
 [ext_resource type="Script" uid="uid://ho87d64t0s73" path="res://objects/attack_input_handler.gd" id="11_fyipr"]
+[ext_resource type="PackedScene" uid="uid://bna63w7v7dvnx" path="res://objects/sniper_enemy.tscn" id="12_1wv7f"]
+[ext_resource type="PackedScene" uid="uid://c18xhdmp2anat" path="res://objects/shotgun_enemy.tscn" id="13_7du5v"]
+[ext_resource type="PackedScene" uid="uid://cjjbcyhbhuinu" path="res://objects/charger_enemy.tscn" id="14_o88wm"]
+[ext_resource type="PackedScene" uid="uid://dw2enxfo1dixi" path="res://objects/wander_enemy.tscn" id="15_binmo"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_da54f"]
+vertices = PackedVector2Array(3495.961, 1735.9688, -4.109375, 1727.0234, -24.867188, -7.0078125, 3489.0313, -12.9765625)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-35, -17, 3499, -23, 3506, 1746, -14, 1737)])
 
 [node name="MainScene" type="Node2D" unique_id=216436607]
 script = ExtResource("1_r2qrm")
@@ -273,3 +282,39 @@ position = Vector2(166, 826)
 [node name="AttackInputHandler" type="Node" parent="." unique_id=1205671734]
 unique_name_in_owner = true
 script = ExtResource("11_fyipr")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=2074555176]
+navigation_polygon = SubResource("NavigationPolygon_da54f")
+
+[node name="sniper_enemy" parent="." unique_id=453600955 instance=ExtResource("12_1wv7f")]
+position = Vector2(2165, 1317)
+
+[node name="sniper_enemy2" parent="." unique_id=2010055982 instance=ExtResource("12_1wv7f")]
+position = Vector2(1757, 147)
+
+[node name="shotgun_enemy" parent="." unique_id=1749740251 instance=ExtResource("13_7du5v")]
+position = Vector2(897, 1243)
+
+[node name="shotgun_enemy2" parent="." unique_id=1181067987 instance=ExtResource("13_7du5v")]
+position = Vector2(3377, 292)
+
+[node name="shotgun_enemy3" parent="." unique_id=234812492 instance=ExtResource("13_7du5v")]
+position = Vector2(251, 373)
+
+[node name="ChargerEnemy" parent="." unique_id=1651096695 instance=ExtResource("14_o88wm")]
+position = Vector2(439, 839)
+
+[node name="ChargerEnemy2" parent="." unique_id=141836035 instance=ExtResource("14_o88wm")]
+position = Vector2(2093, 526)
+
+[node name="ChargerEnemy3" parent="." unique_id=1751518708 instance=ExtResource("14_o88wm")]
+position = Vector2(2980, 1634)
+
+[node name="WanderEnemy" parent="." unique_id=848086628 instance=ExtResource("15_binmo")]
+position = Vector2(1706, 1570)
+
+[node name="WanderEnemy2" parent="." unique_id=1068397047 instance=ExtResource("15_binmo")]
+position = Vector2(2265, 246)
+
+[node name="WanderEnemy3" parent="." unique_id=828710975 instance=ExtResource("15_binmo")]
+position = Vector2(2858, 974)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c18xhdmp2anat"]
 
-[ext_resource type="Script" uid="uid://wdwno24lp7nm" path="res://shotgun_enemy.gd" id="1_dhbqq"]
+[ext_resource type="Script" uid="uid://wdwno24lp7nm" path="res://objects/shotgun_enemy.gd" id="1_dhbqq"]
 [ext_resource type="Texture2D" uid="uid://cmwaoihdkbnm1" path="res://art/stupidcat.jpg" id="2_boh7f"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_elphr"]
