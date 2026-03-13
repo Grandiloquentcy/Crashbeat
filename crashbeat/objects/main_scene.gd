@@ -10,8 +10,9 @@ func _ready():
 	Signals.Attack_Success.connect(attack_success)
 	Signals.Attack_Failure.connect(attack_failure)
 	Signals.Clear_Feedback.connect(clear_feedback) # clear feedback text every beat
+	AudioConductor.play_music(preload("res://music/Creo - Dimension.mp3"), 115.0)
+	#await get_tree().create_timer(60.0/230.0-60.0/900.0).timeout
 	AudioConductor.metronome_enabled = true
-	AudioConductor.play_music(preload("res://music/Creo - Dimension.mp3"), 57.5)
 
 func attack_success(): # if user does attack on beat
 	var feedback_txt_inst = feedback_text.instantiate() # create instance of feedback text for user screen

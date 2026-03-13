@@ -7,7 +7,7 @@ extends Node
 
 # TODO: in future add different grading based on different closeness ranges (eg. perfect, great, etc.) 
 # we can then use that for different attack strengths
-const HIT_WINDOW: float = 250.0 # define amt of ms user has to be within beat to count as successful press
+const HIT_WINDOW: float = 100.0 # define amt of ms user has to be within beat to count as successful press
 
 # last_press_time will keep track of when attack key is pressed (in ms)
 var last_press_time: float = -999999.9 # set this to an arbitrary low value to make sure it is out of hit window after each new beat

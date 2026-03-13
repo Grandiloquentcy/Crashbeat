@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bna63w7v7dvnx"]
+
+[ext_resource type="Script" uid="uid://cgdvmdw7lv17k" path="res://sniper_enemy.gd" id="1_e722a"]
+[ext_resource type="Texture2D" uid="uid://mbnmk4xt8857" path="res://art/gabe.jpg" id="2_e722a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_elphr"]
+radius = 95.02105
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h3kr7"]
+radius = 671.6264
+
+[node name="sniper_enemy" type="CharacterBody2D" unique_id=453600955]
+script = ExtResource("1_e722a")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=43207688]
+position = Vector2(0.35348225, 1.2499981)
+scale = Vector2(0.4023354, 0.40233544)
+texture = ExtResource("2_e722a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2108218005]
+shape = SubResource("CircleShape2D_elphr")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=757180638]
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=149467028]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=2033907274]
+shape = SubResource("CircleShape2D_h3kr7")

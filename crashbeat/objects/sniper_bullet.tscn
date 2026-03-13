@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dobxys2yyb5fb"]
+
+[ext_resource type="Script" uid="uid://ibm0t7yurnuq" path="res://objects/sniper_bullet.gd" id="1_qmrxh"]
+[ext_resource type="Texture2D" uid="uid://dyp8rvjiyiubi" path="res://art/fastbullet.png" id="2_6a02s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e8b45"]
+size = Vector2(67, 16)
+
+[node name="SniperBullet" type="Area2D" unique_id=2092869682]
+script = ExtResource("1_qmrxh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1514044424]
+texture = ExtResource("2_6a02s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=294791069]
+position = Vector2(35.5, 0)
+shape = SubResource("RectangleShape2D_e8b45")
