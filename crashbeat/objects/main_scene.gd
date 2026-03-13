@@ -1,5 +1,33 @@
 extends Node2D
 
+@onready var feedback_text = preload("res://objects/feedback_text.tscn")
+@onready var canvas_layer = %CanvasLayer
+# note: to figure out how to position the hit/miss feedback text in the canvaslayer UI easily, I asked Claude and it gave me the idea to 
+# use a control node as a child of the CanvasLayer and set the position of the text to that anchor node's position
+@onready var feedback_text_anchor = %FeedbackTextAnchor
+
 func _ready():
+	Signals.Attack_Success.connect(attack_success)
+	Signals.Attack_Failure.connect(attack_failure)
+	Signals.Clear_Feedback.connect(clear_feedback) # clear feedback text every beat
 	AudioConductor.metronome_enabled = true
-	AudioConductor.play_music(preload("res://music/Creo - Dimension.mp3"), 120.0)
+	AudioConductor.play_music(preload("res://music/Creo - Dimension.mp3"), 57.5)
+
+func attack_success(): # if user does attack on beat
+	var feedback_txt_inst = feedback_text.instantiate() # create instance of feedback text for user screen
+	# as defined in feedback_text script, this node will be deleted on next beat pass
+	feedback_txt_inst.SetTextInfo("hit", "green")
+	canvas_layer.add_child(feedback_txt_inst) # add the feedback text node to user screen
+	feedback_txt_inst.position = feedback_text_anchor.position # set the position to feedback text anchor position on canvasLayer
+
+func attack_failure(): # if user fails to sync attack w/ beat
+	# same text display process as described in attack_success()
+	var feedback_txt_inst = feedback_text.instantiate()
+	feedback_txt_inst.SetTextInfo("miss", "red")
+	canvas_layer.add_child(feedback_txt_inst)
+	feedback_txt_inst.position = feedback_text_anchor.position
+	
+func clear_feedback(): # function to clear previous feedback text
+	for child in canvas_layer.get_children():
+		if child.scene_file_path == "res://objects/feedback_text.tscn":
+			child.queue_free()

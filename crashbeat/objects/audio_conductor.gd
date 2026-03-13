@@ -23,16 +23,16 @@ func _process(delta): # runs every visual frame of game. will use to keep track 
 	if metronome_enabled:
 		frame_time_counter += delta # add elapsed time from last frame
 		if frame_time_counter >= beat_interval: # detects when beat occurs based on frame time
-			beat_passed()
+			# var time_off = frame_time_counter - beat_interval 
+			# if we find that latency is too high, can pass in time off to adjust user input to signal. this causes some complexity issues though
+			beat_passed() 
 			frame_time_counter -= beat_interval # reset the running total of time elapsed for next comparison
 			# note the reason we avoid resetting it to 0 is so any time that is off will avoid carrying over into 
 			# the next beat; the carryover will adjust it back
 	
 # function to make metronome tick and emit beat signal
 func beat_passed():
-	Signals.Beat_Pass.emit() # we will use this later for rhythm-based combat features, 
-	# for now, we will not connect the signal to anything
-	# in order to connect it to a function later on, we can simply use Signals.Beat_Pass.connect(beat_pass)
+	Signals.Beat_Pass.emit() # signal that beat has occurred
 	
 	# play the tick sound
 	metronome_player.play_tick(preload("res://music/tick.wav"))
