@@ -1,12 +1,13 @@
 extends Node
 # export annotation makes key_name variable editable in inspector for easier modification
 # these variables define the attack keys we check whether the user is on beat for
-@export var attack_key_1: String = "q"
-@export var attack_key_2: String = "e"
-@export var attack_key_3: String = "r"
+@export var q_attack: String = "q"
+@export var e_attack: String = "e"
+@export var r_attack: String = "r"
+@export var left_attack: String = "left_click"
 
 # TODO: in future add different grading based on different closeness ranges (eg. perfect, great, etc.) 
-# we can then use that for different attack strengths
+# we can then use that for differewwwwnt attack strengths
 const HIT_WINDOW: float = 100.0 # define amt of ms user has to be within beat to count as successful press
 
 # last_press_time will keep track of when attack key is pressed (in ms)
@@ -24,7 +25,7 @@ func _ready():
 func _input(event): # I asked Claude how to keep time precisely, and it let me know I could use _input instead of _process together w/ Time.get_ticks_msec()
 	if already_pressed:
 		return # don't do anything on user presses anymore if they already pressed once this beat
-	if event.is_action_pressed(attack_key_1) or event.is_action_pressed(attack_key_2) or event.is_action_pressed(attack_key_3):
+	if event.is_action_pressed(q_attack) or event.is_action_pressed(e_attack) or event.is_action_pressed(r_attack) or event.is_action_pressed(left_attack):
 		var press_time = Time.get_ticks_msec() 
 		already_pressed = true # after input, set already_pressed to true to indicate user pressed once this beat
 		if abs(press_time - last_beat_time) <= HIT_WINDOW: # check if press still within hit window of previous beat
