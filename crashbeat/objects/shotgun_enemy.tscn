@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c18xhdmp2anat"]
+
+[ext_resource type="Script" uid="uid://wdwno24lp7nm" path="res://shotgun_enemy.gd" id="1_dhbqq"]
+[ext_resource type="Texture2D" uid="uid://cmwaoihdkbnm1" path="res://art/stupidcat.jpg" id="2_boh7f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_elphr"]
+radius = 95.02105
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h3kr7"]
+radius = 671.6264
+
+[node name="shotgun_enemy" type="CharacterBody2D" unique_id=453600955]
+script = ExtResource("1_dhbqq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=43207688]
+texture = ExtResource("2_boh7f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2108218005]
+shape = SubResource("CircleShape2D_elphr")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=757180638]
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=149467028]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=2033907274]
+shape = SubResource("CircleShape2D_h3kr7")

@@ -18,6 +18,7 @@ script = ExtResource("1_ykyjo")
 shape = SubResource("CircleShape2D_hqtel")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1891412216]
+zoom = Vector2(0.65, 0.65)
 
 [node name="HitBox" type="Area2D" parent="." unique_id=639609445]
 position = Vector2(1, 1)

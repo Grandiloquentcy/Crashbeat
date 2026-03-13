@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cjjbcyhbhuinu"]
+
+[ext_resource type="Script" uid="uid://b73gt86f4x158" path="res://objects/charger_enemy.gd" id="1_4k55b"]
+[ext_resource type="Texture2D" uid="uid://dk4tq2xuugcx2" path="res://art/angrycat.png" id="1_08n3g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_votjl"]
+radius = 55.226807
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w4ann"]
+radius = 459.0
+
+[node name="ChargerEnemy" type="CharacterBody2D" unique_id=1651096695]
+script = ExtResource("1_4k55b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1383464975]
+position = Vector2(0.24806702, 0.09375095)
+scale = Vector2(0.15559989, 0.15559986)
+texture = ExtResource("1_08n3g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=713863992]
+shape = SubResource("CircleShape2D_votjl")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1373170190]
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1334534172]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1196179032]
+shape = SubResource("CircleShape2D_w4ann")

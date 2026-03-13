@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://btxpaoxopg2uk" path="res://objects/river_tile.tscn" id="8_mo76n"]
 [ext_resource type="PackedScene" uid="uid://dkijw68qgkadj" path="res://objects/bridge.tscn" id="9_42l1d"]
 [ext_resource type="PackedScene" uid="uid://dw2enxfo1dixi" path="res://objects/wander_enemy.tscn" id="10_wr18j"]
+[ext_resource type="PackedScene" uid="uid://c18xhdmp2anat" path="res://objects/shotgun_enemy.tscn" id="11_qwutr"]
+[ext_resource type="PackedScene" uid="uid://bna63w7v7dvnx" path="res://objects/sniper_enemy.tscn" id="12_671wp"]
+[ext_resource type="PackedScene" uid="uid://cjjbcyhbhuinu" path="res://objects/charger_enemy.tscn" id="13_mo76n"]
 
 [sub_resource type="GDScript" id="GDScript_gyfs4"]
 script/source = "extends Node2D
@@ -142,3 +145,18 @@ position = Vector2(1704, -279)
 
 [node name="WanderEnemy3" parent="." unique_id=2008866526 instance=ExtResource("10_wr18j")]
 position = Vector2(-301, -10)
+
+[node name="shotgun_enemy" parent="." unique_id=453600955 instance=ExtResource("11_qwutr")]
+position = Vector2(368, 1172)
+
+[node name="sniper_enemy" parent="." unique_id=1895264218 instance=ExtResource("12_671wp")]
+position = Vector2(2144, 454)
+
+[node name="sniper_enemy2" parent="." unique_id=952475661 instance=ExtResource("12_671wp")]
+position = Vector2(305, -207)
+
+[node name="ChargerEnemy" parent="." unique_id=706273085 instance=ExtResource("13_mo76n")]
+position = Vector2(1312, 83)
+
+[node name="ChargerEnemy2" parent="." unique_id=1971525317 instance=ExtResource("13_mo76n")]
+position = Vector2(-331, 694)
