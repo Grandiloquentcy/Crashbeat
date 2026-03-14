@@ -9,7 +9,7 @@ radius = 95.02105
 [sub_resource type="CircleShape2D" id="CircleShape2D_h3kr7"]
 radius = 671.6264
 
-[node name="sniper_enemy" type="CharacterBody2D" unique_id=453600955]
+[node name="sniper_enemy" type="CharacterBody2D" groups=["enemies"] unique_id=453600955]
 script = ExtResource("1_e722a")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=43207688]

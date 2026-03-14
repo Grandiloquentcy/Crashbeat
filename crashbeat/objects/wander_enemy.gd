@@ -2,6 +2,11 @@ extends CharacterBody2D
 
 # recieved general help from claude sonnet throughout this process for debugging mostly
 # variables here for easy editing
+var max_health: float = 35.0
+var current_health: float = max_health
+var _is_dying: bool = false
+var _hit_tween: Tween
+
 var speed: float = 90.0
 var chase_speed: float = 180.0
 var detection_radius: float = 450.0
@@ -85,6 +90,31 @@ func _on_player_exited(body: Node2D) -> void:
 		pause_timer = 1.0
 		state = State.PAUSE # wompwomp
 		_set_alerted(false)
+
+func take_damage(amount: float) -> void:
+	if _is_dying:
+		return
+	current_health -= amount
+	_flash_hit()
+	if current_health <= 0:
+		_die()
+
+func _flash_hit() -> void:
+	if _hit_tween != null:
+		_hit_tween.kill()
+	_hit_tween = create_tween()
+	sprite.self_modulate = Color(1, 0.3, 0.3, 1)
+	_hit_tween.tween_property(sprite, "self_modulate", Color(1, 1, 1, 1), 0.2)
+
+func _die() -> void:
+	if _is_dying:
+		return
+	_is_dying = true
+	collision_layer = 0
+	collision_mask = 0
+	var tween = create_tween()
+	tween.tween_property(sprite, "modulate:a", 0.0, 0.5)
+	tween.tween_callback(queue_free)
 
 func _set_alerted(alerted: bool) -> void:
 	var shape = detection.get_node("CollisionShape2D").shape
