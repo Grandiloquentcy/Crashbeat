@@ -1,14 +1,27 @@
 extends Control
 
-const WORLD_MIN = Vector2(-35, -23)
-const WORLD_MAX = Vector2(3506, 1746)
-const WORLD_SIZE = WORLD_MAX - WORLD_MIN
+var world_min: Vector2
+var world_max: Vector2
+var world_size: Vector2
+
+func _ready() -> void:
+	var borders = get_tree().get_nodes_in_group("world_border")
+	if borders.size() > 0:
+		var rect: Rect2 = borders[0].world_rect
+		world_min = rect.position
+		world_max = rect.end
+		world_size = rect.size
+	else:
+		push_warning("Minimap: no node in group 'world_border' found, using fallback bounds")
+		world_min = Vector2(-35, -23)
+		world_max = Vector2(3506, 1746)
+		world_size = world_max - world_min
 
 func _process(_delta: float) -> void:
 	queue_redraw()
 
 func world_to_map(pos: Vector2) -> Vector2:
-	return (pos - WORLD_MIN) / WORLD_SIZE * size
+	return (pos - world_min) / world_size * size
 
 func _draw() -> void:
 	# Dark semi-transparent background
