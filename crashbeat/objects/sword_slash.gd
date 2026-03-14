@@ -17,7 +17,7 @@ func _ready():
 			rotation = clamp(rotation, -PI, -3*PI/4)
 	else:
 		rotation = clamp(rotation, -PI/4, PI/4) # prevents slash angle from becoming vertical
-	%AnimationPlayer.play("slash")
+	%AnimationPlayer.play("slash", -1, 2.0)
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void: # we want to delete slash animation from scene once slash completes
 	if anim_name == "slash":
@@ -25,7 +25,5 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void: # w
 
 func _on_enemy_detection_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"): # categorized all enemies into group (category) to distinguish them from other objects
-		print("hit enemy!")
-		# TODO for brandon: write functions for enemies taking damage (in enemy scripts).
-		# then, call that function here, passing in the damage variable to denote amt of damage dealt.
-		# You can also calculate knockback here and apply that to the enemy through another function.
+		if body.has_method("take_damage"):
+			body.take_damage(damage)

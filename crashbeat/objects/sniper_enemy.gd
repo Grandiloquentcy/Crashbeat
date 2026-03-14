@@ -1,6 +1,11 @@
 extends CharacterBody2D
 
 # variables
+var max_health: float = 55.0
+var current_health: float = max_health
+var _is_dying: bool = false
+var _hit_tween: Tween
+
 var speed: float = 60.0
 var detection_radius: float = 1000.0
 var wander_radius: float = 150.0
@@ -33,6 +38,8 @@ func _ready() -> void:
 	pause_timer = randf_range(wait_min, wait_max)
 
 func _physics_process(delta: float) -> void:
+	if _is_dying:
+		return
 	match state:
 		State.PAUSE:    _do_pause(delta)
 		State.WANDER:   _do_wander()
@@ -104,6 +111,31 @@ func _pick_new_wander_target() -> void:
 func _flip_sprite() -> void: # funny sprite flip
 	if abs(velocity.x) > 1.0:
 		sprite.flip_h = velocity.x < 0.0
+
+func take_damage(amount: float) -> void:
+	if _is_dying:
+		return
+	current_health -= amount
+	_flash_hit()
+	if current_health <= 0:
+		_die()
+
+func _flash_hit() -> void:
+	if _hit_tween != null:
+		_hit_tween.kill()
+	_hit_tween = create_tween()
+	sprite.self_modulate = Color(1, 0.3, 0.3, 1)
+	_hit_tween.tween_property(sprite, "self_modulate", Color(1, 1, 1, 1), 0.2)
+
+func _die() -> void:
+	if _is_dying:
+		return
+	_is_dying = true
+	collision_layer = 0
+	collision_mask = 0
+	var tween = create_tween()
+	tween.tween_property(sprite, "modulate:a", 0.0, 0.5)
+	tween.tween_callback(queue_free)
 
 func _on_player_entered(body: Node2D) -> void:
 	if body.is_in_group("player"): # double check if player is in range
