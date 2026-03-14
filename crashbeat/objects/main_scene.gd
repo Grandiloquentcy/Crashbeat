@@ -14,14 +14,14 @@ func _ready():
 	#await get_tree().create_timer(60.0/230.0-60.0/900.0).timeout
 	AudioConductor.metronome_enabled = true
 
-func attack_success(): # if user does attack on beat
+func attack_success(attack_key: String): # if user does attack on beat
 	var feedback_txt_inst = feedback_text.instantiate() # create instance of feedback text for user screen
 	# as defined in feedback_text script, this node will be deleted on next beat pass
 	feedback_txt_inst.SetTextInfo("hit", "green")
 	canvas_layer.add_child(feedback_txt_inst) # add the feedback text node to user screen
 	feedback_txt_inst.position = feedback_text_anchor.position # set the position to feedback text anchor position on canvasLayer
 
-func attack_failure(): # if user fails to sync attack w/ beat
+func attack_failure(attack_key: String): # if user fails to sync attack w/ beat
 	# same text display process as described in attack_success()
 	var feedback_txt_inst = feedback_text.instantiate()
 	feedback_txt_inst.SetTextInfo("miss", "red")
