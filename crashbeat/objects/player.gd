@@ -3,12 +3,19 @@ extends CharacterBody2D
 # stores speed of player
 const PLAYER_SPEED = 600
 
+var max_health: float = 100.0
+var current_health: float = 100.0
+var is_dead: bool = false
+var melee_cooldown: float = 0.0
+
 @onready var sword_slash = preload("res://objects/sword_slash.tscn")
 @onready var sprite = $Sprite/%CrashbeatCharacter1
 
 func _ready():
 	Signals.Attack_Success.connect(attack_success)
 	Signals.Attack_Failure.connect(attack_failure)
+	$MeleeDetector.body_entered.connect(_on_melee_detector_body_entered)
+	Signals.Player_Damaged.emit(current_health, max_health)
 
 func _physics_process(delta):
 	# get direction vector so we can move in desired direction
@@ -21,6 +28,7 @@ func _physics_process(delta):
 		sprite.flip_h = false
 	# move sprite at the given velocity (which is based on direction vector)
 	move_and_slide()
+	melee_cooldown = maxf(melee_cooldown - delta, 0.0)
 
 func attack_success(attack_key: String):
 	if attack_key == "left_click": # if this was slashing attack
@@ -37,3 +45,18 @@ func spawn_slash(damage: float):
 	add_child(slash) # add slash as child of player scene (easiest for position)
 	slash.position = Vector2(0, 0) # set slash to start at player's position. note it is offset already from center of node in sword_slash scene
 	# so it does not overlap with player
+
+func take_damage(amount: float) -> void:
+	if is_dead:
+		return
+	current_health -= amount
+	current_health = maxf(current_health, 0.0)
+	Signals.Player_Damaged.emit(current_health, max_health)
+	if current_health <= 0:
+		is_dead = true
+		Signals.Player_Died.emit()
+
+func _on_melee_detector_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemies") and body.get("melee_damage") != null and melee_cooldown <= 0:
+		take_damage(body.melee_damage)
+		melee_cooldown = 1.0

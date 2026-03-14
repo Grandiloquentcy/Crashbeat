@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://cjjbcyhbhuinu" path="res://objects/charger_enemy.tscn" id="14_o88wm"]
 [ext_resource type="PackedScene" uid="uid://dw2enxfo1dixi" path="res://objects/wander_enemy.tscn" id="15_binmo"]
 [ext_resource type="PackedScene" uid="uid://minimap_scene" path="res://objects/minimap.tscn" id="16_minimap"]
+[ext_resource type="PackedScene" uid="uid://health_bar_scene" path="res://objects/ui/health_bar.tscn" id="18_hbar"]
 [ext_resource type="Script" uid="uid://dworld_border" path="res://objects/world_border.gd" id="17_wborder"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_da54f"]
@@ -79,6 +80,9 @@ offset_left = 576.0
 offset_top = 583.0
 offset_right = 831.0
 offset_bottom = 719.0
+
+[node name="HealthBar" parent="CanvasLayer" instance=ExtResource("18_hbar")]
+position = Vector2(20, 20)
 
 [node name="Minimap" parent="CanvasLayer" instance=ExtResource("16_minimap")]
 

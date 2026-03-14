@@ -6,6 +6,7 @@ var current_health: float = max_health
 var _is_dying: bool = false
 var _hit_tween: Tween
 
+var melee_damage: float = 20.0
 var speed: float = 60.0
 var charge_speed: float = 750.0   # very fast charge
 var charge_duration: float = 1.0  # how long a charge lasts before ending automatically

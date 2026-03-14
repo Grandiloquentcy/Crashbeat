@@ -1,5 +1,7 @@
 extends Node2D
 
+const GameOverScene = preload("res://objects/ui/game_over.tscn")
+
 @onready var feedback_text = preload("res://objects/feedback_text.tscn")
 @onready var canvas_layer = %CanvasLayer
 # note: to figure out how to position the hit/miss feedback text in the canvaslayer UI easily, I asked Claude and it gave me the idea to 
@@ -10,6 +12,7 @@ func _ready():
 	Signals.Attack_Success.connect(attack_success)
 	Signals.Attack_Failure.connect(attack_failure)
 	Signals.Clear_Feedback.connect(clear_feedback) # clear feedback text every beat
+	Signals.Player_Died.connect(_on_player_died)
 	AudioConductor.play_music(preload("res://music/Creo - Dimension.mp3"), 115.0)
 	#await get_tree().create_timer(60.0/230.0-60.0/900.0).timeout
 	AudioConductor.metronome_enabled = true
@@ -32,3 +35,8 @@ func clear_feedback(): # function to clear previous feedback text
 	for child in canvas_layer.get_children():
 		if child.scene_file_path == "res://objects/feedback_text.tscn":
 			child.queue_free()
+
+func _on_player_died():
+	var game_over = GameOverScene.instantiate()
+	add_child(game_over)
+	get_tree().paused = true
