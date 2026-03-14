@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://c18xhdmp2anat" path="res://objects/shotgun_enemy.tscn" id="13_7du5v"]
 [ext_resource type="PackedScene" uid="uid://cjjbcyhbhuinu" path="res://objects/charger_enemy.tscn" id="14_o88wm"]
 [ext_resource type="PackedScene" uid="uid://dw2enxfo1dixi" path="res://objects/wander_enemy.tscn" id="15_binmo"]
+[ext_resource type="PackedScene" uid="uid://minimap_scene" path="res://objects/minimap.tscn" id="16_minimap"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_da54f"]
 vertices = PackedVector2Array(3495.961, 1735.9688, -4.109375, 1727.0234, -24.867188, -7.0078125, 3489.0313, -12.9765625)
@@ -65,6 +66,8 @@ offset_left = 576.0
 offset_top = 583.0
 offset_right = 831.0
 offset_bottom = 719.0
+
+[node name="Minimap" parent="CanvasLayer" instance=ExtResource("16_minimap")]
 
 [node name="YsortObjects" type="Node2D" parent="." unique_id=2076071760]
 y_sort_enabled = true
