@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://game_over_scene"]
+
+[ext_resource type="Script" path="res://objects/ui/game_over.gd" id="1_govr"]
+[ext_resource type="Texture2D" path="res://art/game_over_black.png" id="2_govr"]
+
+[node name="GameOver" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_govr")
+
+[node name="GameOverImage" type="TextureRect" parent="."]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+stretch_mode = 0
+texture = ExtResource("2_govr")

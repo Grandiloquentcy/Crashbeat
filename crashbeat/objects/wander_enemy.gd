@@ -7,6 +7,7 @@ var current_health: float = max_health
 var _is_dying: bool = false
 var _hit_tween: Tween
 
+var melee_damage: float = 10.0
 var speed: float = 90.0
 var chase_speed: float = 180.0
 var detection_radius: float = 450.0
