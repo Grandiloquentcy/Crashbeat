@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d1vsf6v0lvnw8"]
+
+[ext_resource type="Texture2D" uid="uid://2jm2rusqi15k" path="res://art/download (1).jpg" id="1_6ibjy"]
+[ext_resource type="Script" uid="uid://ch2n81hk6f5av" path="res://objects/basic_boss.gd" id="1_40pwt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_40pwt"]
+radius = 164.02744
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_41txv"]
+radius = 1015.8937
+
+[node name="BasicBoss" type="CharacterBody2D" unique_id=352006312 groups=["enemies"]]
+script = ExtResource("1_40pwt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=537821425]
+scale = Vector2(0.43808708, 0.43808708)
+texture = ExtResource("1_6ibjy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2047195011]
+shape = SubResource("CircleShape2D_40pwt")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=489000495]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1178881047]
+position = Vector2(-4, 0)
+shape = SubResource("CircleShape2D_41txv")

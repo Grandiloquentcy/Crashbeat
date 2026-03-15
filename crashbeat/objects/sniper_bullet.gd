@@ -1,6 +1,6 @@
 extends Area2D
 
-var speed: float = 1000.0
+var speed: float = 800.0
 var direction: Vector2 = Vector2.ZERO
 var lifetime: float = 2.0  # auto-delete after this many seconds
 

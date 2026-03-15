@@ -14,15 +14,12 @@
 [ext_resource type="PackedScene" uid="uid://bna63w7v7dvnx" path="res://objects/sniper_enemy.tscn" id="12_1wv7f"]
 [ext_resource type="PackedScene" uid="uid://c18xhdmp2anat" path="res://objects/shotgun_enemy.tscn" id="13_7du5v"]
 [ext_resource type="PackedScene" uid="uid://cjjbcyhbhuinu" path="res://objects/charger_enemy.tscn" id="14_o88wm"]
+[ext_resource type="PackedScene" uid="uid://d1vsf6v0lvnw8" path="res://objects/basic_boss.tscn" id="15_av0r6"]
 [ext_resource type="PackedScene" uid="uid://dw2enxfo1dixi" path="res://objects/wander_enemy.tscn" id="15_binmo"]
-[ext_resource type="PackedScene" uid="uid://minimap_scene" path="res://objects/minimap.tscn" id="16_minimap"]
-[ext_resource type="PackedScene" uid="uid://health_bar_scene" path="res://objects/ui/health_bar.tscn" id="18_hbar"]
-[ext_resource type="Script" uid="uid://dworld_border" path="res://objects/world_border.gd" id="17_wborder"]
-
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_da54f"]
-vertices = PackedVector2Array(3495.961, 1735.9688, -4.109375, 1727.0234, -24.867188, -7.0078125, 3489.0313, -12.9765625)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-35, -17, 3499, -23, 3506, 1746, -14, 1737)])
+[ext_resource type="PackedScene" path="res://objects/minimap.tscn" id="16_minimap"]
+[ext_resource type="Script" uid="uid://bvqeg3421d774" path="res://objects/world_border.gd" id="17_wborder"]
+[ext_resource type="PackedScene" path="res://objects/ui/health_bar.tscn" id="18_hbar"]
+[ext_resource type="FontFile" uid="uid://yk13clgllckl" path="res://fonts/Gugi-Regular.ttf" id="19_da54f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(3600, 50)
@@ -35,6 +32,11 @@ size = Vector2(50, 1750)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
 size = Vector2(50, 1750)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_da54f"]
+vertices = PackedVector2Array(3495.961, 1735.9688, -4.109375, 1727.0234, -24.867188, -7.0078125, 3489.0313, -12.9765625)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-35, -17, 3499, -23, 3506, 1746, -14, 1737)])
 
 [node name="MainScene" type="Node2D" unique_id=216436607]
 script = ExtResource("1_r2qrm")
@@ -81,10 +83,15 @@ offset_top = 583.0
 offset_right = 831.0
 offset_bottom = 719.0
 
-[node name="HealthBar" parent="CanvasLayer" instance=ExtResource("18_hbar")]
-position = Vector2(20, 20)
+[node name="HealthBar" parent="CanvasLayer" unique_id=707464975 instance=ExtResource("18_hbar")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 240.0
+offset_bottom = 48.0
 
-[node name="Minimap" parent="CanvasLayer" instance=ExtResource("16_minimap")]
+[node name="Minimap" parent="CanvasLayer" unique_id=2061688099 instance=ExtResource("16_minimap")]
 
 [node name="YsortObjects" type="Node2D" parent="." unique_id=2076071760]
 y_sort_enabled = true
@@ -206,17 +213,11 @@ position = Vector2(3026, 492)
 [node name="BrickWall13" parent="YsortObjects" unique_id=242287578 instance=ExtResource("3_gyfs4")]
 position = Vector2(3226, 848)
 
-[node name="BrickWall14" parent="YsortObjects" unique_id=1023360322 instance=ExtResource("3_gyfs4")]
-position = Vector2(3302, 1368)
-
 [node name="Vertical_brick_wall10" parent="YsortObjects" unique_id=302301118 instance=ExtResource("7_co6oc")]
 position = Vector2(3354, 764)
 
 [node name="Vertical_brick_wall11" parent="YsortObjects" unique_id=371887418 instance=ExtResource("7_co6oc")]
 position = Vector2(3362, 1028)
-
-[node name="oak_tree11" parent="YsortObjects" unique_id=1824940843 instance=ExtResource("4_d5x1h")]
-position = Vector2(2758, 1588)
 
 [node name="oak_tree12" parent="YsortObjects" unique_id=1337443670 instance=ExtResource("4_d5x1h")]
 position = Vector2(2456, 1064)
@@ -229,9 +230,6 @@ position = Vector2(3418, 644)
 
 [node name="oak_tree15" parent="YsortObjects" unique_id=1048323306 instance=ExtResource("4_d5x1h")]
 position = Vector2(2342, 40)
-
-[node name="oak_tree16" parent="YsortObjects" unique_id=2031652016 instance=ExtResource("4_d5x1h")]
-position = Vector2(3030, 1420)
 
 [node name="oak_tree17" parent="YsortObjects" unique_id=655311636 instance=ExtResource("4_d5x1h")]
 position = Vector2(3102, 948)
@@ -303,22 +301,22 @@ position = Vector2(166, 826)
 unique_name_in_owner = true
 script = ExtResource("11_fyipr")
 
-[node name="WorldBorder" type="StaticBody2D" parent="." groups=["world_border"]]
+[node name="WorldBorder" type="StaticBody2D" parent="." unique_id=337192948 groups=["world_border"]]
 script = ExtResource("17_wborder")
 
-[node name="WallTop" type="CollisionShape2D" parent="WorldBorder"]
+[node name="WallTop" type="CollisionShape2D" parent="WorldBorder" unique_id=1526301155]
 position = Vector2(1750, -25)
 shape = SubResource("RectangleShape2D_top")
 
-[node name="WallBottom" type="CollisionShape2D" parent="WorldBorder"]
+[node name="WallBottom" type="CollisionShape2D" parent="WorldBorder" unique_id=770827529]
 position = Vector2(1750, 1775)
 shape = SubResource("RectangleShape2D_bottom")
 
-[node name="WallLeft" type="CollisionShape2D" parent="WorldBorder"]
+[node name="WallLeft" type="CollisionShape2D" parent="WorldBorder" unique_id=1328996827]
 position = Vector2(-25, 875)
 shape = SubResource("RectangleShape2D_left")
 
-[node name="WallRight" type="CollisionShape2D" parent="WorldBorder"]
+[node name="WallRight" type="CollisionShape2D" parent="WorldBorder" unique_id=1009552528]
 position = Vector2(3525, 875)
 shape = SubResource("RectangleShape2D_right")
 
@@ -326,7 +324,7 @@ shape = SubResource("RectangleShape2D_right")
 navigation_polygon = SubResource("NavigationPolygon_da54f")
 
 [node name="sniper_enemy" parent="." unique_id=453600955 instance=ExtResource("12_1wv7f")]
-position = Vector2(2165, 1317)
+position = Vector2(270, 1571)
 
 [node name="sniper_enemy2" parent="." unique_id=2010055982 instance=ExtResource("12_1wv7f")]
 position = Vector2(1757, 147)
@@ -346,14 +344,16 @@ position = Vector2(439, 839)
 [node name="ChargerEnemy2" parent="." unique_id=141836035 instance=ExtResource("14_o88wm")]
 position = Vector2(2093, 526)
 
-[node name="ChargerEnemy3" parent="." unique_id=1751518708 instance=ExtResource("14_o88wm")]
-position = Vector2(2980, 1634)
-
 [node name="WanderEnemy" parent="." unique_id=848086628 instance=ExtResource("15_binmo")]
 position = Vector2(1706, 1570)
 
 [node name="WanderEnemy2" parent="." unique_id=1068397047 instance=ExtResource("15_binmo")]
-position = Vector2(2265, 246)
+position = Vector2(1242, 822)
 
-[node name="WanderEnemy3" parent="." unique_id=828710975 instance=ExtResource("15_binmo")]
-position = Vector2(2858, 974)
+[node name="Label" type="Label" parent="." unique_id=1192467600]
+offset_right = 659.0
+offset_bottom = 90.0
+theme_override_fonts/font = ExtResource("19_da54f")
+
+[node name="BasicBoss" parent="." unique_id=352006312 instance=ExtResource("15_av0r6")]
+position = Vector2(3246, 1510)
