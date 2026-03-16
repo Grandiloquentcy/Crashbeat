@@ -8,8 +8,14 @@ var current_health: float = 100.0
 var is_dead: bool = false
 var melee_cooldown: float = 0.0
 
+# weapon cooldowns
+var sword_cooldown: float = 0.5 # how long it takes before you can attack again w/ sword
+var spear_cooldown: float = 1.5 # how long it takes before you can attack again w/ spear
+var can_attack: bool = true
+
 @onready var sword_slash = preload("res://objects/sword_slash.tscn")
 @onready var sprite = $Sprite/%CrashbeatCharacter1
+@onready var spear_stab = preload("res://objects/spear_stab.tscn")
 
 func _ready():
 	Signals.Attack_Success.connect(attack_success)
@@ -33,18 +39,38 @@ func _physics_process(delta):
 func attack_success(attack_key: String):
 	if attack_key == "left_click": # if this was slashing attack
 		spawn_slash(10.0)
+	elif attack_key == "right_click":
+		spawn_spear(20.0)
 	# will add other attacks w/ other functionality later
 	
 func attack_failure(attack_key: String):
 	if attack_key == "left_click": # if this was slashing attack 
 		spawn_slash(5.0)
+	elif attack_key == "right_click":
+		spawn_spear(10.0)
 
 func spawn_slash(damage: float):
+	if not can_attack:
+		return
+	can_attack = false
 	var slash = sword_slash.instantiate()
 	slash.damage = damage # set amount of damage to be dealt by slash, if interacting w/ enemy
 	add_child(slash) # add slash as child of player scene (easiest for position)
 	slash.position = Vector2(0, 0) # set slash to start at player's position. note it is offset already from center of node in sword_slash scene
 	# so it does not overlap with player
+	await get_tree().create_timer(sword_cooldown).timeout # implement cooldown for sword
+	can_attack = true
+	
+func spawn_spear(damage: float):
+	if not can_attack:
+		return
+	can_attack = false
+	var spear = spear_stab.instantiate()
+	spear.damage = damage
+	add_child(spear)
+	spear.position = Vector2(0, 0)
+	await get_tree().create_timer(spear_cooldown).timeout
+	can_attack = true
 
 func take_damage(amount: float) -> void:
 	if is_dead:

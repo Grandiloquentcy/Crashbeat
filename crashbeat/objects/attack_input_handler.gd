@@ -4,6 +4,7 @@ extends Node
 @export var q_attack: String = "q"
 @export var e_attack: String = "e"
 @export var r_attack: String = "r"
+@export var right_attack: String = "right_click"
 @export var left_attack: String = "left_click"
 
 # TODO: in future add different grading based on different closeness ranges (eg. perfect, great, etc.) 
@@ -36,6 +37,8 @@ func _input(event): # I asked Claude how to keep time precisely, and it let me k
 		pressed_key = r_attack
 	elif event.is_action_pressed(left_attack):
 		pressed_key = left_attack
+	elif event.is_action_pressed(right_attack):
+		pressed_key = right_attack
 	else:
 		# if no attack key was pressed, we don't need to do any handling so we just escape this iteration
 		return
