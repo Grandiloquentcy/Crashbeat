@@ -186,6 +186,7 @@ shape = SubResource("RectangleShape2D_68dqk")
 [node name="Spear" type="Sprite2D" parent="." unique_id=1013800825]
 unique_name_in_owner = true
 visible = false
+z_index = 1
 position = Vector2(-5.0000076, -126)
 rotation = 0.7853982
 scale = Vector2(4.2120223, 4.252725)
