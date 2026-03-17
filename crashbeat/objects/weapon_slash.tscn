@@ -187,6 +187,6 @@ unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_yxgps")
 
 [connection signal="animation_finished" from="Slash/SwordAnimation" to="." method="_on_sword_animation_animation_finished"]
-[connection signal="body_entered" from="SwordHitbox" to="." method="_on_enemy_detection_hitbox_body_entered"]
+[connection signal="body_entered" from="SwordHitbox" to="." method="_on_sword_hitbox_body_entered"]
 [connection signal="body_entered" from="Spear/SpearHitbox" to="." method="_on_spear_hitbox_body_entered"]
 [connection signal="animation_finished" from="Spear/SpearAnimation" to="." method="_on_spear_animation_animation_finished"]
