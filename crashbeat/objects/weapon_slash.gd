@@ -36,7 +36,7 @@ func _ready():
 		%Spear.visible = true
 		%SpearAnimation.play("spear", -1, 2.0)
 
-func _on_sword_animation_animation_finished(anim_name: StringName) -> void: # we want to delete slash animation from scene once slash completes
+func _on_animation_player_animation_finished(anim_name: StringName) -> void: # we want to delete slash animation from scene once slash completes
 	if anim_name == "slash":
 		queue_free()
 
@@ -44,7 +44,7 @@ func _on_spear_animation_animation_finished(anim_name: StringName) -> void:
 		if anim_name == "spear":
 			queue_free()
 
-func _on_sword_hitbox_body_entered(body: Node2D) -> void:
+func _on_enemy_detection_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"): # categorized all enemies into group (category) to distinguish them from other objects
 		if body.has_method("take_damage"):
 			body.take_damage(damage)

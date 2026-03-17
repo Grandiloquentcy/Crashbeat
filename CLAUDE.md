@@ -17,7 +17,10 @@ Rhythm-based top-down action game built in **Godot 4.6** (Forward Plus renderer,
   - `Attack_Success(attack_key: String)` — attack landed on beat
   - `Attack_Failure(attack_key: String)` — attack missed beat
   - `Clear_Feedback()` — clear on-screen hit/miss text
+  - `Player_Damaged(current_health, max_health)` — emitted when player takes damage
+  - `Player_Died()` — emitted when player HP reaches 0
 - **`AudioConductor`** (`audio_conductor.gd`) — tracks BPM, fires `Signals.Beat_Pass` every beat interval using `_process` + frame time accumulation. Drives `MusicPlayer` and `MetronomePlayer` child nodes.
+- **`CutsceneManager`** (`systems/cutscene_manager.gd`) — handles boss intro cutscene: pans camera to boss, plays `boss_intro_ui.tscn` card, then pans back and calls `boss.start_fighting()`
 
 ### Scene Structure (`main_scene.tscn`)
 ```
@@ -47,9 +50,14 @@ Taken from `NavigationPolygon` in `main_scene.tscn`:
 ### Player (`player.gd`)
 - `CharacterBody2D`, speed 600, WASD movement
 - In group `"player"` — use this to find it: `get_tree().get_nodes_in_group("player")`
-- On `Attack_Success("left_click")` → spawns `sword_slash.tscn` as child with damage 10.0
-- On `Attack_Failure("left_click")` → spawns slash with damage 5.0
-- `Camera2D` (zoom 0.65) is a child of the Player
+- **Attacks** use `weapon_slash.tscn` (renamed from `sword_slash.tscn`) with a `slash_type` param:
+  - `Attack_Success("left_click")` → `slash_type = "short"`, damage 15.0
+  - `Attack_Failure("left_click")` → `slash_type = "short"`, damage 5.0
+  - `Attack_Success("right_click")` → `slash_type = "long"` (spear), damage 20.0
+  - `Attack_Failure("right_click")` → `slash_type = "long"`, damage 5.0
+- **Dash** (`attack_key = "dash"`): on-beat dash grants invincibility frames (yellow tint); off-beat dash has no iframes
+- `Camera2D` (zoom 0.65) is a child of the Player — `CutsceneManager` temporarily reparents it during boss cutscene
+- Has `MeleeDetector` Area2D — takes damage from enemies with `melee_damage` property (1s cooldown)
 
 ### Enemy Types
 All enemies are `CharacterBody2D`, in group `"enemies"`, use `NavigationAgent2D` for pathfinding.
@@ -60,12 +68,17 @@ All enemies are `CharacterBody2D`, in group `"enemies"`, use `NavigationAgent2D`
 | Sniper | `sniper_enemy.gd` | WANDER, PAUSE, WINDUP, SHOOTING | 60 | 1000 |
 | Shotgun | `shotgun_enemy.gd` | WANDER, PAUSE, WINDUP, SHOOTING | 60 | 600 |
 | Charger | `charger_enemy.gd` | WANDER, PAUSE, WINDUP, CHARGING, RECOVERING | 60 / 750 charge | 600 |
+| **Boss** | `basic_boss.gd` | IDLE, ATTACKING, COOLDOWN | stationary | 600 (triggers cutscene) |
+
+**Boss** (`basic_boss.gd/tscn`): 300 HP, 4 attack patterns (ring, shotgun, barrage, scatter). Activates once when player enters detection radius — triggers `CutsceneManager.trigger_boss_cutscene()`. Needs a `ui` reference set by `CutsceneManager` to update its healthbar. Call `take_damage(amount)` to damage it.
 
 ### UI / HUD
 - Lives on `CanvasLayer` in `main_scene.tscn`
 - `FeedbackTextAnchor` (Control node, `unique_name_in_owner = true`) is used as a position anchor — feedback text instances are placed at its `.position`
 - `main_scene.gd` references the CanvasLayer and anchor with `%CanvasLayer` / `%FeedbackTextAnchor`
 - New HUD elements should be added as children of `CanvasLayer`
+- **`boss_intro_ui.tscn`** (`ui/boss_intro_ui.gd`) — boss cutscene card + persistent healthbar; managed by `CutsceneManager`. Has `play()` (async, shows intro card), `show_healthbar(name)`, `update_health(current, max)`, and `hide_healthbar()`
+- **`rhythm_bar.tscn`** (`objects/ui/`) — rhythm/beat UI element (in progress)
 
 ## Workflow — REQUIRED for Build Tasks
 
@@ -85,14 +98,20 @@ The pipeline steps are:
 ## Conventions
 - Groups are the standard way to find dynamic objects: `"player"`, `"enemies"`
 - Signals autoload (`Signals`) is used for all cross-system events — don't use direct node references for communication between unrelated systems
-- Attack keys are string names matching Godot InputMap actions: `"q"`, `"e"`, `"r"`, `"left_click"`
+- Attack keys are string names matching Godot InputMap actions: `"q"`, `"e"`, `"r"`, `"left_click"`, `"right_click"`, `"dash"`
 - Enemy sprites are scaled to 0.375x in their scenes
 - `unique_name_in_owner = true` + `%NodeName` syntax used for important scene-wide node references
+- Weapon scenes use `weapon_slash.tscn` with `slash_type` property (`"short"` = sword, `"long"` = spear)
+- Fonts available in `crashbeat/fonts/`: Asimovian, Audiowide, Gugi, ZenDots
 
 ## Current State (as of March 2026)
 - Slash attack (left click) fully implemented with hit/miss beat detection
+- Spear attack (right click) implemented — uses `weapon_slash.tscn` with `slash_type = "long"`
+- Dash mechanic implemented — on-beat dash grants invincibility frames
+- Player health system implemented (`take_damage`, `Player_Damaged`/`Player_Died` signals)
 - 4 enemy types placed in world, AI working
-- No player health / death system yet
-- No enemy health / death system yet
+- Boss (`basic_boss`) implemented with cutscene intro and 4 attack patterns
+- `CutsceneManager` autoload implemented
 - Minimap: not yet implemented (in progress)
+- Rhythm bar (`rhythm_bar.tscn`): in progress
 - Q, E, R attack keys recognized but have no attack behavior yet

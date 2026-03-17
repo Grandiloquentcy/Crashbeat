@@ -31,13 +31,15 @@ func trigger_boss_cutscene(boss: Node) -> void:
 	# play the cutscene card
 	ui_instance = ui_preload.instantiate()
 	get_tree().root.add_child(ui_instance)
-	await ui_instance.play()
 
-	# hand ui reference to boss so it can update the healthbar
+	# hand ui reference to boss before play so damage during cutscene updates the bar
 	boss.ui = ui_instance
 
-	# show healthbar now that cutscene card is gone
+	await ui_instance.play()
+
+	# show healthbar now that cutscene card is gone, then sync bar to actual current hp
 	ui_instance.show_healthbar("THE SCRUNGLY BUNGLY")
+	ui_instance.update_health(boss.current_health, boss.max_health)
 
 	# pan back to player
 	var tween2 = create_tween()

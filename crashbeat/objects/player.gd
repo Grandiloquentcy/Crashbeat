@@ -2,8 +2,8 @@ extends CharacterBody2D
 
 const PLAYER_SPEED = 600
 
-var max_health: float = 100.0
-var current_health: float = 100.0
+var max_health: float = 200.0
+var current_health: float = 200.0
 var is_dead: bool = false
 var melee_cooldown: float = 0.0
 
