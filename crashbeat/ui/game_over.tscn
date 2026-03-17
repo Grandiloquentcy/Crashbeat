@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://game_over_scene"]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://objects/ui/game_over.gd" id="1_govr"]
-[ext_resource type="Texture2D" path="res://art/game_over_black.png" id="2_govr"]
+[ext_resource type="Script" uid="uid://cphqivuwpc6bs" path="res://ui/game_over.gd" id="1_govr"]
+[ext_resource type="Texture2D" uid="uid://d0xq7p68jidd3" path="res://art/game_over_black.png" id="2_govr"]
 
 [node name="GameOver" type="CanvasLayer"]
 layer = 10

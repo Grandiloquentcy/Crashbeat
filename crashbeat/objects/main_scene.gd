@@ -1,6 +1,6 @@
 extends Node2D
 
-const GameOverScene = preload("res://objects/ui/game_over.tscn")
+const GameOverScene = preload("res://ui/game_over.tscn")
 
 @onready var feedback_text = preload("res://objects/feedback_text.tscn")
 @onready var canvas_layer = %CanvasLayer

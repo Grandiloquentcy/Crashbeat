@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://dw2enxfo1dixi" path="res://objects/wander_enemy.tscn" id="15_binmo"]
 [ext_resource type="PackedScene" path="res://objects/minimap.tscn" id="16_minimap"]
 [ext_resource type="Script" uid="uid://bvqeg3421d774" path="res://objects/world_border.gd" id="17_wborder"]
-[ext_resource type="PackedScene" path="res://objects/ui/health_bar.tscn" id="18_hbar"]
+[ext_resource type="PackedScene" path="res://ui/health_bar.tscn" id="18_hbar"]
 [ext_resource type="FontFile" uid="uid://yk13clgllckl" path="res://fonts/Gugi-Regular.ttf" id="19_da54f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]

@@ -4,7 +4,7 @@ extends Node2D
 @onready var music_player = %MusicPlayer
 @onready var metronome_player = %MetronomePlayer
 
-# will keep track of whether we want to use the metronome (rhythm fighting) 
+# will keep track of whdether we want to use the metronome (rhythm fighting) 
 # or we want to play music by itself (main menu)
 var metronome_enabled: bool = false
 var beat_interval: float
