@@ -55,7 +55,8 @@ func _input(event):  # I asked Claude how to keep time precisely, and it let me 
 	if abs(press_time - last_beat_time) <= HIT_WINDOW:  # check if press still within hit window of previous beat
 		Signals.Clear_Feedback.emit()
 		Signals.Attack_Success.emit(pressed_key)
-		last_press_time = -999999.9  # beat pass will now ignore the press once the next beat happens
+		pressed_key = "" # reset pressed key so doesn't carry over during cooldown of one weapon
+		last_press_time = -999999.9 # beat pass will now ignore the press once the next beat happens
 	else:
 		last_press_time = press_time  # set up the press for the next beat if within window
 
@@ -70,4 +71,5 @@ func beat_pass():
 		Signals.Attack_Success.emit(pressed_key)
 	else:  # user pressed key off beat
 		Signals.Attack_Failure.emit(pressed_key)
-	last_press_time = -999999.9  # reset last_press_time again so same attack press doesn't count for next beat
+	last_press_time = -999999.9 # reset last_press_time again so same attack press doesn't count for next beat
+	pressed_key = "" # reset pressed key so doesn't carry over during cooldown of one weapon

@@ -8,8 +8,8 @@ var is_dead: bool = false
 var melee_cooldown: float = 0.0
 
 # weapon cooldowns
-var sword_cooldown: float = 0.5   # how long it takes before you can attack again w/ sword
-var spear_cooldown: float = 1.5   # how long it takes before you can attack again w/ spear
+var sword_cooldown: float = 1.0 # how long it takes before you can attack again w/ sword
+var spear_cooldown: float = 1.5 # how long it takes before you can attack again w/ spear
 var can_attack: bool = true
 
 # dash settings
@@ -24,9 +24,8 @@ var dash_timer: float = 0.0       # counts down during dash
 var dash_cooldown_timer: float = 0.0  # counts down between dashes
 var dash_direction: Vector2 = Vector2.ZERO
 
-@onready var sword_slash = preload("res://objects/sword_slash.tscn")
+@onready var weapon_slash = preload("res://objects/weapon_slash.tscn")
 @onready var sprite = $Sprite/%CrashbeatCharacter1
-@onready var spear_stab = preload("res://objects/spear_stab.tscn")
 
 func _ready():
 	Signals.Attack_Success.connect(attack_success)
@@ -82,40 +81,45 @@ func _stop_invincibility() -> void:
 
 func attack_success(attack_key: String):
 	if attack_key == "left_click":
-		spawn_slash(10.0)
+		spawn_slash(15.0,true)
 	elif attack_key == "right_click":
-		spawn_spear(20.0)
+		spawn_spear(20.0, true)
 	elif attack_key == "dash":        # match the action name in Input Map
 		_try_dash(true)
 
 func attack_failure(attack_key: String):
-	if attack_key == "left_click":
-		spawn_slash(5.0)
+	if attack_key == "left_click": # if this was slashing attack
+		spawn_slash(5.0, false)
 	elif attack_key == "right_click":
-		spawn_spear(10.0)
+		spawn_spear(5.0, false)
+	# will add other attacks w/ other functionality later
 	elif attack_key == "dash":        # match the action name in Input Map
 		_try_dash(false)
 
-func spawn_slash(damage: float):
+func spawn_slash(damage: float, on_beat: bool):
 	if not can_attack:
 		return
 	can_attack = false
-	var slash = sword_slash.instantiate()
+	var slash = weapon_slash.instantiate()
+	slash.slash_type = "short"
 	slash.damage = damage  # set amount of damage to be dealt by slash, if interacting w/ enemy
 	add_child(slash)       # add slash as child of player scene (easiest for position)
 	slash.position = Vector2(0, 0)
-	await get_tree().create_timer(sword_cooldown).timeout  # implement cooldown for sword
+	if not on_beat:
+		await get_tree().create_timer(sword_cooldown).timeout  # implement cooldown for sword
 	can_attack = true
-
-func spawn_spear(damage: float):
+	
+func spawn_spear(damage: float, on_beat: bool):
 	if not can_attack:
 		return
 	can_attack = false
-	var spear = spear_stab.instantiate()
+	var spear = weapon_slash.instantiate()
+	spear.slash_type = "long"
 	spear.damage = damage
 	add_child(spear)
 	spear.position = Vector2(0, 0)
-	await get_tree().create_timer(spear_cooldown).timeout
+	if not on_beat:
+		await get_tree().create_timer(spear_cooldown).timeout
 	can_attack = true
 
 func take_damage(amount: float) -> void:
