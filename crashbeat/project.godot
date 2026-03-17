@@ -20,7 +20,7 @@ config/icon="res://art/icon.svg"
 AudioConductor="*uid://b3sdm1ube28b2"
 Signals="*uid://bg1v6oj7dwitr"
 CutsceneManager="*uid://ccx3ncx58k57w"
-GameSettings="*uid://bpedt5yu0vnin"
+GameSettings="*res://game_settings.gd"
 
 [global_group]
 
