@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ct7avqp1ghcy4" path="res://art/background.png" id="1_2c62f"]
 [ext_resource type="Script" uid="uid://bc063akmy48v3" path="res://objects/main_scene.gd" id="1_r2qrm"]
 [ext_resource type="PackedScene" uid="uid://d22ogwik5n52x" path="res://objects/brick_wall.tscn" id="3_gyfs4"]
+[ext_resource type="PackedScene" uid="uid://dcbw1mjuuv0o" path="res://ui/rhythm_bar.tscn" id="4_3i0t0"]
 [ext_resource type="PackedScene" uid="uid://bbwgdak8x5k0a" path="res://objects/oak_tree.tscn" id="4_d5x1h"]
 [ext_resource type="PackedScene" uid="uid://fe13vmhpghih" path="res://objects/small_bones.tscn" id="6_a8md5"]
 [ext_resource type="PackedScene" uid="uid://cm1j2au5udws3" path="res://objects/vertical_brick_wall.tscn" id="7_co6oc"]
@@ -74,13 +75,19 @@ unique_name_in_owner = true
 [node name="ParallaxLayer" type="ParallaxLayer" parent="CanvasLayer/ParallaxBackground" unique_id=1904718600]
 motion_scale = Vector2(0, 0)
 
+[node name="RhythmBar" parent="CanvasLayer" unique_id=888129658 instance=ExtResource("4_3i0t0")]
+offset_left = 28.0
+offset_top = 87.0
+offset_right = 28.0
+offset_bottom = 87.0
+
 [node name="FeedbackTextAnchor" type="Control" parent="CanvasLayer" unique_id=118136551]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = 589.0
+offset_left = 570.0
 offset_top = 17.0
-offset_right = 844.0
+offset_right = 825.0
 offset_bottom = 153.0
 
 [node name="HealthBar" parent="CanvasLayer" unique_id=707464975 instance=ExtResource("18_hbar")]

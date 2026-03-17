@@ -30,18 +30,6 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("../SwordHitbox/SwordHitboxShape:disabled")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
 
 [sub_resource type="Animation" id="Animation_f8mrf"]
 resource_name = "slash"
@@ -95,18 +83,6 @@ tracks/3/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = false
-tracks/4/path = NodePath("../SwordHitbox/SwordHitboxShape:disabled")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.6),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vqs81"]
 _data = {
@@ -116,6 +92,9 @@ _data = {
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_68dqk"]
 size = Vector2(115, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f5cmt"]
+size = Vector2(180.5, 11)
 
 [sub_resource type="Animation" id="Animation_7mpaa"]
 length = 0.001
@@ -155,9 +134,6 @@ _data = {
 &"spear": SubResource("Animation_g0lym")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_f5cmt"]
-size = Vector2(215, 11)
-
 [node name="WeaponSlash" type="Node2D" unique_id=571437177]
 script = ExtResource("1_4vnbf")
 
@@ -194,20 +170,23 @@ texture = ExtResource("3_ftncn")
 region_enabled = true
 region_rect = Rect2(127, 65, 31, 32)
 
+[node name="SpearHitbox" type="Area2D" parent="Spear" unique_id=68933689]
+unique_name_in_owner = true
+position = Vector2(34.582916, 7.648487)
+rotation = -0.7805897
+scale = Vector2(0.23628224, 0.23628224)
+skew = -0.009616971
+
+[node name="SpearHitboxShape" type="CollisionShape2D" parent="Spear/SpearHitbox" unique_id=1552564754]
+unique_name_in_owner = true
+position = Vector2(-78.25, -123.00001)
+shape = SubResource("RectangleShape2D_f5cmt")
+
 [node name="SpearAnimation" type="AnimationPlayer" parent="Spear" unique_id=617730121]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_yxgps")
 
-[node name="SpearHitbox" type="Area2D" parent="." unique_id=68933689]
-unique_name_in_owner = true
-position = Vector2(75, 0)
-
-[node name="SpearHitboxShape" type="CollisionShape2D" parent="SpearHitbox" unique_id=1552564754]
-unique_name_in_owner = true
-position = Vector2(182, 0)
-shape = SubResource("RectangleShape2D_f5cmt")
-
-[connection signal="animation_finished" from="Slash/SwordAnimation" to="." method="_on_animation_player_animation_finished"]
+[connection signal="animation_finished" from="Slash/SwordAnimation" to="." method="_on_sword_animation_animation_finished"]
 [connection signal="body_entered" from="SwordHitbox" to="." method="_on_enemy_detection_hitbox_body_entered"]
+[connection signal="body_entered" from="Spear/SpearHitbox" to="." method="_on_spear_hitbox_body_entered"]
 [connection signal="animation_finished" from="Spear/SpearAnimation" to="." method="_on_spear_animation_animation_finished"]
-[connection signal="body_entered" from="SpearHitbox" to="." method="_on_spear_hitbox_body_entered"]

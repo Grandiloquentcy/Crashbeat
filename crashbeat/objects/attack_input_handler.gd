@@ -11,7 +11,7 @@ extends Node
 
 # TODO: in future add different grading based on different closeness ranges (eg. perfect, great, etc.)
 # we can then use that for different attack strengths
-const HIT_WINDOW: float = 100.0  # define amt of ms user has to be within beat to count as successful press
+var HIT_WINDOW = GameSettings.HIT_WINDOW  # amt of ms user has to be within beat to count as successful press
 
 # pressed_key will keep track of which key was inputted to distinguish between attack types
 var pressed_key: String = ""
