@@ -22,6 +22,12 @@ Signals="*uid://bg1v6oj7dwitr"
 CutsceneManager="*uid://ccx3ncx58k57w"
 GameSettings="*res://game_settings.gd"
 
+[display]
+
+window/size/mode=2
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
 [global_group]
 
 enemies="stores all enemies that player fights"
