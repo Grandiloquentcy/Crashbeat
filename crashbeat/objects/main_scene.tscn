@@ -70,11 +70,6 @@ position = Vector2(2578, 686)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=962830030]
 unique_name_in_owner = true
 
-[node name="ParallaxBackground" type="ParallaxBackground" parent="CanvasLayer" unique_id=649401920]
-
-[node name="ParallaxLayer" type="ParallaxLayer" parent="CanvasLayer/ParallaxBackground" unique_id=1904718600]
-motion_scale = Vector2(0, 0)
-
 [node name="RhythmBar" parent="CanvasLayer" unique_id=888129658 instance=ExtResource("4_3i0t0")]
 offset_left = 28.0
 offset_top = 87.0
