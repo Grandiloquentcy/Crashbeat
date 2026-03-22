@@ -1,18 +1,16 @@
 extends CharacterBody2D
 
-const PLAYER_SPEED = 600
-
 var max_health: float = 100.0
-var current_health: float = 100.0
+var current_health: float = max_health
 var is_dead: bool = false
 var melee_cooldown: float = 0.0
 
-# weapon cooldowns
-var sword_cooldown: float = 1.0 # how long it takes before you can attack again w/ sword
-var spear_cooldown: float = 1.5 # how long it takes before you can attack again w/ spear
+# weapon cooldowns — read from PlayerStats
+var sword_cooldown: float = 1.0
+var spear_cooldown: float = 1.5
 var can_attack: bool = true
 
-# dash settings
+# dash settings — read from PlayerStats
 var dash_speed: float = 1200.0    # how fast the dash travels
 var dash_duration: float = 0.15   # how long the dash lasts in seconds
 var dash_cooldown: float = 0.5    # minimum time between dashes
@@ -31,7 +29,21 @@ func _ready():
 	Signals.Attack_Success.connect(attack_success)
 	Signals.Attack_Failure.connect(attack_failure)
 	$MeleeDetector.body_entered.connect(_on_melee_detector_body_entered)
+	# read starting values from PlayerStats
+	max_health = PlayerStats.max_health
+	current_health = max_health
+	PlayerStats.stats_changed.connect(_on_stats_changed)
 	Signals.Player_Damaged.emit(current_health, max_health)
+
+func _on_stats_changed() -> void:
+	max_health = PlayerStats.max_health
+	current_health = PlayerStats.current_health  # sync current health from stats
+	dash_speed = PlayerStats.dash_speed
+	dash_duration = PlayerStats.dash_duration
+	dash_cooldown = PlayerStats.dash_cooldown
+	sword_cooldown = PlayerStats.sword_cooldown
+	spear_cooldown = PlayerStats.spear_cooldown
+	Signals.Player_Damaged.emit(current_health, max_health)  # update health UI
 
 func _physics_process(delta):
 	dash_cooldown_timer = maxf(dash_cooldown_timer - delta, 0.0)
@@ -46,7 +58,7 @@ func _physics_process(delta):
 	else:
 		# normal movement
 		var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-		velocity = direction * PLAYER_SPEED
+		velocity = direction * PlayerStats.move_speed
 
 	# horizontally flip sprite based on movement direction
 	if velocity.x < 0:
@@ -57,15 +69,18 @@ func _physics_process(delta):
 	move_and_slide()
 
 func _try_dash(on_beat: bool) -> void:
+	if is_dashing or dash_cooldown_timer > 0.0:
+		return
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if direction == Vector2.ZERO:
+		# if not moving, dash in the direction the sprite is facing
 		direction = Vector2(-1, 0) if sprite.flip_h else Vector2(1, 0)
 	is_dashing = true
 	dash_timer = dash_duration
 	dash_cooldown_timer = dash_cooldown
 	dash_direction = direction.normalized()
 	if on_beat:
-		_start_invincibility()
+		_start_invincibility()  # on-beat dash grants invincibility frames
 
 func _end_dash() -> void:
 	is_dashing = false
@@ -81,19 +96,18 @@ func _stop_invincibility() -> void:
 
 func attack_success(attack_key: String):
 	if attack_key == "left_click":
-		spawn_slash(15.0,true)
+		spawn_slash(PlayerStats.sword_damage_success, true)
 	elif attack_key == "right_click":
-		spawn_spear(20.0, true)
-	elif attack_key == "dash":        # match the action name in Input Map
+		spawn_spear(PlayerStats.spear_damage_success, true)
+	elif attack_key == "dash":        # on beat dash — with invincibility
 		_try_dash(true)
 
 func attack_failure(attack_key: String):
-	if attack_key == "left_click": # if this was slashing attack
-		spawn_slash(5.0, false)
+	if attack_key == "left_click":    # if this was slashing attack
+		spawn_slash(PlayerStats.sword_damage_failure, false)
 	elif attack_key == "right_click":
-		spawn_spear(5.0, false)
-	# will add other attacks w/ other functionality later
-	elif attack_key == "dash":        # match the action name in Input Map
+		spawn_spear(PlayerStats.spear_damage_failure, false)
+	elif attack_key == "dash":        # off beat dash — no invincibility
 		_try_dash(false)
 
 func spawn_slash(damage: float, on_beat: bool):
@@ -108,7 +122,7 @@ func spawn_slash(damage: float, on_beat: bool):
 	if not on_beat:
 		await get_tree().create_timer(sword_cooldown).timeout  # implement cooldown for sword
 	can_attack = true
-	
+
 func spawn_spear(damage: float, on_beat: bool):
 	if not can_attack:
 		return
@@ -127,6 +141,7 @@ func take_damage(amount: float) -> void:
 		return
 	current_health -= amount
 	current_health = maxf(current_health, 0.0)
+	PlayerStats.current_health = current_health  # keep PlayerStats in sync
 	Signals.Player_Damaged.emit(current_health, max_health)
 	if current_health <= 0:
 		is_dead = true

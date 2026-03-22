@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://bvqeg3421d774" path="res://objects/world_border.gd" id="17_wborder"]
 [ext_resource type="PackedScene" path="res://ui/health_bar.tscn" id="18_hbar"]
 [ext_resource type="FontFile" uid="uid://yk13clgllckl" path="res://fonts/Gugi-Regular.ttf" id="19_da54f"]
+[ext_resource type="PackedScene" uid="uid://b07nhhdh6x0xu" path="res://objects/upgrade_item.tscn" id="22_csi2k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
 size = Vector2(3600, 50)
@@ -337,20 +338,11 @@ position = Vector2(897, 1243)
 [node name="shotgun_enemy2" parent="." unique_id=1181067987 instance=ExtResource("13_7du5v")]
 position = Vector2(3377, 292)
 
-[node name="shotgun_enemy3" parent="." unique_id=234812492 instance=ExtResource("13_7du5v")]
-position = Vector2(251, 373)
-
-[node name="ChargerEnemy" parent="." unique_id=1651096695 instance=ExtResource("14_o88wm")]
-position = Vector2(439, 839)
-
 [node name="ChargerEnemy2" parent="." unique_id=141836035 instance=ExtResource("14_o88wm")]
 position = Vector2(2093, 526)
 
 [node name="WanderEnemy" parent="." unique_id=848086628 instance=ExtResource("15_binmo")]
 position = Vector2(1706, 1570)
-
-[node name="WanderEnemy2" parent="." unique_id=1068397047 instance=ExtResource("15_binmo")]
-position = Vector2(1242, 822)
 
 [node name="Label" type="Label" parent="." unique_id=1192467600]
 offset_right = 659.0
@@ -359,3 +351,6 @@ theme_override_fonts/font = ExtResource("19_da54f")
 
 [node name="BasicBoss" parent="." unique_id=352006312 instance=ExtResource("15_av0r6")]
 position = Vector2(3246, 1510)
+
+[node name="UpgradeItem" parent="." unique_id=1736094596 instance=ExtResource("22_csi2k")]
+position = Vector2(256, 403)
