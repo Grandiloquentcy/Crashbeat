@@ -72,10 +72,10 @@ position = Vector2(2578, 686)
 unique_name_in_owner = true
 
 [node name="RhythmBar" parent="CanvasLayer" unique_id=888129658 instance=ExtResource("4_3i0t0")]
-offset_left = 28.0
-offset_top = 87.0
-offset_right = 28.0
-offset_bottom = 87.0
+offset_left = 447.0
+offset_top = 568.0
+offset_right = 447.0
+offset_bottom = 568.0
 
 [node name="FeedbackTextAnchor" type="Control" parent="CanvasLayer" unique_id=118136551]
 unique_name_in_owner = true

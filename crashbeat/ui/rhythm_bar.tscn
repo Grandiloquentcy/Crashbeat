@@ -2,12 +2,44 @@
 
 [ext_resource type="Texture2D" uid="uid://mw17umcvvkod" path="res://art/circle.png" id="1_jop50"]
 [ext_resource type="Script" uid="uid://bup81s464ox1i" path="res://ui/rhythm_bar.gd" id="1_t6rdr"]
-[ext_resource type="Texture2D" uid="uid://b66jddfv0vxcs" path="res://art/Sprite sheet for Basic Pack.png" id="2_nhffv"]
-[ext_resource type="Texture2D" uid="uid://bojqysbsydq4k" path="res://art/needle_arrow.png" id="2_t6rdr"]
+[ext_resource type="Texture2D" uid="uid://dpsnf0hu0av2y" path="res://art/[CITYPNG.COM]Half Semi Circle Purple Border Frame PNG - 2000x2000.png" id="3_t6rdr"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5t56g"]
-atlas = ExtResource("2_nhffv")
-region = Rect2(259, 180, 90, 25)
+[sub_resource type="Animation" id="Animation_qmi8a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.1, 0.101)]
+}
+
+[sub_resource type="Animation" id="Animation_ggw45"]
+resource_name = "circle"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.10000001, 0.13333334, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.101), Vector2(0.149, 0.15), Vector2(0.2, 0.201), Vector2(0.15, 0.151), Vector2(0.1, 0.101)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nt61d"]
+_data = {
+&"RESET": SubResource("Animation_qmi8a"),
+&"circle": SubResource("Animation_ggw45")
+}
 
 [node name="RhythmBar" type="Control" unique_id=888129658]
 layout_mode = 3
@@ -18,33 +50,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_t6rdr")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=37652753]
-layout_mode = 0
-offset_left = -12.0
-offset_top = -9.0
-offset_right = 313.0
-offset_bottom = 50.0
-texture = SubResource("AtlasTexture_5t56g")
-
-[node name="Background" type="ColorRect" parent="." unique_id=1988947697]
-visible = false
-layout_mode = 0
-offset_right = 301.0
-offset_bottom = 40.0
-
-[node name="HitWindow" type="ColorRect" parent="." unique_id=265650280]
-layout_mode = 0
-offset_left = 2.0
-offset_right = 204.0
-offset_bottom = 41.0
-color = Color(0.41568628, 0.40784314, 0.29411766, 1)
-
 [node name="CenterDot" type="Sprite2D" parent="." unique_id=701878927]
-position = Vector2(103, 21.000002)
-scale = Vector2(0.05322266, 0.054199215)
+position = Vector2(103, 0)
+scale = Vector2(0.1, 0.101)
 texture = ExtResource("1_jop50")
 
-[node name="NeedleArrow" type="Sprite2D" parent="." unique_id=516375319]
-position = Vector2(9, 20)
-scale = Vector2(0.005, 0.0052838824)
-texture = ExtResource("2_t6rdr")
+[node name="RhythmAnimationPlayer" type="AnimationPlayer" parent="CenterDot" unique_id=2000091594]
+libraries/ = SubResource("AnimationLibrary_nt61d")
+
+[node name="Curve" type="Sprite2D" parent="." unique_id=227829632]
+position = Vector2(-104.71295, -0.16579486)
+rotation = -1.5667241
+scale = Vector2(0.07, 0.095767915)
+texture = ExtResource("3_t6rdr")
