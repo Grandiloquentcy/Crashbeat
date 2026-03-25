@@ -18,6 +18,11 @@ var current_bpm: float: # stores bpm of current song
 		beat_interval = 60.0 / current_bpm
 # counts running total of time elapsed every frame
 var frame_time_counter: float = 0.0
+var time_until_next_beat: float: # variable that is dynamically set to keep track of time remaining until next beat
+	get:
+		if not metronome_enabled:
+			return beat_interval
+		return beat_interval - frame_time_counter
 
 func _process(delta): # runs every visual frame of game. will use to keep track of elapsed time in song
 	if metronome_enabled:
