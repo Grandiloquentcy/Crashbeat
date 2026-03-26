@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bojqysbsydq4k"
-path="res://.godot/imported/needle_arrow.png-b12e5bf0edc0c4ea59be2af678f97cc5.ctex"
+uid="uid://f5k2wpi8wwwk"
+path="res://.godot/imported/bar.png-d9a91f4e2033ccb808a0f23a25ddadd6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/needle_arrow.png"
-dest_files=["res://.godot/imported/needle_arrow.png-b12e5bf0edc0c4ea59be2af678f97cc5.ctex"]
+source_file="res://art/bar.png"
+dest_files=["res://.godot/imported/bar.png-d9a91f4e2033ccb808a0f23a25ddadd6.ctex"]
 
 [params]
 
