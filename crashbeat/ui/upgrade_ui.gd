@@ -4,24 +4,62 @@ signal upgrade_selected(upgrade_id: String)
 
 var slide_duration: float = 0.4
 
-# upgrade data — add new upgrades here
-var upgrades: Array = [
+# full upgrade pool — all possible upgrades
+var upgrade_pool: Array = [
 	{
-		"id": "upgrade_speed",
-		"name": "Swift Feet",
-		"desc": "Move speed increased by 20%."
+		"id": "upgrade_med_speed",
+		"name": "Light Armor",
+		"desc": "Move speed increased by 25%, Health decreased by 10."
 	},
 	{
-		"id": "upgrade_sword",
-		"name": "Sharp Edge",
+		"id": "upgrade_med_sword",
+		"name": "Sharper Edge",
 		"desc": "Sword damage increased by 50%."
 	},
 	{
-		"id": "upgrade_health",
+		"id": "upgrade_med_health",
 		"name": "Iron Will",
 		"desc": "Max health increased by 25."
-	}
+	},
+	{
+		"id": "upgrade_med_beat",
+		"name": "War Drum",
+		"desc": "Beat hit window increased by 50%."
+	},
+	{
+		"id": "upgrade_med_cd",
+		"name": "Nimble Hands",
+		"desc": "Failed attack cooldowns decreased by 50%."
+	},
+	{
+		"id": "upgrade_med_onbeat",
+		"name": "Battle Hymn",
+		"desc": "On beat attack damage increased by 70%."
+	},
+	{
+		"id": "upgrade_med_offbeat",
+		"name": "Blood Tithe",
+		"desc": "Off beat damage increased by 100%."
+	},
+	{
+		"id": "upgrade_med_spear",
+		"name": "Executioner's Weight",
+		"desc": "Spear damage doubled, off beat cooldown also doubled."
+	},
+	{
+		"id": "upgrade_med_charge",
+		"name": "Shadow Step",
+		"desc": "Invincible dash window increased by 50%."
+	},
+	{
+		"id": "upgrade_med_heavyarmor",
+		"name": "Bastion",
+		"desc": "Max health increased by 75, movespeed decreased by 15%."
+	},
 ]
+
+# the 3 upgrades picked for this offering — populated in _ready
+var upgrades: Array = []
 
 @onready var background    : TextureRect   = $Root/Background
 @onready var top_accent    : ColorRect     = $Root/TopAccent
@@ -43,7 +81,7 @@ var right_hidden  : Vector2 = Vector2(1154, 0)
 
 # visible positions (where each accent slides to)
 var top_visible    : Vector2 = Vector2(0, 0)
-var bottom_visible : Vector2 = Vector2(0, 628)
+var bottom_visible : Vector2 = Vector2(0, 618)
 var left_visible   : Vector2 = Vector2(0, 0)
 var right_visible  : Vector2 = Vector2(1124, 0)
 
@@ -53,12 +91,21 @@ func _input(event: InputEvent) -> void:
 		if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
 			get_viewport().set_input_as_handled()
 
+func _pick_random_upgrades() -> void:
+	# shuffle a copy of the pool and take the first 3
+	var pool_copy = upgrade_pool.duplicate()
+	pool_copy.shuffle()
+	upgrades = pool_copy.slice(0, 3)
+
 func _ready() -> void:
 	# set accents to hidden positions
 	top_accent.position    = top_hidden
 	bottom_accent.position = bottom_hidden
 	left_accent.position   = left_hidden
 	right_accent.position  = right_hidden
+
+	# pick 3 random upgrades from the pool
+	_pick_random_upgrades()
 
 	# populate cards with upgrade data and connect clicks
 	for i in card_nodes.size():
