@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bghipiglx8pub"]
+
+[ext_resource type="Script" uid="uid://bneoc83cgyhey" path="res://shockwave_ring.gd" id="1_v1pr0"]
+[ext_resource type="Script" uid="uid://bd5vb3w4stg7e" path="res://objects/ring_visual.gd" id="2_15vs7"]
+
+[node name="ShockwaveRing" type="Area2D" unique_id=438281457]
+script = ExtResource("1_v1pr0")
+
+[node name="RingVisual" type="Node2D" parent="." unique_id=1839661312]
+script = ExtResource("2_15vs7")
