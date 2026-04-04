@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cgrpp7l3a50rv" path="res://objects/weapon_slash.gd" id="1_4vnbf"]
 [ext_resource type="Texture2D" uid="uid://ht8r0sai6krv" path="res://art/sword_slash.png" id="2_usudv"]
 [ext_resource type="Texture2D" uid="uid://b65pr01co1tj" path="res://art/spear.png" id="3_ftncn"]
+[ext_resource type="Texture2D" uid="uid://dtsccqbw85e5i" path="res://art/KavKrn-removebg-preview.png" id="4_usudv"]
 
 [sub_resource type="Animation" id="Animation_tepcm"]
 length = 0.001
@@ -97,7 +98,7 @@ size = Vector2(115, 70)
 size = Vector2(180.5, 11)
 
 [sub_resource type="Animation" id="Animation_7mpaa"]
-length = 0.001
+length = 0.033333335
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -132,6 +133,46 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_7mpaa"),
 &"spear": SubResource("Animation_g0lym")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftncn"]
+size = Vector2(21.475582, 54.20217)
+
+[sub_resource type="Animation" id="Animation_hvpem"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(21.029625, 0.46732426)]
+}
+
+[sub_resource type="Animation" id="Animation_ro8x5"]
+resource_name = "e_combo"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.40000004, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(21.029625, 0.46732426), Vector2(61.03, 0.467), Vector2(101.03, 0.467), Vector2(141.03, 0.467), Vector2(101.03, 0.467), Vector2(61.03, 0.467), Vector2(21.03, 0.467)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hjlkc"]
+_data = {
+&"RESET": SubResource("Animation_hvpem"),
+&"e_combo": SubResource("Animation_ro8x5")
 }
 
 [node name="WeaponSlash" type="Node2D" unique_id=571437177]
@@ -186,7 +227,33 @@ shape = SubResource("RectangleShape2D_f5cmt")
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_yxgps")
 
+[node name="ECombo" type="Sprite2D" parent="." unique_id=548717813]
+unique_name_in_owner = true
+visible = false
+position = Vector2(21.029625, 0.46732426)
+rotation = 0.79818934
+scale = Vector2(1.4766165, 1.4752574)
+texture = ExtResource("4_usudv")
+region_enabled = true
+region_rect = Rect2(389, 22, 63, 62)
+
+[node name="EComboHitbox" type="Area2D" parent="ECombo" unique_id=678287476]
+unique_name_in_owner = true
+
+[node name="EComboHitboxShape" type="CollisionShape2D" parent="ECombo/EComboHitbox" unique_id=8851176]
+unique_name_in_owner = true
+position = Vector2(9.716036, -12.263588)
+rotation = 0.7791939
+scale = Vector2(0.99999994, 1.0000001)
+shape = SubResource("RectangleShape2D_ftncn")
+
+[node name="EComboAnimation" type="AnimationPlayer" parent="ECombo" unique_id=788579600]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_hjlkc")
+
 [connection signal="animation_finished" from="Slash/SwordAnimation" to="." method="_on_sword_animation_animation_finished"]
 [connection signal="body_entered" from="SwordHitbox" to="." method="_on_sword_hitbox_body_entered"]
 [connection signal="body_entered" from="Spear/SpearHitbox" to="." method="_on_spear_hitbox_body_entered"]
 [connection signal="animation_finished" from="Spear/SpearAnimation" to="." method="_on_spear_animation_animation_finished"]
+[connection signal="body_entered" from="ECombo/EComboHitbox" to="." method="_on_e_combo_hitbox_body_entered"]
+[connection signal="animation_finished" from="ECombo/EComboAnimation" to="." method="_on_e_combo_animation_animation_finished"]

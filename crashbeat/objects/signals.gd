@@ -2,10 +2,15 @@ extends Node2D
 
 # signal for when a complete beat happens
 signal Beat_Pass()
+# signal for when a half beat happens (for combo)
+signal Half_Beat_Pass()
 
 signal Attack_Success(attack_key: String)
-
 signal Attack_Failure(attack_key: String)
+
+signal Reset_Already_Pressed()
+
+signal Slash_Finished
 
 signal Clear_Feedback()
 

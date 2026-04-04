@@ -38,6 +38,9 @@ func _process(delta): # runs every visual frame of game. will use to keep track 
 # function to make metronome tick and emit beat signal
 func beat_passed():
 	Signals.Beat_Pass.emit() # signal that beat has occurred
+	await get_tree().create_timer(beat_interval * 0.5).timeout # set up timer to determine when half beat occurs
+	# this way lets us reuse logic we already wrote for single beat passing
+	Signals.Half_Beat_Pass.emit()
 	
 	# play the tick sound
 	metronome_player.play_tick(preload("res://music/tick.wav"))
