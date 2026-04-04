@@ -67,6 +67,7 @@ func spawn_bars():
 			
 			if side == "left":
 				bar.position.x = half_w - offset # spawn on left side of rhythm bar
+				bar.rotation = PI/2 # does not need to be rotated, as template sprite's rotation makes it face toward center from left
 				bar.rotation = PI # set so vertical
 			else:
 				bar.position.x = BAR_WIDTH - half_w + offset # spawn on right side of rhythm bar

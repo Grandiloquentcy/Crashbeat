@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://coyjbxvetc5b0"]
+
+[ext_resource type="Script" uid="uid://dpudtg5yfs7yj" path="res://cone_explosion.gd" id="1_t2641"]
+[ext_resource type="Texture2D" uid="uid://bjqn4v3w8e4yb" path="res://art/explosion1.png" id="2_fxo1w"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sb8kt"]
+radius = 46.173584
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hbcw"]
+atlas = ExtResource("2_fxo1w")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ml1a"]
+atlas = ExtResource("2_fxo1w")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3gcr"]
+atlas = ExtResource("2_fxo1w")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsmrf"]
+atlas = ExtResource("2_fxo1w")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2h1e"]
+atlas = ExtResource("2_fxo1w")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kno50"]
+atlas = ExtResource("2_fxo1w")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjwi4"]
+atlas = ExtResource("2_fxo1w")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_et1pr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hbcw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ml1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3gcr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qsmrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2h1e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kno50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjwi4")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="ConeExplosion" type="Area2D" unique_id=1868670735]
+script = ExtResource("1_t2641")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=104285613]
+shape = SubResource("CircleShape2D_sb8kt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2086538956]
+scale = Vector2(6.9375, 6.9375)
+sprite_frames = SubResource("SpriteFrames_et1pr")
