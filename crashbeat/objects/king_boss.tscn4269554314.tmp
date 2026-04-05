@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://d1bnpbnwrxmmr"]
+
+[ext_resource type="Script" uid="uid://cititrk41jpl3" path="res://objects/king_boss.gd" id="1_sgye5"]
+[ext_resource type="Texture2D" uid="uid://dabwjwm0f5tx5" path="res://art/crowncat.png" id="2_cr1qv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sgnmq"]
+radius = 143.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_olcbo"]
+radius = 789.03107
+
+[node name="KingBoss" type="CharacterBody2D" unique_id=404128245 groups=["enemies"]]
+script = ExtResource("1_sgye5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=237021699]
+texture = ExtResource("2_cr1qv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=33242121]
+shape = SubResource("CircleShape2D_sgnmq")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=602645824]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=603523237]
+shape = SubResource("CircleShape2D_olcbo")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=219146760]
+
+[node name="Spawnpoint1" type="Marker2D" parent="SpawnPoints" unique_id=1903097336]
+position = Vector2(-155, -1)
+
+[node name="Spawnpoint2" type="Marker2D" parent="SpawnPoints" unique_id=1235698559]
+position = Vector2(128, -127)
+
+[node name="Spawnpoint3" type="Marker2D" parent="SpawnPoints" unique_id=1422192606]
+position = Vector2(128, 127)

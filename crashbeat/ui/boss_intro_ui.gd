@@ -24,6 +24,10 @@ var card_visible    : Vector2
 
 var health_bar_width : float = 700.0  # match the width set in the Inspector
 
+# health bar color — red by default, blue during invulnerability
+const COLOR_NORMAL : Color = Color(0.85, 0.15, 0.15, 1.0)
+const COLOR_INVULN : Color = Color(0.15, 0.35, 0.85, 1.0)
+
 func _ready() -> void:
 	bar_top.visible = false
 	bar_bottom.visible = false
@@ -40,11 +44,21 @@ func _ready() -> void:
 	bar_bot_visible = Vector2(bar_bottom.position.x, get_viewport().get_visible_rect().size.y - bar_bottom.size.y)
 	card_visible    = Vector2(get_viewport().get_visible_rect().size.x - card.size.x - 40, card.position.y)
 
-func play() -> void:
+func play(display_name: String, portrait: Texture2D = null) -> void:
+	# set boss name on the card
+	boss_name.text = display_name
+
+	# set portrait if provided
+	if portrait != null:
+		var portrait_node = card.get_node_or_null("Portrait")
+		if portrait_node != null:
+			portrait_node.texture = portrait
+
 	visible = true
 	await _slide_in()
 	await get_tree().create_timer(hold_duration).timeout
 	await _slide_out()
+
 	# hide just the cutscene elements, not the whole canvas layer
 	bar_top.visible = false
 	bar_bottom.visible = false
@@ -53,8 +67,8 @@ func play() -> void:
 
 func show_healthbar(display_name: String) -> void:
 	boss_name_label.text = display_name
-	visible = true  # canvas layer stays visible for the healthbar
-	# fade the healthbar in
+	health_fill.color = COLOR_NORMAL  # always start as red
+	visible = true
 	var tween = create_tween()
 	tween.tween_property(health_container, "modulate:a", 1.0, 0.5)
 
@@ -63,6 +77,16 @@ func update_health(current: float, maximum: float) -> void:
 	var percent = clamp(current / maximum, 0.0, 1.0)
 	var tween = create_tween()
 	tween.tween_property(health_fill, "size:x", health_bar_width * percent, 0.15)
+
+func set_invulnerable(invuln: bool) -> void:
+	# switch bar color between red and blue smoothly
+	var target_color = COLOR_INVULN if invuln else COLOR_NORMAL
+	var tween = create_tween()
+	tween.tween_property(health_fill, "color", target_color, 0.3)
+
+func hide_healthbar() -> void:
+	var tween = create_tween()
+	tween.tween_property(health_container, "modulate:a", 0.0, 0.5)
 
 func _slide_in() -> void:
 	bar_top.visible = true
@@ -80,7 +104,3 @@ func _slide_out() -> void:
 	tween.tween_property(bar_bottom, "position", bar_bot_hidden, slide_duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	tween.tween_property(card,       "position", card_hidden,    slide_duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	await tween.finished
-
-func hide_healthbar() -> void:
-	var tween = create_tween()
-	tween.tween_property(health_container, "modulate:a", 0.0, 0.5)
