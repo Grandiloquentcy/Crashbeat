@@ -209,6 +209,12 @@ func combo_input(attack_key: String, on_beat: bool):
 		return
 	if combo_seq_input.size() >= COMBO_SEQ.size(): # prevents out of bound error, which can occur if user spams
 		return
+		
+	if not on_beat:
+		PlayerStats.combo_mode = false
+		combo_seq_input = []
+		return
+		
 	combo_seq_input.append(attack_key) # add input to current sequence
 	# print("combo sequence is ", combo_seq_input)
 	var latest_i = combo_seq_input.size() - 1 # enables us to check just latest input
@@ -220,11 +226,13 @@ func combo_input(attack_key: String, on_beat: bool):
 		# print("combo failed, wrong key pressed")
 		return	
 	
-	var damage: float # keeps track of how much damage to do with each slash
+	var damage: float = PlayerStats.sword_damage_success # keeps track of how much damage to do with each slash
+	"""
 	if on_beat:
 		damage = PlayerStats.sword_damage_success
 	else:
 		damage = PlayerStats.sword_damage_failure
+	"""
 	
 	match latest_i:
 		0:
