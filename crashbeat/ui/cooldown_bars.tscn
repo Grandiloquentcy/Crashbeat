@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://nib2mu6j5181"]
+
+[ext_resource type="Script" uid="uid://da1adll6n56qt" path="res://ui/cooldown_bars.gd" id="1_o6v84"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o6v84"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kut4i"]
+bg_color = Color(0.9882353, 0.2, 0.08235294, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c8ilb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ws74"]
+bg_color = Color(0.9882353, 0.2, 0.08235294, 1)
+
+[node name="CooldownBars" type="Control" unique_id=891521343]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o6v84")
+
+[node name="CooldownContainer" type="HBoxContainer" parent="." unique_id=1889482052]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 50.0
+offset_bottom = 104.0
+theme_override_constants/separation = 23
+
+[node name="SwordContainer" type="VBoxContainer" parent="CooldownContainer" unique_id=879384650]
+layout_mode = 2
+
+[node name="Sword" type="Label" parent="CooldownContainer/SwordContainer" unique_id=209637702]
+layout_mode = 2
+text = "Sword"
+horizontal_alignment = 1
+
+[node name="SwordBar" type="ProgressBar" parent="CooldownContainer/SwordContainer" unique_id=1942652041]
+custom_minimum_size = Vector2(120, 16)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_o6v84")
+theme_override_styles/fill = SubResource("StyleBoxFlat_kut4i")
+max_value = 1.0
+show_percentage = false
+
+[node name="SpearContainer" type="VBoxContainer" parent="CooldownContainer" unique_id=355255938]
+layout_mode = 2
+
+[node name="Spear" type="Label" parent="CooldownContainer/SpearContainer" unique_id=768855325]
+layout_mode = 2
+text = "Spear"
+horizontal_alignment = 1
+
+[node name="SpearBar" type="ProgressBar" parent="CooldownContainer/SpearContainer" unique_id=1325380230]
+custom_minimum_size = Vector2(120, 16)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_c8ilb")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7ws74")
+max_value = 1.0
+show_percentage = false

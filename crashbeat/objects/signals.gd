@@ -16,3 +16,5 @@ signal Clear_Feedback()
 
 signal Player_Damaged(current_hp: float, max_hp: float)
 signal Player_Died()
+
+signal Combo_Initiated() # signal fired when combo starts

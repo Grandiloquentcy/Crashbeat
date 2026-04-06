@@ -26,22 +26,23 @@ var time_until_next_beat: float: # variable that is dynamically set to keep trac
 
 func _process(delta): # runs every visual frame of game. will use to keep track of elapsed time in song
 	if metronome_enabled:
+		var previous_time = frame_time_counter
 		frame_time_counter += delta # add elapsed time from last frame
-		if frame_time_counter >= beat_interval: # detects when beat occurs based on frame time
-			# var time_off = frame_time_counter - beat_interval 
-			# if we find that latency is too high, can pass in time off to adjust user input to signal. this causes some complexity issues though
-			beat_passed() 
+		
+		# check for half beat 
+		if previous_time < beat_interval * 0.5 and frame_time_counter >= beat_interval * 0.5:
+			Signals.Half_Beat_Pass.emit()
+		
+		# check for full beat
+		if frame_time_counter >= beat_interval: 
 			frame_time_counter -= beat_interval # reset the running total of time elapsed for next comparison
 			# note the reason we avoid resetting it to 0 is so any time that is off will avoid carrying over into 
 			# the next beat; the carryover will adjust it back
+			beat_passed() 
 	
 # function to make metronome tick and emit beat signal
 func beat_passed():
 	Signals.Beat_Pass.emit() # signal that beat has occurred
-	await get_tree().create_timer(beat_interval * 0.5).timeout # set up timer to determine when half beat occurs
-	# this way lets us reuse logic we already wrote for single beat passing
-	Signals.Half_Beat_Pass.emit()
-	
 	# play the tick sound
 	metronome_player.play_tick(preload("res://music/tick.wav"))
 	
