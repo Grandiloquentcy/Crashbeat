@@ -10,11 +10,11 @@ signal Attack_Failure(attack_key: String)
 
 signal Reset_Already_Pressed()
 
-signal Slash_Finished
+signal Attack_Finished
 
 signal Clear_Feedback()
 
 signal Player_Damaged(current_hp: float, max_hp: float)
 signal Player_Died()
 
-signal Combo_Initiated() # signal fired when combo starts
+signal Combo_Initiated(combo_type: String) # signal fired when combo starts, takes in which combo started -- by letter -- as arg

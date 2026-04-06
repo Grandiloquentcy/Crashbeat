@@ -45,11 +45,12 @@ func _ready():
 
 func _on_sword_animation_animation_finished(anim_name: StringName) -> void: # we want to delete slash animation from scene once slash completes
 	if anim_name == "slash":
-		Signals.Slash_Finished.emit()
+		Signals.Attack_Finished.emit()
 		queue_free()
 
 func _on_spear_animation_animation_finished(anim_name: StringName) -> void:
 		if anim_name == "spear":
+			Signals.Attack_Finished.emit()
 			queue_free()
 			
 func _on_e_combo_animation_animation_finished(anim_name: StringName) -> void:

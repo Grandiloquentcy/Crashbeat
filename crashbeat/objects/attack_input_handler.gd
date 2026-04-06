@@ -27,6 +27,7 @@ var beat_time: float
 var last_beat_time: float = -999999.9  # set this to an arbitrary low value to make sure it is out of hit window by default
 var last_half_beat_time: float = -999999.9 # same as above, for half beat time
 var combo_press_time: float = -999999.9 # separate tracker for timing of combo press
+var combo_press_key: String = "" # tracks which key initiated combo/which combo type it is
 
 # already_pressed will keep track of whether user has pressed an attack key this beat already (so they cannot spam)
 var already_pressed: bool = false
@@ -40,8 +41,16 @@ func _input(event):  # I asked Claude how to keep time precisely, and it let me 
 	# evaluate combo presses separately from standard attack presses, to avoid timing interference
 	if event.is_action_pressed(e_attack) and not PlayerStats.combo_mode:
 		combo_press_time = Time.get_ticks_msec()
+		combo_press_key = e_attack
 		already_pressed = false
-		Signals.Combo_Initiated.emit() # signal received by player.gd; activates combo and resets already_pressed
+		Signals.Combo_Initiated.emit("e") # signal received by player.gd; activates combo and resets already_pressed
+		return
+		
+	if event.is_action_pressed(r_attack) and not PlayerStats.combo_mode:
+		combo_press_time = Time.get_ticks_msec()
+		combo_press_key = r_attack
+		already_pressed = false
+		Signals.Combo_Initiated.emit("r")
 		return
 	
 	# evaluate non-combo presses
@@ -103,10 +112,11 @@ func half_beat_pass():
 	
 	if combo_press_time != -999999.9:
 		if abs(last_half_beat_time - combo_press_time) <= HIT_WINDOW:
-			Signals.Attack_Success.emit(e_attack)
+			Signals.Attack_Success.emit(combo_press_key)
 		else:
-			Signals.Attack_Failure.emit(e_attack)
+			Signals.Attack_Failure.emit(combo_press_key)
 		combo_press_time = -999999.9
+		combo_press_key = ""
 
 func beat_pass():
 	last_beat_time = Time.get_ticks_msec()
@@ -117,10 +127,11 @@ func beat_pass():
 	# evaluate combo press separately to determine combo_on_beat in player.gd
 	if combo_press_time != -999999.9:
 		if abs(beat_time - combo_press_time) <= HIT_WINDOW:
-			Signals.Attack_Success.emit(e_attack)
+			Signals.Attack_Success.emit(combo_press_key)
 		else:
-			Signals.Attack_Failure.emit(e_attack)
+			Signals.Attack_Failure.emit(combo_press_key)
 		combo_press_time = -999999.9
+		combo_press_key = ""
 	
 	# evaluate non-combo attack key press
 	if last_press_time == -999999.9:
