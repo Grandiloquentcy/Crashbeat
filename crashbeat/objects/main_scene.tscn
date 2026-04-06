@@ -16,8 +16,8 @@
 [ext_resource type="PackedScene" path="res://objects/minimap.tscn" id="16_minimap"]
 [ext_resource type="Script" uid="uid://bvqeg3421d774" path="res://objects/world_border.gd" id="17_wborder"]
 [ext_resource type="PackedScene" uid="uid://hym6aqk61nxe" path="res://ui/health_bar.tscn" id="18_hbar"]
+[ext_resource type="PackedScene" uid="uid://se1ucw18cf1d" path="res://objects/med_boss_spawner.tscn" id="19_av0r6"]
 [ext_resource type="FontFile" uid="uid://yk13clgllckl" path="res://fonts/Gugi-Regular.ttf" id="19_da54f"]
-[ext_resource type="PackedScene" uid="uid://ge8ou585gnta" path="res://knight_boss.tscn" id="22_88iem"]
 [ext_resource type="PackedScene" uid="uid://b07nhhdh6x0xu" path="res://objects/upgrade_item.tscn" id="22_csi2k"]
 [ext_resource type="Texture2D" uid="uid://cyp4wootiosvk" path="res://art/tileset2_32by32.png" id="24_wuhwf"]
 
@@ -2379,5 +2379,5 @@ theme_override_fonts/font = ExtResource("19_da54f")
 [node name="UpgradeItem" parent="." unique_id=1736094596 instance=ExtResource("22_csi2k")]
 position = Vector2(256, 403)
 
-[node name="KnightBoss" parent="." unique_id=352006312 instance=ExtResource("22_88iem")]
-position = Vector2(3170, 1444)
+[node name="MedBossSpawner" parent="." unique_id=1680956664 instance=ExtResource("19_av0r6")]
+position = Vector2(2016, 513)

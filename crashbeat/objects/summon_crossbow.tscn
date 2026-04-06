@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cwvo1ws6vvtxn"]
+
+[ext_resource type="Script" uid="uid://bewotkpty4xn6" path="res://objects/summon_crossbow.gd" id="1_hnoo3"]
+[ext_resource type="Texture2D" uid="uid://bidyjuha1u3bj" path="res://art/crossbow.png" id="2_vjwjg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ofmf1"]
+atlas = ExtResource("2_vjwjg")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ba2ju"]
+atlas = ExtResource("2_vjwjg")
+region = Rect2(0, 1024, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_634kl"]
+atlas = ExtResource("2_vjwjg")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_31644"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ofmf1")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ba2ju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_634kl")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6r23y"]
+radius = 123.0
+height = 356.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mp754"]
+radius = 1983.6133
+
+[node name="SummonCrossbow" type="CharacterBody2D" unique_id=2128340667]
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_hnoo3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2056128743]
+sprite_frames = SubResource("SpriteFrames_31644")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=28790931]
+position = Vector2(0, -12)
+shape = SubResource("CapsuleShape2D_6r23y")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1174505912]
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=201835234]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=980916028]
+shape = SubResource("CircleShape2D_mp754")

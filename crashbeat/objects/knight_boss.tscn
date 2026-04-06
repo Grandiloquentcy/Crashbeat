@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ge8ou585gnta"]
 
-[ext_resource type="Script" uid="uid://dyt303vbahwrv" path="res://knight_boss.gd" id="1_0k1xv"]
+[ext_resource type="Script" uid="uid://dyt303vbahwrv" path="res://objects/knight_boss.gd" id="1_0k1xv"]
 [ext_resource type="Texture2D" uid="uid://mm0kybbd5tam" path="res://art/knight.png" id="2_hxyoy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u7842"]

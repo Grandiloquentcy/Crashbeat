@@ -1,6 +1,11 @@
 extends CharacterBody2D
 
 # base code made by claude sonnet 4.6 extended, heavy heavy editing done by me
+
+# boss identity — read by CutsceneManager automatically
+var boss_name: String = "THE GRAND KNIGHT"
+var boss_portrait: Texture2D = preload("res://art/knight_portrait.png")
+
 # health
 var max_health: float = 800.0
 var current_health: float = max_health
@@ -58,6 +63,8 @@ func _ready() -> void:
 	shape.radius = 800.0
 	detection.body_entered.connect(_on_player_entered)
 	body_detector.body_entered.connect(_on_body_contact)
+	sprite.flip_h = true
+	sprite.play("idle")  # play idle animation on loop permanently
 
 func _physics_process(delta: float) -> void:
 	if _is_dying or player == null:
