@@ -52,20 +52,23 @@ func _input(event):  # I asked Claude how to keep time precisely, and it let me 
 		already_pressed = false
 		Signals.Combo_Initiated.emit("r")
 		return
+		
+	if event.is_action_pressed(q_attack) and not PlayerStats.combo_mode:
+		combo_press_time = Time.get_ticks_msec()
+		combo_press_key = q_attack
+		already_pressed = false
+		Signals.Combo_Initiated.emit("q")
+		return
 	
 	# evaluate non-combo presses
-	if event.is_action_pressed(q_attack):
-		pressed_key = q_attack
-	elif event.is_action_pressed(r_attack):
-		pressed_key = r_attack
-	elif event.is_action_pressed(left_attack):
+	if event.is_action_pressed(left_attack):
 		pressed_key = left_attack
 	elif event.is_action_pressed(right_attack):
 		pressed_key = right_attack
 	elif event.is_action_pressed(dash):  # dash input
 		pressed_key = dash
 	else:
-		# if no attack key was pressed, we don't need to do any handling so we just escape this iteration
+		# if no relevant key was pressed, we don't need to do any handling so we just escape this iteration
 		return
 
 	if already_pressed: 

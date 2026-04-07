@@ -6,8 +6,10 @@ var slash_type: String #variable to keep track of slash type (short or long)
 func _ready():
 	%SwordHitbox.monitoring = false
 	%SpearHitbox.monitoring = false
+	%BigUpslashHitbox.monitoring = false
 	%SwordHitboxShape.visible = false
 	%SpearHitboxShape.visible = false
+	%BigUpslashHitboxShape.visible = false
 	%EComboHitbox.monitoring = false
 	%EComboHitboxShape.visible = false
 	var mouse_pos = get_global_mouse_position() # track user cursor to detect left or right side slash, and facillitate angular slash
@@ -42,6 +44,11 @@ func _ready():
 		%EComboHitboxShape.visible = true
 		%ECombo.visible = true
 		%EComboAnimation.play("e_combo", -1, 2.0)
+	elif slash_type == "big_upslash":
+		%BigUpslashHitbox.monitoring = true
+		%BigUpslashHitboxShape.visible = true
+		%BigUpslash.visible = true
+		%BigUpslashAnimation.play("big_upslash", -1, 1)
 
 func _on_sword_animation_animation_finished(anim_name: StringName) -> void: # we want to delete slash animation from scene once slash completes
 	if anim_name == "slash":
@@ -56,6 +63,10 @@ func _on_spear_animation_animation_finished(anim_name: StringName) -> void:
 func _on_e_combo_animation_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "e_combo":
 		queue_free()
+		
+func _on_big_upslash_animation_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "big_upslash":
+		queue_free()
 
 func _on_sword_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"): # categorized all enemies into group (category) to distinguish them from other objects
@@ -67,8 +78,12 @@ func _on_spear_hitbox_body_entered(body: Node2D) -> void:
 		if body.has_method("take_damage"):
 			body.take_damage(damage)
 
-
 func _on_e_combo_hitbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemies"):
+		if body.has_method("take_damage"):
+			body.take_damage(damage)
+
+func _on_big_upslash_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
 		if body.has_method("take_damage"):
 			body.take_damage(damage)

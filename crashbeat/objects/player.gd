@@ -18,6 +18,7 @@ var combo_timer: float = 10.0 # how long player has to complete combo after pres
 var combo_on_beat: bool = false # tracks whether a combo press was on beat
 const E_COMBO_SEQ = ["left_click", "right_click", "left_click"] # sequence to complete e combo
 const R_COMBO_SEQ = ["right_click", "left_click", "right_click"] # sequence to complete r combo
+const Q_COMBO_SEQ = ["left_click", "right_click", "left_click", "right_click", "left_click", "right_click", "left_click"]
 var combo_seq_input: Array = [] # empty array to keep track of keys already pressed towards given combo attack 
 
 # dash settings — read from PlayerStats
@@ -109,7 +110,7 @@ func _stop_invincibility() -> void:
 	sprite.modulate = Color(1.0, 1.0, 1.0)  # back to normal
 
 func attack_success(attack_key: String):
-	if attack_key == "e" or attack_key == "r":
+	if attack_key == "e" or attack_key == "r" or attack_key == "q":
 		combo_on_beat = true # key to initiate combo was pressed on beat
 	elif attack_key == "left_click":
 		if PlayerStats.combo_mode: # if combo mode is on, then input presses should be counted towards combo rather than typical attack
@@ -133,7 +134,7 @@ func attack_success(attack_key: String):
 		_try_dash(true)
 
 func attack_failure(attack_key: String):
-	if attack_key == "e" or attack_key == "r":
+	if attack_key == "e" or attack_key == "r" or attack_key == "q":
 		combo_on_beat = false # key was pressed off beat; final combo attack should do less damage
 	elif attack_key == "left_click":    # if this was slashing attack
 		if PlayerStats.combo_mode:
@@ -217,6 +218,13 @@ func spawn_r_combo(damage: float):
 	# this is bc we don't want the boomerang to be tied to player movement; it goes away and then returns to player independently
 	boomerang.global_position = global_position
 	
+func spawn_q_combo(damage: float):
+	var q_combo = weapon_slash.instantiate()
+	q_combo.slash_type = "big_upslash"
+	q_combo.damage = damage
+	add_child(q_combo)
+	q_combo.position = Vector2(0, 0)
+	
 func combo_input(attack_key: String, on_beat: bool):
 	if not PlayerStats.combo_mode: # check in case timer was up, don't want to do anything w/ inputs. avoids error when combo_seq_input cleared on timer up
 		return
@@ -232,6 +240,8 @@ func combo_input(attack_key: String, on_beat: bool):
 		active_seq = E_COMBO_SEQ
 	elif PlayerStats.active_combo == "r":
 		active_seq = R_COMBO_SEQ
+	elif PlayerStats.active_combo == "q":
+		active_seq = Q_COMBO_SEQ
 	
 	if combo_seq_input.size() >= active_seq.size(): # prevents out of bound error, which can occur if user spams
 		return
@@ -249,7 +259,7 @@ func combo_input(attack_key: String, on_beat: bool):
 	
 	var damage: float = PlayerStats.sword_damage_success # keeps track of how much damage to do with each slash
 	
-	match latest_i: # spawn slash/stabs for intermediate inputs within combo, and on final input of combo intiiate final attack
+	match latest_i: # spawn slash/stabs/boomerangs for intermediate inputs within combo, and on final input of combo intiiate final attack
 		0:
 			can_attack = true
 			if PlayerStats.active_combo == "e":
@@ -262,21 +272,42 @@ func combo_input(attack_key: String, on_beat: bool):
 				spawn_slash(damage, true)
 			elif PlayerStats.active_combo == "r":
 				spawn_spear(damage, true)
+			elif PlayerStats.active_combo == "q":
+				combo_attack("r") # spawn boomerang
 		2:
 			can_attack = true
 			if PlayerStats.active_combo == "e":
 				spawn_slash(damage, true)
+				await Signals.Attack_Finished
+				combo_attack("e")
 			elif PlayerStats.active_combo == "r":
 				spawn_spear(damage, true)
+				await Signals.Attack_Finished
+				combo_attack("r")
+			if PlayerStats.active_combo == "e" or PlayerStats.active_combo == "r":
+				PlayerStats.combo_mode = false # reset combo for next time
+				PlayerStats.active_combo = ""
+				combo_seq_input = []
+				return
+		3: # only applies for q combo
+			can_attack = true
+			combo_attack("r") # spawn boomerang
+		4:
+			can_attack = true
+			spawn_slash(damage, true)
+		5:
+			can_attack = true
+			spawn_slash(damage, true)
+		6:
+			can_attack = true
+			spawn_slash(damage, true)
 			await Signals.Attack_Finished
-			if PlayerStats.active_combo == "e":
-				combo_attack("e") # trigger e combo attack
-			elif PlayerStats.active_combo == "r":
-				combo_attack("r") # trigger r combo attack
-			PlayerStats.combo_mode = false # reset combo for next time
+			combo_attack("q")
+			PlayerStats.combo_mode = false
 			PlayerStats.active_combo = ""
 			combo_seq_input = []
 			return
+			
 
 func combo_attack(combo_key: String):
 	var damage: float # keeps track of how much damage to do for final combo attack
@@ -288,6 +319,8 @@ func combo_attack(combo_key: String):
 		spawn_e_combo(PlayerStats.combo_e_damage)
 	elif combo_key == "r":
 		spawn_r_combo(PlayerStats.combo_r_damage)
+	elif combo_key == "q":
+		spawn_q_combo(PlayerStats.combo_q_damage)
 
 func take_damage(amount: float) -> void:
 	if is_dead or is_invincible:  # invincibility frames block damage entirely

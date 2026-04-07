@@ -14,6 +14,7 @@ var sword_damage_failure: float = 5.0
 var spear_damage_success: float = 20.0
 var combo_e_damage: float = 50.0
 var combo_r_damage: float = 30.0
+var combo_q_damage: float = 200.0
 var spear_damage_failure: float = 10.0
 var sword_cooldown: float = 0.5
 var spear_cooldown: float = 1.5

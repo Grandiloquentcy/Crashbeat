@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ht8r0sai6krv" path="res://art/sword_slash.png" id="2_usudv"]
 [ext_resource type="Texture2D" uid="uid://b65pr01co1tj" path="res://art/spear.png" id="3_ftncn"]
 [ext_resource type="Texture2D" uid="uid://dtsccqbw85e5i" path="res://art/KavKrn-removebg-preview.png" id="4_usudv"]
+[ext_resource type="Texture2D" uid="uid://b5n55b88wohfn" path="res://art/transparent_sword_spritesheet.png" id="5_ftncn"]
 
 [sub_resource type="Animation" id="Animation_tepcm"]
 length = 0.001
@@ -92,7 +93,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_68dqk"]
-size = Vector2(115, 70)
+size = Vector2(107.5, 111)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f5cmt"]
 size = Vector2(180.5, 11)
@@ -175,6 +176,45 @@ _data = {
 &"e_combo": SubResource("Animation_ro8x5")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvpem"]
+
+[sub_resource type="Animation" id="Animation_ftncn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+
+[sub_resource type="Animation" id="Animation_hjlkc"]
+resource_name = "big_upslash"
+length = 0.3757
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.075, 0.15, 0.225, 0.3, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 9, 10, 11]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2k7mt"]
+_data = {
+&"RESET": SubResource("Animation_ftncn"),
+&"big_upslash": SubResource("Animation_hjlkc")
+}
+
 [node name="WeaponSlash" type="Node2D" unique_id=571437177]
 script = ExtResource("1_4vnbf")
 
@@ -197,7 +237,7 @@ unique_name_in_owner = true
 
 [node name="SwordHitboxShape" type="CollisionShape2D" parent="SwordHitbox" unique_id=1659972143]
 unique_name_in_owner = true
-position = Vector2(150, -4)
+position = Vector2(76.25, 0.5)
 shape = SubResource("RectangleShape2D_68dqk")
 
 [node name="Spear" type="Sprite2D" parent="." unique_id=1013800825]
@@ -251,9 +291,32 @@ shape = SubResource("RectangleShape2D_ftncn")
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_hjlkc")
 
+[node name="BigUpslash" type="Sprite2D" parent="." unique_id=698756022]
+unique_name_in_owner = true
+visible = false
+position = Vector2(88, 3.0000038)
+scale = Vector2(2.9307227, 2.4199998)
+texture = ExtResource("5_ftncn")
+hframes = 6
+vframes = 5
+frame = 6
+
+[node name="BigUpslashHitbox" type="Area2D" parent="BigUpslash" unique_id=1614826155]
+unique_name_in_owner = true
+
+[node name="BigUpslashHitboxShape" type="CollisionShape2D" parent="BigUpslash/BigUpslashHitbox" unique_id=1728145542]
+unique_name_in_owner = true
+shape = SubResource("RectangleShape2D_hvpem")
+
+[node name="BigUpslashAnimation" type="AnimationPlayer" parent="BigUpslash" unique_id=232703089]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_2k7mt")
+
 [connection signal="animation_finished" from="Slash/SwordAnimation" to="." method="_on_sword_animation_animation_finished"]
 [connection signal="body_entered" from="SwordHitbox" to="." method="_on_sword_hitbox_body_entered"]
 [connection signal="body_entered" from="Spear/SpearHitbox" to="." method="_on_spear_hitbox_body_entered"]
 [connection signal="animation_finished" from="Spear/SpearAnimation" to="." method="_on_spear_animation_animation_finished"]
 [connection signal="body_entered" from="ECombo/EComboHitbox" to="." method="_on_e_combo_hitbox_body_entered"]
 [connection signal="animation_finished" from="ECombo/EComboAnimation" to="." method="_on_e_combo_animation_animation_finished"]
+[connection signal="body_entered" from="BigUpslash/BigUpslashHitbox" to="." method="_on_big_upslash_hitbox_body_entered"]
+[connection signal="animation_finished" from="BigUpslash/BigUpslashAnimation" to="." method="_on_big_upslash_animation_animation_finished"]
