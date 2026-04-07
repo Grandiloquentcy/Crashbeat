@@ -1,25 +1,31 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://hym6aqk61nxe"]
 
 [ext_resource type="Script" uid="uid://y7oyxmc4t8w4" path="res://ui/health_bar.gd" id="1_hbar"]
 
-[node name="HealthBar" type="Control"]
+[node name="HealthBar" type="Control" unique_id=1277361484]
 custom_minimum_size = Vector2(220, 28)
-size = Vector2(220, 28)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 220.0
+offset_bottom = 28.0
 script = ExtResource("1_hbar")
 
-[node name="Outline" type="ColorRect" parent="."]
+[node name="Outline" type="ColorRect" parent="." unique_id=140336077]
+layout_mode = 0
 offset_right = 220.0
 offset_bottom = 28.0
 color = Color(0, 0, 0, 1)
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1416633722]
+layout_mode = 0
 offset_left = 10.0
 offset_top = 4.0
 offset_right = 210.0
 offset_bottom = 24.0
 color = Color(0.4, 0.4, 0.4, 1)
 
-[node name="Bar" type="ColorRect" parent="."]
+[node name="Bar" type="ColorRect" parent="." unique_id=526495657]
+layout_mode = 0
 offset_left = 10.0
 offset_top = 4.0
 offset_right = 210.0

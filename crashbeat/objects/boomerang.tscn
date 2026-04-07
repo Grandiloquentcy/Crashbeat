@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cr343t12847au"]
+
+[ext_resource type="Texture2D" uid="uid://ddtvq7twrfkat" path="res://art/small_boomerang.png" id="1_2uunm"]
+[ext_resource type="Script" uid="uid://cmaexrkamqjaa" path="res://objects/boomerang.gd" id="1_h8sng"]
+
+[sub_resource type="Animation" id="Animation_h8sng"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_1xksk"]
+resource_name = "boomerang"
+length = 0.76666665
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.16666667, 0.26666668, 0.36666667, 0.46666667, 0.56666666, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6gidp"]
+_data = {
+&"RESET": SubResource("Animation_h8sng"),
+&"boomerang": SubResource("Animation_1xksk")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h8sng"]
+radius = 22.0
+height = 50.0
+
+[node name="Boomerang" type="Node2D" unique_id=731144958]
+script = ExtResource("1_h8sng")
+
+[node name="BoomerangSprite" type="Sprite2D" parent="." unique_id=1480676839]
+unique_name_in_owner = true
+position = Vector2(15.5, 16)
+scale = Vector2(2.9375, 3)
+texture = ExtResource("1_2uunm")
+hframes = 8
+
+[node name="BoomerangAnimation" type="AnimationPlayer" parent="BoomerangSprite" unique_id=504278633]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_6gidp")
+
+[node name="BoomerangHitbox" type="Area2D" parent="." unique_id=1147824053]
+unique_name_in_owner = true
+
+[node name="BoomerangShape" type="CollisionShape2D" parent="BoomerangHitbox" unique_id=179115536]
+unique_name_in_owner = true
+position = Vector2(15, 9)
+shape = SubResource("CapsuleShape2D_h8sng")

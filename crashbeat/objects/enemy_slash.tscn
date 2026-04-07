@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://gbsadh1umukc"]
+
+[ext_resource type="Script" uid="uid://ufxu4aioyai7" path="res://objects/enemy_slash.gd" id="1_7ewyp"]
+[ext_resource type="Texture2D" uid="uid://ht8r0sai6krv" path="res://art/sword_slash.png" id="2_ru4ya"]
+
+[sub_resource type="Animation" id="Animation_tepcm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f8mrf"]
+resource_name = "slash"
+length = 0.65
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.55, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 7, 8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.6, 0.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vqs81"]
+_data = {
+&"RESET": SubResource("Animation_tepcm"),
+&"slash": SubResource("Animation_f8mrf")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_68dqk"]
+size = Vector2(115, 70)
+
+[node name="EnemySlash" type="Node2D" unique_id=571437177]
+script = ExtResource("1_7ewyp")
+
+[node name="Slash" type="Sprite2D" parent="." unique_id=894788484]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+scale = Vector2(2, 2)
+texture = ExtResource("2_ru4ya")
+offset = Vector2(75, 0)
+hframes = 3
+vframes = 3
+
+[node name="SwordAnimation" type="AnimationPlayer" parent="Slash" unique_id=837186900]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_vqs81")
+
+[node name="SwordHitbox" type="Area2D" parent="." unique_id=878568548]
+unique_name_in_owner = true
+
+[node name="SwordHitboxShape" type="CollisionShape2D" parent="SwordHitbox" unique_id=1659972143]
+unique_name_in_owner = true
+position = Vector2(150, -4)
+shape = SubResource("RectangleShape2D_68dqk")
+
+[connection signal="animation_finished" from="Slash/SwordAnimation" to="." method="_on_sword_animation_animation_finished"]
+[connection signal="body_entered" from="SwordHitbox" to="." method="_on_sword_hitbox_body_entered"]

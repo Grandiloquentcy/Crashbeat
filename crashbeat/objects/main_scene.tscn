@@ -7,18 +7,15 @@
 [ext_resource type="PackedScene" uid="uid://dcbw1mjuuv0o" path="res://ui/rhythm_bar.tscn" id="4_3i0t0"]
 [ext_resource type="PackedScene" uid="uid://fe13vmhpghih" path="res://objects/small_bones.tscn" id="6_a8md5"]
 [ext_resource type="PackedScene" uid="uid://cm1j2au5udws3" path="res://objects/vertical_brick_wall.tscn" id="7_co6oc"]
+[ext_resource type="PackedScene" uid="uid://nib2mu6j5181" path="res://ui/cooldown_bars.tscn" id="8_av0r6"]
 [ext_resource type="PackedScene" uid="uid://btxpaoxopg2uk" path="res://objects/river_tile.tscn" id="8_kewpi"]
 [ext_resource type="PackedScene" uid="uid://dkijw68qgkadj" path="res://objects/bridge.tscn" id="9_kwrl8"]
 [ext_resource type="PackedScene" path="res://objects/small_rock.tscn" id="10_kwrl8"]
 [ext_resource type="Script" uid="uid://ho87d64t0s73" path="res://objects/attack_input_handler.gd" id="11_fyipr"]
-[ext_resource type="PackedScene" uid="uid://bna63w7v7dvnx" path="res://objects/sniper_enemy.tscn" id="12_1wv7f"]
-[ext_resource type="PackedScene" uid="uid://c18xhdmp2anat" path="res://objects/shotgun_enemy.tscn" id="13_7du5v"]
-[ext_resource type="PackedScene" uid="uid://cjjbcyhbhuinu" path="res://objects/charger_enemy.tscn" id="14_o88wm"]
-[ext_resource type="PackedScene" uid="uid://d1vsf6v0lvnw8" path="res://objects/basic_boss.tscn" id="15_av0r6"]
-[ext_resource type="PackedScene" uid="uid://dw2enxfo1dixi" path="res://objects/wander_enemy.tscn" id="15_binmo"]
 [ext_resource type="PackedScene" path="res://objects/minimap.tscn" id="16_minimap"]
 [ext_resource type="Script" uid="uid://bvqeg3421d774" path="res://objects/world_border.gd" id="17_wborder"]
-[ext_resource type="PackedScene" path="res://ui/health_bar.tscn" id="18_hbar"]
+[ext_resource type="PackedScene" uid="uid://hym6aqk61nxe" path="res://ui/health_bar.tscn" id="18_hbar"]
+[ext_resource type="PackedScene" uid="uid://se1ucw18cf1d" path="res://objects/med_boss_spawner.tscn" id="19_av0r6"]
 [ext_resource type="FontFile" uid="uid://yk13clgllckl" path="res://fonts/Gugi-Regular.ttf" id="19_da54f"]
 [ext_resource type="PackedScene" path="res://objects/upgrade_item.tscn" id="22_csi2k"]
 [ext_resource type="Texture2D" uid="uid://cyp4wootiosvk" path="res://art/tileset2_32by32.png" id="24_wuhwf"]
@@ -2108,14 +2105,14 @@ offset_right = 825.0
 offset_bottom = 153.0
 
 [node name="HealthBar" parent="CanvasLayer" unique_id=707464975 instance=ExtResource("18_hbar")]
-layout_mode = 3
-anchors_preset = 0
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 240.0
 offset_bottom = 48.0
 
 [node name="Minimap" parent="CanvasLayer" unique_id=2061688099 instance=ExtResource("16_minimap")]
+
+[node name="CooldownBars" parent="CanvasLayer" unique_id=891521343 instance=ExtResource("8_av0r6")]
 
 [node name="YsortObjects" type="Node2D" parent="." unique_id=2076071760]
 y_sort_enabled = true
@@ -2312,31 +2309,13 @@ shape = SubResource("RectangleShape2D_right")
 position = Vector2(0, 2)
 navigation_polygon = SubResource("NavigationPolygon_da54f")
 
-[node name="sniper_enemy" parent="." unique_id=453600955 instance=ExtResource("12_1wv7f")]
-position = Vector2(270, 1571)
-
-[node name="sniper_enemy2" parent="." unique_id=2010055982 instance=ExtResource("12_1wv7f")]
-position = Vector2(1757, 147)
-
-[node name="shotgun_enemy" parent="." unique_id=1749740251 instance=ExtResource("13_7du5v")]
-position = Vector2(897, 1243)
-
-[node name="shotgun_enemy2" parent="." unique_id=1181067987 instance=ExtResource("13_7du5v")]
-position = Vector2(3377, 292)
-
-[node name="ChargerEnemy2" parent="." unique_id=141836035 instance=ExtResource("14_o88wm")]
-position = Vector2(2093, 526)
-
-[node name="WanderEnemy" parent="." unique_id=848086628 instance=ExtResource("15_binmo")]
-position = Vector2(1706, 1570)
-
 [node name="Label" type="Label" parent="." unique_id=1192467600]
 offset_right = 659.0
 offset_bottom = 90.0
 theme_override_fonts/font = ExtResource("19_da54f")
 
-[node name="BasicBoss" parent="." unique_id=352006312 instance=ExtResource("15_av0r6")]
-position = Vector2(3246, 1510)
-
 [node name="UpgradeItem" parent="." unique_id=1736094596 instance=ExtResource("22_csi2k")]
 position = Vector2(256, 403)
+
+[node name="MedBossSpawner" parent="." unique_id=1680956664 instance=ExtResource("19_av0r6")]
+position = Vector2(2016, 513)

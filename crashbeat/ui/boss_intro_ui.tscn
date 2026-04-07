@@ -45,7 +45,8 @@ offset_top = -216.0
 offset_right = -3.0
 offset_bottom = 185.0
 texture = ExtResource("2_wsyx1")
-expand_mode = 1
+expand_mode = 2
+stretch_mode = 5
 
 [node name="BossName" type="Label" parent="Card" unique_id=1096447993]
 layout_mode = 0
@@ -53,10 +54,16 @@ offset_left = -1034.0
 offset_top = -67.0
 offset_right = -413.0
 offset_bottom = 98.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("3_o6lk1")
 theme_override_font_sizes/font_size = 80
 text = "THE SCRUNGLY 
       BUNGLY"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="HealthBarContainer" type="Control" parent="." unique_id=1705129261]
 layout_mode = 3
@@ -74,6 +81,9 @@ grow_vertical = 0
 layout_mode = 0
 offset_right = 700.0
 offset_bottom = 39.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("4_wsyx1")
 theme_override_font_sizes/font_size = 27
 text = "THE SCRUNGLY BUNGLY"

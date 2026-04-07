@@ -5,10 +5,20 @@ var current_health: float = max_health
 var is_dead: bool = false
 var melee_cooldown: float = 0.0
 
-# weapon cooldowns — read from PlayerStats
+# weapon cooldowns, read from PlayerStats
 var sword_cooldown: float = 1.0
 var spear_cooldown: float = 1.5
 var can_attack: bool = true
+
+# keeps track of how much of weapon cooldown is left (for ui cooldown bar)
+var sword_cooldown_remaining: float = 0.0
+var spear_cooldown_remaining: float = 0.0
+
+var combo_timer: float = 10.0 # how long player has to complete combo after pressing e
+var combo_on_beat: bool = false # tracks whether a combo press was on beat
+const E_COMBO_SEQ = ["left_click", "right_click", "left_click"] # sequence to complete e combo
+const R_COMBO_SEQ = ["right_click", "left_click", "right_click"] # sequence to complete r combo
+var combo_seq_input: Array = [] # empty array to keep track of keys already pressed towards given combo attack 
 
 # dash settings — read from PlayerStats
 var dash_speed: float = 1200.0    # how fast the dash travels
@@ -23,6 +33,7 @@ var dash_cooldown_timer: float = 0.0  # counts down between dashes
 var dash_direction: Vector2 = Vector2.ZERO
 
 @onready var weapon_slash = preload("res://objects/weapon_slash.tscn")
+@onready var boomerang_scene = preload("res://objects/boomerang.tscn")
 @onready var sprite = $Sprite/%CrashbeatCharacter1
 @onready var ghost_sprite: Sprite2D = %GhostSprite
 
@@ -31,6 +42,7 @@ var _overhead_layer: TileMapLayer = null
 func _ready():
 	Signals.Attack_Success.connect(attack_success)
 	Signals.Attack_Failure.connect(attack_failure)
+	Signals.Combo_Initiated.connect(on_combo_init)
 	$MeleeDetector.body_entered.connect(_on_melee_detector_body_entered)
 	# read starting values from PlayerStats
 	max_health = PlayerStats.max_health
@@ -54,6 +66,8 @@ func _on_stats_changed() -> void:
 func _physics_process(delta):
 	dash_cooldown_timer = maxf(dash_cooldown_timer - delta, 0.0)
 	melee_cooldown = maxf(melee_cooldown - delta, 0.0)
+	sword_cooldown_remaining = maxf(sword_cooldown_remaining - delta, 0.0)
+	spear_cooldown_remaining = maxf(spear_cooldown_remaining - delta, 0.0)
 
 	if is_dashing:
 		# during dash, override normal movement with dash direction
@@ -117,46 +131,185 @@ func _update_ghost_visibility() -> void:
 	ghost_sprite.visible = _overhead_layer.get_cell_source_id(map_pos) != -1
 
 func attack_success(attack_key: String):
-	if attack_key == "left_click":
-		spawn_slash(PlayerStats.sword_damage_success, true)
+	if attack_key == "e" or attack_key == "r":
+		combo_on_beat = true # key to initiate combo was pressed on beat
+	elif attack_key == "left_click":
+		if PlayerStats.combo_mode: # if combo mode is on, then input presses should be counted towards combo rather than typical attack
+			combo_input("left_click", true) 
+		else: # if no combo, normal left click attack
+			if not can_attack: # ignore press entirely if can't attack
+				return
+			if sword_cooldown > PlayerStats.sword_cooldown:
+				sword_cooldown -= 0.5 # decrease cooldown if it was high
+			spawn_slash(PlayerStats.sword_damage_success, true)
 	elif attack_key == "right_click":
-		spawn_spear(PlayerStats.spear_damage_success, true)
+		if PlayerStats.combo_mode:
+			combo_input("right_click", true)
+		else:
+			if not can_attack:
+				return
+			if spear_cooldown > PlayerStats.spear_cooldown:
+				spear_cooldown -= 0.5 # decrease cooldown if it was high
+			spawn_spear(PlayerStats.spear_damage_success, true)
 	elif attack_key == "dash":        # on beat dash — with invincibility
 		_try_dash(true)
 
 func attack_failure(attack_key: String):
-	if attack_key == "left_click":    # if this was slashing attack
-		spawn_slash(PlayerStats.sword_damage_failure, false)
+	if attack_key == "e" or attack_key == "r":
+		combo_on_beat = false # key was pressed off beat; final combo attack should do less damage
+	elif attack_key == "left_click":    # if this was slashing attack
+		if PlayerStats.combo_mode:
+			combo_input("left_click", false)
+		else:
+			if not can_attack:
+				return
+			sword_cooldown += 0.5 # increase cooldown to discourage spamming attack
+			spawn_slash(PlayerStats.sword_damage_failure, false)
 	elif attack_key == "right_click":
-		spawn_spear(PlayerStats.spear_damage_failure, false)
-	elif attack_key == "dash":        # off beat dash — no invincibility
+		if PlayerStats.combo_mode:
+			combo_input("right_click", false)
+		else:
+			if not can_attack:
+				return
+			spear_cooldown += 0.5 # increase cooldown to discourage spamming attack
+			spawn_spear(PlayerStats.spear_damage_failure, false)
+	elif attack_key == "dash":   # off beat dash — no invincibility
 		_try_dash(false)
+
+func on_combo_init(combo_type: String):
+	PlayerStats.combo_mode = true
+	PlayerStats.active_combo = combo_type
+	if combo_seq_input.size() > 0: # if previous combo was started, cancel it to do new one
+		combo_seq_input = []
+	combo_on_beat = false # set default of combo not being on beat; will update based on attack_success(key)
+	PlayerStats.active_combo = combo_type
+	PlayerStats.combo_mode = true
+	can_attack = true
+	melee_cooldown = 0.0
+	Signals.Reset_Already_Pressed.emit() # ensures player can start combo inputs immediately
+	await get_tree().create_timer(combo_timer).timeout
+	if PlayerStats.combo_mode:
+		PlayerStats.combo_mode = false
+		PlayerStats.active_combo = ""
+		combo_seq_input = []
 
 func spawn_slash(damage: float, on_beat: bool):
 	if not can_attack:
 		return
 	can_attack = false
+	if not on_beat and not PlayerStats.combo_mode: # only track remaining cooldown time when cooldown is happening
+		sword_cooldown_remaining = sword_cooldown
 	var slash = weapon_slash.instantiate()
 	slash.slash_type = "short"
 	slash.damage = damage  # set amount of damage to be dealt by slash, if interacting w/ enemy
 	add_child(slash)       # add slash as child of player scene (easiest for position)
 	slash.position = Vector2(0, 0)
-	if not on_beat:
+	if not on_beat and not PlayerStats.combo_mode:
 		await get_tree().create_timer(sword_cooldown).timeout  # implement cooldown for sword
+	Signals.Reset_Already_Pressed.emit()
 	can_attack = true
 
 func spawn_spear(damage: float, on_beat: bool):
 	if not can_attack:
 		return
 	can_attack = false
+	if not on_beat and not PlayerStats.combo_mode: # only track remaining cooldown time when cooldown is happening
+		spear_cooldown_remaining = spear_cooldown
 	var spear = weapon_slash.instantiate()
 	spear.slash_type = "long"
 	spear.damage = damage
 	add_child(spear)
 	spear.position = Vector2(0, 0)
-	if not on_beat:
+	if not on_beat and not PlayerStats.combo_mode:
 		await get_tree().create_timer(spear_cooldown).timeout
+	Signals.Reset_Already_Pressed.emit()
 	can_attack = true
+
+func spawn_e_combo(damage: float):
+	var e_combo = weapon_slash.instantiate()
+	e_combo.slash_type = "e_combo"
+	e_combo.damage = damage
+	add_child(e_combo)
+	e_combo.position = Vector2(0, 0)
+	
+func spawn_r_combo(damage: float):
+	var boomerang = boomerang_scene.instantiate()
+	boomerang.damage = damage
+	get_parent().add_child(boomerang) # note we add boomerang instance to parent scene instead of player;
+	# this is bc we don't want the boomerang to be tied to player movement; it goes away and then returns to player independently
+	boomerang.global_position = global_position
+	
+func combo_input(attack_key: String, on_beat: bool):
+	if not PlayerStats.combo_mode: # check in case timer was up, don't want to do anything w/ inputs. avoids error when combo_seq_input cleared on timer up
+		return
+		
+	if not on_beat: # cancel combo if user pressed one of inputs off beat
+		PlayerStats.combo_mode = false
+		PlayerStats.active_combo = ""
+		combo_seq_input = []
+		return
+	
+	var active_seq: Array
+	if PlayerStats.active_combo == "e":
+		active_seq = E_COMBO_SEQ
+	elif PlayerStats.active_combo == "r":
+		active_seq = R_COMBO_SEQ
+	
+	if combo_seq_input.size() >= active_seq.size(): # prevents out of bound error, which can occur if user spams
+		return
+		
+	combo_seq_input.append(attack_key) # add input to current sequence
+	
+	var latest_i = combo_seq_input.size() - 1 # enables us to check just latest input
+	
+	if combo_seq_input[latest_i] != active_seq[latest_i]:
+		# wrong key was pressed, so combo needs to be cancelled
+		PlayerStats.combo_mode = false
+		PlayerStats.active_combo = ""
+		combo_seq_input = [] # reset inputs for this combo
+		return
+	
+	var damage: float = PlayerStats.sword_damage_success # keeps track of how much damage to do with each slash
+	
+	match latest_i: # spawn slash/stabs for intermediate inputs within combo, and on final input of combo intiiate final attack
+		0:
+			can_attack = true
+			if PlayerStats.active_combo == "e":
+				spawn_slash(damage, true)
+			elif PlayerStats.active_combo == "r":
+				spawn_spear(damage, true)
+		1:
+			can_attack = true
+			if PlayerStats.active_combo == "e":
+				spawn_slash(damage, true)
+			elif PlayerStats.active_combo == "r":
+				spawn_spear(damage, true)
+		2:
+			can_attack = true
+			if PlayerStats.active_combo == "e":
+				spawn_slash(damage, true)
+			elif PlayerStats.active_combo == "r":
+				spawn_spear(damage, true)
+			await Signals.Attack_Finished
+			if PlayerStats.active_combo == "e":
+				combo_attack("e") # trigger e combo attack
+			elif PlayerStats.active_combo == "r":
+				combo_attack("r") # trigger r combo attack
+			PlayerStats.combo_mode = false # reset combo for next time
+			PlayerStats.active_combo = ""
+			combo_seq_input = []
+			return
+
+func combo_attack(combo_key: String):
+	var damage: float # keeps track of how much damage to do for final combo attack
+	if combo_on_beat:
+		damage = PlayerStats.combo_e_damage
+	else:
+		damage = PlayerStats.combo_e_damage * 0.3 # does only 30% of damage it otherwise would have
+	if combo_key == "e":
+		spawn_e_combo(PlayerStats.combo_e_damage)
+	elif combo_key == "r":
+		spawn_r_combo(PlayerStats.combo_r_damage)
 
 func take_damage(amount: float) -> void:
 	if is_dead or is_invincible:  # invincibility frames block damage entirely

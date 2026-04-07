@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://ge8ou585gnta"]
+
+[ext_resource type="Script" uid="uid://dyt303vbahwrv" path="res://objects/knight_boss.gd" id="1_0k1xv"]
+[ext_resource type="Texture2D" uid="uid://mm0kybbd5tam" path="res://art/knight.png" id="2_hxyoy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7842"]
+atlas = ExtResource("2_hxyoy")
+region = Rect2(0, 0, 900, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ew5bn"]
+atlas = ExtResource("2_hxyoy")
+region = Rect2(900, 0, 900, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gppuc"]
+atlas = ExtResource("2_hxyoy")
+region = Rect2(1800, 0, 900, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m33sj"]
+atlas = ExtResource("2_hxyoy")
+region = Rect2(2700, 0, 900, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpgpy"]
+atlas = ExtResource("2_hxyoy")
+region = Rect2(3600, 0, 900, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ya764"]
+atlas = ExtResource("2_hxyoy")
+region = Rect2(4500, 0, 900, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66u1x"]
+atlas = ExtResource("2_hxyoy")
+region = Rect2(5400, 0, 900, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwdop"]
+atlas = ExtResource("2_hxyoy")
+region = Rect2(6300, 0, 900, 900)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8be6i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7842")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ew5bn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gppuc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m33sj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpgpy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ya764")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66u1x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwdop")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0k1xv"]
+size = Vector2(143, 321)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_41txv"]
+radius = 1015.8937
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxyoy"]
+size = Vector2(167, 332)
+
+[node name="KnightBoss" type="CharacterBody2D" unique_id=352006312 groups=["enemies"]]
+script = ExtResource("1_0k1xv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1751897295]
+position = Vector2(11.499999, -66.50001)
+scale = Vector2(0.57666665, 0.57666665)
+sprite_frames = SubResource("SpriteFrames_8be6i")
+animation = &"idle"
+frame_progress = 0.07560559
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2047195011]
+position = Vector2(8.5, 1.5)
+shape = SubResource("RectangleShape2D_0k1xv")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=489000495]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1178881047]
+position = Vector2(-4, 0)
+shape = SubResource("CircleShape2D_41txv")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=130883040]
+
+[node name="BodyDetector" type="Area2D" parent="." unique_id=259097136]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyDetector" unique_id=384514413]
+position = Vector2(6.5, -4)
+shape = SubResource("RectangleShape2D_hxyoy")

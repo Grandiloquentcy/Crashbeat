@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://se1ucw18cf1d"]
+
+[ext_resource type="Script" uid="uid://blidnhj5y2w2x" path="res://objects/med_boss_spawner.gd" id="1_fhknb"]
+
+[node name="MedBossSpawner" type="Node2D" unique_id=1680956664]
+script = ExtResource("1_fhknb")
