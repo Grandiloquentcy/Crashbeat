@@ -10,6 +10,7 @@ radius = 95.02105
 radius = 671.6264
 
 [node name="shotgun_enemy" type="CharacterBody2D" unique_id=453600955 groups=["enemies"]]
+collision_mask = 3
 script = ExtResource("1_dhbqq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=43207688]

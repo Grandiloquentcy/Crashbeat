@@ -10,6 +10,7 @@ radius = 164.02744
 radius = 1015.8937
 
 [node name="BasicBoss" type="CharacterBody2D" unique_id=352006312 groups=["enemies"]]
+collision_mask = 3
 script = ExtResource("1_40pwt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=537821425]

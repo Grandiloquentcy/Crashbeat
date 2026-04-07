@@ -10,6 +10,7 @@ radius = 55.226807
 radius = 459.0
 
 [node name="ChargerEnemy" type="CharacterBody2D" groups=["enemies"] unique_id=1651096695]
+collision_mask = 3
 script = ExtResource("1_4k55b")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1383464975]
