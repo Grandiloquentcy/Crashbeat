@@ -36,6 +36,9 @@ var dash_direction: Vector2 = Vector2.ZERO
 @onready var weapon_slash = preload("res://objects/weapon_slash.tscn")
 @onready var boomerang_scene = preload("res://objects/boomerang.tscn")
 @onready var sprite = $Sprite/%CrashbeatCharacter1
+@onready var ghost_sprite: Sprite2D = %GhostSprite
+
+var _overhead_layer: TileMapLayer = null
 
 func _ready():
 	Signals.Attack_Success.connect(attack_success)
@@ -47,6 +50,9 @@ func _ready():
 	current_health = max_health
 	PlayerStats.stats_changed.connect(_on_stats_changed)
 	Signals.Player_Damaged.emit(current_health, max_health)
+	var overhead_nodes = get_tree().get_nodes_in_group("overhead_tiles")
+	if overhead_nodes.size() > 0:
+		_overhead_layer = overhead_nodes[0] as TileMapLayer
 
 func _on_stats_changed() -> void:
 	max_health = PlayerStats.max_health
@@ -81,6 +87,9 @@ func _physics_process(delta):
 	elif velocity.x > 0:
 		sprite.flip_h = false
 
+	ghost_sprite.flip_h = sprite.flip_h
+	_update_ghost_visibility()
+
 	move_and_slide()
 
 func _try_dash(on_beat: bool) -> void:
@@ -104,10 +113,23 @@ func _end_dash() -> void:
 func _start_invincibility() -> void:
 	is_invincible = true
 	sprite.modulate = Color(1.5, 1.5, 0.3)  # yellow tint to show invincibility is active
+	ghost_sprite.visible = false
 
 func _stop_invincibility() -> void:
 	is_invincible = false
 	sprite.modulate = Color(1.0, 1.0, 1.0)  # back to normal
+
+func _update_ghost_visibility() -> void:
+	if is_invincible:
+		ghost_sprite.visible = false
+		return
+	if _overhead_layer == null:
+		ghost_sprite.visible = false
+		return
+	var map_pos: Vector2i = _overhead_layer.local_to_map(
+		_overhead_layer.to_local(global_position)
+	)
+	ghost_sprite.visible = _overhead_layer.get_cell_source_id(map_pos) != -1
 
 func attack_success(attack_key: String):
 	if attack_key == "e" or attack_key == "r" or attack_key == "q":
