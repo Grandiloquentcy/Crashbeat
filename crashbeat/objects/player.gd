@@ -168,7 +168,7 @@ func attack_failure(attack_key: String):
 		else:
 			if not can_attack:
 				return
-			sword_cooldown += 0.5 # increase cooldown to discourage spamming attack
+			sword_cooldown = min(sword_cooldown + 0.5, PlayerStats.sword_cooldown_max) # increase cooldown to discourage spamming attack
 			spawn_slash(PlayerStats.sword_damage_failure, false)
 	elif attack_key == "right_click":
 		if PlayerStats.combo_mode:
@@ -176,7 +176,7 @@ func attack_failure(attack_key: String):
 		else:
 			if not can_attack:
 				return
-			spear_cooldown += 0.5 # increase cooldown to discourage spamming attack
+			spear_cooldown = min(spear_cooldown + 0.5, PlayerStats.spear_cooldown_max) # increase cooldown to discourage spamming attack
 			spawn_spear(PlayerStats.spear_damage_failure, false)
 	elif attack_key == "dash":   # off beat dash — no invincibility
 		_try_dash(false)
