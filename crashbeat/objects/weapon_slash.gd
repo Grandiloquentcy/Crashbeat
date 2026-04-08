@@ -17,7 +17,6 @@ func _ready():
 	var is_up = mouse_pos.y < 0 and abs(mouse_pos.x) <= 100 # check upslash input
 	var is_down = mouse_pos.y > 0 and abs(mouse_pos.x) <= 100 # check downslash input
 	look_at(get_global_mouse_position())
-	
 	if slash_type == "short":
 		%SwordHitbox.monitoring = true
 		%SwordHitboxShape.visible = true
