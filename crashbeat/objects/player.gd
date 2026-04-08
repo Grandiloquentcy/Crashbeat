@@ -188,11 +188,12 @@ func on_combo_init(combo_type: String):
 	can_attack = true
 	melee_cooldown = 0.0
 	Signals.Reset_Already_Pressed.emit() # ensures player can start combo inputs immediately
-	await get_tree().create_timer(combo_timer).timeout
+	await get_tree().create_timer(combo_timer).timeout # TODO: simple thing to consider adding is diff combo time for diff combos
 	if PlayerStats.combo_mode:
 		PlayerStats.combo_mode = false
 		PlayerStats.active_combo = ""
 		combo_seq_input = []
+		Signals.Combo_Ended.emit()
 
 func spawn_slash(damage: float, on_beat: bool):
 	if not can_attack:
@@ -255,6 +256,7 @@ func combo_input(attack_key: String, on_beat: bool):
 		PlayerStats.combo_mode = false
 		PlayerStats.active_combo = ""
 		combo_seq_input = []
+		Signals.Combo_Ended.emit()
 		return
 	
 	var active_seq: Array
@@ -269,7 +271,6 @@ func combo_input(attack_key: String, on_beat: bool):
 		return
 		
 	combo_seq_input.append(attack_key) # add input to current sequence
-	
 	var latest_i = combo_seq_input.size() - 1 # enables us to check just latest input
 	
 	if combo_seq_input[latest_i] != active_seq[latest_i]:
@@ -277,6 +278,7 @@ func combo_input(attack_key: String, on_beat: bool):
 		PlayerStats.combo_mode = false
 		PlayerStats.active_combo = ""
 		combo_seq_input = [] # reset inputs for this combo
+		Signals.Combo_Ended.emit()
 		return
 	
 	var damage: float = PlayerStats.sword_damage_success # keeps track of how much damage to do with each slash
@@ -310,6 +312,7 @@ func combo_input(attack_key: String, on_beat: bool):
 				PlayerStats.combo_mode = false # reset combo for next time
 				PlayerStats.active_combo = ""
 				combo_seq_input = []
+				Signals.Combo_Ended.emit()
 				return
 		3: # only applies for q combo
 			can_attack = true
@@ -328,6 +331,7 @@ func combo_input(attack_key: String, on_beat: bool):
 			PlayerStats.combo_mode = false
 			PlayerStats.active_combo = ""
 			combo_seq_input = []
+			Signals.Combo_Ended.emit()
 			return
 			
 
