@@ -25,17 +25,18 @@ var time_until_next_beat: float: # variable that is dynamically set to keep trac
 		return beat_interval - frame_time_counter
 
 func _process(delta): # runs every visual frame of game. will use to keep track of elapsed time in song
-	if metronome_enabled:
+	if metronome_enabled and music_player.playing:
 		var previous_time = frame_time_counter
-		frame_time_counter += delta # add elapsed time from last frame
+		
+		var song_pos = music_player.get_playback_position() + AudioServer.get_output_latency()
+		frame_time_counter = fmod(song_pos, beat_interval)
 		
 		# check for half beat 
 		if previous_time < beat_interval * 0.5 and frame_time_counter >= beat_interval * 0.5:
 			Signals.Half_Beat_Pass.emit()
 		
 		# check for full beat
-		if frame_time_counter >= beat_interval: 
-			frame_time_counter -= beat_interval # reset the running total of time elapsed for next comparison
+		if frame_time_counter < previous_time: 
 			# note the reason we avoid resetting it to 0 is so any time that is off will avoid carrying over into 
 			# the next beat; the carryover will adjust it back
 			beat_passed() 

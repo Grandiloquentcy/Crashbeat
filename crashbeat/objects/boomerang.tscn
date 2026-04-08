@@ -64,5 +64,5 @@ unique_name_in_owner = true
 
 [node name="BoomerangShape" type="CollisionShape2D" parent="BoomerangHitbox" unique_id=179115536]
 unique_name_in_owner = true
-position = Vector2(15, 9)
+position = Vector2(22, 14)
 shape = SubResource("CapsuleShape2D_h8sng")

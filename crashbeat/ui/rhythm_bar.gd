@@ -14,6 +14,8 @@ var hit_window = GameSettings.HIT_WINDOW
 var spawned_initial_bars: bool = false
 var active_bars: Array = []
 
+var skip_first_beat: bool = true
+
 var combo_active: bool = false # tracks whether half bars need to be displayed or not
 var half_beat_bars: Array = [] # track half beat bars separately
 
@@ -138,4 +140,7 @@ func play_pulse():
 	anim_played = false
 
 func beat_pass():
+	if skip_first_beat:
+		skip_first_beat = false
+		return
 	spawn_bars()
