@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://nib2mu6j5181" path="res://ui/cooldown_bars.tscn" id="8_av0r6"]
 [ext_resource type="PackedScene" uid="uid://btxpaoxopg2uk" path="res://objects/river_tile.tscn" id="8_kewpi"]
 [ext_resource type="PackedScene" uid="uid://dkijw68qgkadj" path="res://objects/bridge.tscn" id="9_kwrl8"]
+[ext_resource type="PackedScene" uid="uid://hhmb08bro5de" path="res://ui/combo_indicator.tscn" id="10_ax643"]
 [ext_resource type="PackedScene" uid="uid://vjf3t5k1d7ms" path="res://objects/small_rock.tscn" id="10_kwrl8"]
 [ext_resource type="Script" uid="uid://ho87d64t0s73" path="res://objects/attack_input_handler.gd" id="11_fyipr"]
 [ext_resource type="PackedScene" path="res://objects/minimap.tscn" id="16_minimap"]
@@ -3446,6 +3447,8 @@ position = Vector2(2578, 686)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=962830030]
 unique_name_in_owner = true
+
+[node name="ComboIndicator" parent="CanvasLayer" unique_id=697021999 instance=ExtResource("10_ax643")]
 
 [node name="RhythmBar" parent="CanvasLayer" unique_id=888129658 instance=ExtResource("4_3i0t0")]
 offset_left = 447.0
