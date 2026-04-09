@@ -13,12 +13,13 @@ var can_attack: bool = true
 var sword_cooldown_remaining: float = 0.0
 var spear_cooldown_remaining: float = 0.0
 
-var combo_timer: float = 10.0 
-var combo_on_beat: bool = false 
-const E_COMBO_SEQ = ["left_click", "right_click", "left_click"] 
-const R_COMBO_SEQ = ["right_click", "left_click", "right_click"] 
+var combo_timer: float = 10.0
+var combo_timer_ref: SceneTreeTimer = null
+var combo_on_beat: bool = false
+const E_COMBO_SEQ = ["left_click", "right_click", "left_click"]
+const R_COMBO_SEQ = ["right_click", "left_click", "right_click"]
 const Q_COMBO_SEQ = ["left_click", "right_click", "left_click", "right_click", "left_click", "right_click", "left_click"]
-var combo_seq_input: Array = [] 
+var combo_seq_input: Array = []
 
 var combo_time_remaining: float = 0.0
 
@@ -28,16 +29,15 @@ var dash_duration = PlayerStats.dash_duration
 var dash_cooldown = PlayerStats.dash_cooldown
 
 # --- KING'S CHARIOT VARIABLES ---
-var bashed_enemies: Array = [] 
-var extra_invincibility_timer: float = 0.0 
-# We use this to prevent console spam while still debugging
+var bashed_enemies: Array = []
+var extra_invincibility_timer: float = 0.0
 var _debug_chariot_notified: bool = false
 
 # dash state
 var is_dashing: bool = false
-var is_invincible: bool = false   
-var dash_timer: float = 0.0       
-var dash_cooldown_timer: float = 0.0  
+var is_invincible: bool = false
+var dash_timer: float = 0.0
+var dash_cooldown_timer: float = 0.0
 var dash_direction: Vector2 = Vector2.ZERO
 
 @onready var weapon_slash = preload("res://objects/weapon_slash.tscn")
@@ -66,14 +66,13 @@ func _ready():
 
 func _on_stats_changed() -> void:
 	max_health = PlayerStats.max_health
-	current_health = PlayerStats.current_health 
+	current_health = PlayerStats.current_health
 	dash_speed = PlayerStats.dash_speed
 	dash_duration = PlayerStats.dash_duration
 	dash_cooldown = PlayerStats.dash_cooldown
 	sword_cooldown = PlayerStats.sword_cooldown
 	spear_cooldown = PlayerStats.spear_cooldown
 	
-	# Force refresh check for King's Chariot
 	if PlayerStats.has_kings_chariot and not _debug_chariot_notified:
 		print("PLAYER SCRIPT: King's Chariot upgrade detected and active!")
 		_debug_chariot_notified = true
@@ -95,11 +94,8 @@ func _physics_process(delta):
 	if is_dashing:
 		dash_timer -= delta
 		velocity = dash_direction * dash_speed
+		move_and_slide()
 		
-		# Important: move_and_slide returns true if a collision occurred
-		move_and_slide() 
-		
-		# We check for the upgrade directly from PlayerStats to be safe
 		if PlayerStats.has_kings_chariot:
 			_check_chariot_collisions()
 		
@@ -121,15 +117,13 @@ func _check_chariot_collisions() -> void:
 	var space = get_world_2d().direct_space_state
 
 	var query = PhysicsShapeQueryParameters2D.new()
-	
-	# Use the player's own collision shape, expanded slightly for forgiveness
-	var shape = $CollisionShape2D.shape  # adjust node path if needed
+	var shape = $CollisionShape2D.shape
 	query.shape = shape
 	query.transform = $CollisionShape2D.global_transform
-	query.collision_mask = 2  # ← SET THIS to whichever layer your enemies live on
-	query.exclude = [self]    # don't detect ourselves
+	query.collision_mask = 2
+	query.exclude = [self]
 
-	var results = space.intersect_shape(query, 10)  # max 10 hits
+	var results = space.intersect_shape(query, 10)
 
 	for result in results:
 		var body = result["collider"]
@@ -139,13 +133,10 @@ func _check_chariot_collisions() -> void:
 
 func _attempt_bash(enemy: Node2D):
 	if not bashed_enemies.has(enemy):
-		# PRINT A: Did we touch them?
 		print("CONTACT WITH: ", enemy.name, " | Invincible: ", is_invincible)
-		
 		if is_invincible:
 			_do_chariot_bash(enemy)
 		else:
-			# PRINT B: This prints if you hit them but weren't on-beat
 			print("BASH FAILED: Dash was off-beat (Not Invincible)")
 
 func _do_chariot_bash(enemy: Node2D) -> void:
@@ -172,7 +163,7 @@ func _try_dash(on_beat: bool) -> void:
 	dash_timer = dash_duration
 	dash_cooldown_timer = dash_cooldown
 	dash_direction = direction.normalized()
-	bashed_enemies.clear() 
+	bashed_enemies.clear()
 	
 	if on_beat:
 		_start_invincibility()
@@ -184,12 +175,12 @@ func _end_dash() -> void:
 
 func _start_invincibility() -> void:
 	is_invincible = true
-	sprite.modulate = Color(1.5, 1.5, 0.3) 
+	sprite.modulate = Color(1.5, 1.5, 0.3)
 	ghost_sprite.visible = false
 
 func _stop_invincibility() -> void:
 	is_invincible = false
-	sprite.modulate = Color(1.0, 1.0, 1.0) 
+	sprite.modulate = Color(1.0, 1.0, 1.0)
 
 func _update_ghost_visibility() -> void:
 	if is_invincible:
@@ -205,14 +196,14 @@ func _update_ghost_visibility() -> void:
 
 func attack_success(attack_key: String):
 	if attack_key == "e" or attack_key == "r" or attack_key == "q":
-		combo_on_beat = true 
+		combo_on_beat = true
 	elif attack_key == "left_click":
-		if PlayerStats.combo_mode: 
-			combo_input("left_click", true) 
-		else: 
+		if PlayerStats.combo_mode:
+			combo_input("left_click", true)
+		else:
 			if not can_attack: return
 			if sword_cooldown > PlayerStats.sword_cooldown:
-				sword_cooldown -= 0.5 
+				sword_cooldown -= 0.5
 			spawn_slash(PlayerStats.sword_damage_success, true)
 	elif attack_key == "right_click":
 		if PlayerStats.combo_mode:
@@ -220,7 +211,7 @@ func attack_success(attack_key: String):
 		else:
 			if not can_attack: return
 			if spear_cooldown > PlayerStats.spear_cooldown:
-				spear_cooldown -= 0.5 
+				spear_cooldown -= 0.5
 			spawn_spear(PlayerStats.spear_damage_success, true)
 	elif attack_key == "dash":
 		_try_dash(true)
@@ -229,20 +220,20 @@ func attack_failure(attack_key: String):
 	if PlayerStats.has_queens_gambit:
 		_apply_queens_penalty()
 	if attack_key == "e" or attack_key == "r" or attack_key == "q":
-		combo_on_beat = false 
+		combo_on_beat = false
 	elif attack_key == "left_click":
 		if PlayerStats.combo_mode:
 			combo_input("left_click", false)
 		else:
 			if not can_attack: return
-			sword_cooldown = min(sword_cooldown + 0.5, PlayerStats.sword_cooldown_max) 
+			sword_cooldown = min(sword_cooldown + 0.5, PlayerStats.sword_cooldown_max)
 			spawn_slash(PlayerStats.sword_damage_failure, false)
 	elif attack_key == "right_click":
 		if PlayerStats.combo_mode:
 			combo_input("right_click", false)
 		else:
 			if not can_attack: return
-			spear_cooldown = min(spear_cooldown + 0.5, PlayerStats.spear_cooldown_max) 
+			spear_cooldown = min(spear_cooldown + 0.5, PlayerStats.spear_cooldown_max)
 			spawn_spear(PlayerStats.spear_damage_failure, false)
 	elif attack_key == "dash":
 		_try_dash(false)
@@ -250,12 +241,12 @@ func attack_failure(attack_key: String):
 func _apply_queens_penalty() -> void:
 	current_health -= PlayerStats.queens_gambit_penalty_amount
 	current_health = maxf(current_health, 0.0)
-	PlayerStats.current_health = current_health 
+	PlayerStats.current_health = current_health
 	Signals.Player_Damaged.emit(current_health, max_health)
 	if current_health <= 0 and not is_dead:
 		is_dead = true
 		Signals.Player_Died.emit()
-		
+
 func heal(amount: float) -> void:
 	if is_dead: return
 	current_health += amount
@@ -264,15 +255,23 @@ func heal(amount: float) -> void:
 	Signals.Player_Damaged.emit(current_health, max_health)
 
 func on_combo_init(combo_type: String):
+	if combo_timer_ref != null:
+		combo_timer_ref.timeout.disconnect(_on_combo_timeout)
+		
 	PlayerStats.combo_mode = true
 	PlayerStats.active_combo = combo_type
 	combo_seq_input = []
-	combo_on_beat = false 
+	combo_on_beat = false
 	can_attack = true
 	combo_time_remaining = combo_timer
 	melee_cooldown = 0.0
-	Signals.Reset_Already_Pressed.emit() 
-	await get_tree().create_timer(combo_timer).timeout 
+	Signals.Reset_Already_Pressed.emit()
+	
+	combo_timer_ref = get_tree().create_timer(combo_timer)
+	combo_timer_ref.timeout.connect(_on_combo_timeout)
+
+func _on_combo_timeout():
+	combo_timer_ref = null
 	if PlayerStats.combo_mode:
 		PlayerStats.combo_mode = false
 		PlayerStats.active_combo = ""
@@ -286,11 +285,11 @@ func spawn_slash(damage: float, on_beat: bool):
 		sword_cooldown_remaining = sword_cooldown
 	var slash = weapon_slash.instantiate()
 	slash.slash_type = "short"
-	slash.damage = damage 
-	add_child(slash) 
+	slash.damage = damage
+	add_child(slash)
 	slash.position = Vector2(0, 0)
 	if not on_beat and not PlayerStats.combo_mode:
-		await get_tree().create_timer(sword_cooldown).timeout 
+		await get_tree().create_timer(sword_cooldown).timeout
 	Signals.Reset_Already_Pressed.emit()
 	can_attack = true
 
@@ -315,23 +314,23 @@ func spawn_e_combo(damage: float):
 	e_combo.damage = damage
 	add_child(e_combo)
 	e_combo.position = Vector2(0, 0)
-	
+
 func spawn_r_combo(damage: float):
 	var boomerang = boomerang_scene.instantiate()
 	boomerang.damage = damage
 	get_parent().add_child(boomerang)
 	boomerang.global_position = global_position
-	
+
 func spawn_q_combo(damage: float):
 	var q_combo = weapon_slash.instantiate()
 	q_combo.slash_type = "big_upslash"
 	q_combo.damage = damage
 	add_child(q_combo)
 	q_combo.position = Vector2(0, 0)
-	
+
 func combo_input(attack_key: String, on_beat: bool):
 	if not PlayerStats.combo_mode: return
-	if not on_beat: 
+	if not on_beat:
 		PlayerStats.combo_mode = false
 		PlayerStats.active_combo = ""
 		combo_seq_input = []
@@ -346,7 +345,7 @@ func combo_input(attack_key: String, on_beat: bool):
 	if combo_seq_input.size() >= active_seq.size(): return
 		
 	combo_seq_input.append(attack_key)
-	var latest_i = combo_seq_input.size() - 1 
+	var latest_i = combo_seq_input.size() - 1
 	
 	if combo_seq_input[latest_i] != active_seq[latest_i]:
 		PlayerStats.combo_mode = false
@@ -355,7 +354,7 @@ func combo_input(attack_key: String, on_beat: bool):
 		Signals.Combo_Ended.emit()
 		return
 	
-	var damage: float = PlayerStats.sword_damage_success 
+	var damage: float = PlayerStats.sword_damage_success
 	match latest_i:
 		0, 1:
 			can_attack = true
@@ -373,7 +372,7 @@ func combo_input(attack_key: String, on_beat: bool):
 				combo_attack("r")
 			if PlayerStats.active_combo == "e" or PlayerStats.active_combo == "r":
 				_reset_combo_state()
-		3: 
+		3:
 			can_attack = true
 			combo_attack("r")
 		4, 5:
@@ -402,7 +401,7 @@ func take_damage(amount: float) -> void:
 	if is_dead or is_invincible: return
 	current_health -= amount
 	current_health = maxf(current_health, 0.0)
-	PlayerStats.current_health = current_health 
+	PlayerStats.current_health = current_health
 	Signals.Player_Damaged.emit(current_health, max_health)
 	if current_health <= 0:
 		is_dead = true
