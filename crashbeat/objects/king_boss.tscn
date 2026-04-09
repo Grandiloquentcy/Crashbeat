@@ -11,7 +11,7 @@ radius = 789.03107
 
 [node name="KingBoss" type="CharacterBody2D" unique_id=404128245 groups=["enemies"]]
 scale = Vector2(0.4, 0.4)
-collision_layer = 2
+collision_layer = 3
 script = ExtResource("1_sgye5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=237021699]

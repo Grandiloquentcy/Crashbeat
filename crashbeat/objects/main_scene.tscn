@@ -23,7 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://cyp4wootiosvk" path="res://art/tileset2_32by32.png" id="24_wuhwf"]
 [ext_resource type="PackedScene" uid="uid://c6876km0h8jp2" path="res://objects/enemies/catapult.tscn" id="27_0e6jq"]
 [ext_resource type="PackedScene" uid="uid://doeb2arm4jqro" path="res://objects/enemies/lowknight.tscn" id="27_ax643"]
-[ext_resource type="Script" path="res://objects/dungeon_room_lock.gd" id="30_drl"]
+[ext_resource type="Script" uid="uid://eq63w5non85t" path="res://objects/dungeon_room_lock.gd" id="30_drl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wajwy"]
 texture = ExtResource("2_wuhwf")
@@ -4186,14 +4186,8 @@ position = Vector2(1369, -1341)
 
 [node name="DungeonEnemies" type="Node2D" parent="." unique_id=1234567894]
 
-[node name="Catapult3" parent="DungeonEnemies" unique_id=1352393038 instance=ExtResource("27_0e6jq")]
-position = Vector2(2710, -1585)
-
 [node name="highknight" parent="DungeonEnemies" unique_id=516389567 instance=ExtResource("23_s5awm")]
 position = Vector2(481.00006, -1825)
-
-[node name="Ballista" parent="DungeonEnemies" unique_id=2070250417 instance=ExtResource("24_0e6jq")]
-position = Vector2(2680, -1220)
 
 [node name="MedBossSpawner2" parent="." unique_id=1680956664 instance=ExtResource("19_av0r6")]
 position = Vector2(2894, -1339)
