@@ -272,7 +272,7 @@ unique_name_in_owner = true
 visible = false
 position = Vector2(21.029625, 0.46732426)
 rotation = 0.79818934
-scale = Vector2(1.4766165, 1.4752574)
+scale = Vector2(0.7723873, 0.7716764)
 texture = ExtResource("4_usudv")
 region_enabled = true
 region_rect = Rect2(389, 22, 63, 62)
@@ -303,6 +303,7 @@ frame = 6
 
 [node name="BigUpslashHitbox" type="Area2D" parent="BigUpslash" unique_id=1614826155]
 unique_name_in_owner = true
+visible = false
 
 [node name="BigUpslashHitboxShape" type="CollisionShape2D" parent="BigUpslash/BigUpslashHitbox" unique_id=1728145542]
 unique_name_in_owner = true
