@@ -16,6 +16,7 @@ var active_bars: Array = []
 var combo_active: bool = false # tracks whether half bars need to be displayed or not
 var half_beat_bars: Array = [] # track half beat bars separately
 
+var center_x: float = 0.0 # x position of the center dot in local space (screen center)
 var dot_radius: float = 0.0 # variable to store radius of center dot (for bar offset in center)
 
 var anim_played: bool = false # bool to keep track of whether the animation for the center dot has already been played or not
@@ -27,8 +28,9 @@ func _ready():
 	Signals.Half_Beat_Pass.connect(half_beat_pass)
 	Signals.Combo_Initiated.connect(on_combo_start)
 	Signals.Combo_Ended.connect(on_combo_end)
-	# position center dot at center of rhythm bar
-	center_dot.position.x = BAR_WIDTH / 2
+	# position center dot at horizontal center of screen
+	center_x = get_viewport().get_visible_rect().size.x / 2.0
+	center_dot.position.x = center_x
 	dot_radius = (center_dot.texture.get_width() * center_dot.scale.x) / 2.0
 	bar_sprite.visible = false # hide the template bar
 	
@@ -49,10 +51,10 @@ func _process(delta):
 		
 		if side == "left":
 			bar.position.x += speed * capped_delta * 1000.0
-			bar.visible = bar.position.x < BAR_WIDTH / 2 - dot_radius # hide when inside dot
+			bar.visible = bar.position.x < center_x - dot_radius # hide when inside dot
 		else:
 			bar.position.x -= speed * capped_delta * 1000.0
-			bar.visible = bar.position.x > BAR_WIDTH / 2 + dot_radius # hide when inside dot
+			bar.visible = bar.position.x > center_x + dot_radius # hide when inside dot
 	
 	# begin animation half hit-window before the beat so its length is adjusted to hit window
 	var half_window_sec: float = (hit_window / 1000.0) / 2.0
@@ -73,10 +75,10 @@ func spawn_bars():
 			var offset = (i - 1) * TRAVEL_DIST # each bar starts 1 extra beat_interval "distance" from center
 			
 			if side == "left":
-				bar.position.x = half_w - offset # spawn on left side of rhythm bar
+				bar.position.x = center_x - TRAVEL_DIST + half_w - offset # spawn on left side of rhythm bar
 				bar.rotation = PI # set so vertical
 			else:
-				bar.position.x = BAR_WIDTH - half_w + offset # spawn on right side of rhythm bar
+				bar.position.x = center_x + TRAVEL_DIST - half_w + offset # spawn on right side of rhythm bar
 				bar.rotation = -PI # set so vertical. if it was not symmetric this would flip it too (in case we want to change bar in future)
 			
 			add_child(bar)
@@ -124,10 +126,10 @@ func spawn_half_beat_bars(offset_fraction: float = 0.0):
 		
 		if side == "left":
 			# offset_fraction = 0.5 indicates spawning bar halfway in, and 0.0 means spawning at edge
-			bar.position.x = half_w + (TRAVEL_DIST * offset_fraction)
+			bar.position.x = center_x - TRAVEL_DIST + half_w + (TRAVEL_DIST * offset_fraction)
 			bar.rotation = PI
 		else:
-			bar.position.x = BAR_WIDTH - half_w - (TRAVEL_DIST * offset_fraction)
+			bar.position.x = center_x + TRAVEL_DIST - half_w - (TRAVEL_DIST * offset_fraction)
 			bar.rotation = -PI
 			
 		add_child(bar)

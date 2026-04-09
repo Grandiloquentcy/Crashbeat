@@ -4115,9 +4115,7 @@ unique_name_in_owner = true
 [node name="ComboIndicator" parent="CanvasLayer" unique_id=697021999 instance=ExtResource("10_ax643")]
 
 [node name="RhythmBar" parent="CanvasLayer" unique_id=888129658 instance=ExtResource("4_3i0t0")]
-offset_left = 507.0
 offset_top = 562.0
-offset_right = 507.0
 offset_bottom = 562.0
 
 [node name="FeedbackTextAnchor" type="Control" parent="CanvasLayer" unique_id=118136551]
