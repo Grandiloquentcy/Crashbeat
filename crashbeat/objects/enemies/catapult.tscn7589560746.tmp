@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c6876km0h8jp2"]
+
+[ext_resource type="Script" uid="uid://bfikhuxwvorhi" path="res://objects/enemies/catapult.gd" id="1_3alk2"]
+[ext_resource type="Texture2D" uid="uid://behb7bnbri8l0" path="res://art/catapultsad.png" id="2_udkgh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5i846"]
+size = Vector2(743, 274)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g11ca"]
+radius = 786.2296
+
+[node name="Catapult" type="CharacterBody2D" unique_id=1352393038 groups=["enemies"]]
+scale = Vector2(0.15, 0.15)
+script = ExtResource("1_3alk2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1296699754]
+texture = ExtResource("2_udkgh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1515747481]
+position = Vector2(-0.5, 127)
+shape = SubResource("RectangleShape2D_5i846")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1804686088]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=159097261]
+shape = SubResource("CircleShape2D_g11ca")

@@ -99,6 +99,7 @@ script = ExtResource("1_7ewyp")
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 z_index = 1
+position = Vector2(-54, 0)
 scale = Vector2(2, 2)
 texture = ExtResource("2_ru4ya")
 offset = Vector2(75, 0)
@@ -111,11 +112,12 @@ libraries/ = SubResource("AnimationLibrary_vqs81")
 
 [node name="SwordHitbox" type="Area2D" parent="." unique_id=878568548]
 unique_name_in_owner = true
+collision_mask = 8
 
 [node name="SwordHitboxShape" type="CollisionShape2D" parent="SwordHitbox" unique_id=1659972143]
 unique_name_in_owner = true
-position = Vector2(150, -4)
+position = Vector2(95, -4)
 shape = SubResource("RectangleShape2D_68dqk")
 
 [connection signal="animation_finished" from="Slash/SwordAnimation" to="." method="_on_sword_animation_animation_finished"]
-[connection signal="body_entered" from="SwordHitbox" to="." method="_on_sword_hitbox_body_entered"]
+[connection signal="area_entered" from="SwordHitbox" to="." method="_on_sword_hitbox_area_entered"]

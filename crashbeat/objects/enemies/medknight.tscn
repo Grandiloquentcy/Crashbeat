@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://mg426sm5ayh"]
+
+[ext_resource type="Script" uid="uid://bc4boujehevte" path="res://objects/enemies/medknight.gd" id="1_7nsrt"]
+[ext_resource type="Texture2D" uid="uid://pa40l5tv5621" path="res://art/highknight.png" id="1_k3g7r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nsrt"]
+atlas = ExtResource("1_k3g7r")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c40va"]
+atlas = ExtResource("1_k3g7r")
+region = Rect2(0, 1024, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5vla"]
+atlas = ExtResource("1_k3g7r")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f7lwv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7nsrt")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c40va")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5vla")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kft3l"]
+radius = 115.0
+height = 328.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rn0mr"]
+radius = 640.01953
+
+[node name="medknight" type="CharacterBody2D" unique_id=1975117950]
+scale = Vector2(0.13, 0.13)
+script = ExtResource("1_7nsrt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=611620384]
+sprite_frames = SubResource("SpriteFrames_f7lwv")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1760120103]
+shape = SubResource("CapsuleShape2D_kft3l")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1427387859]
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=2041169519]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1418965407]
+shape = SubResource("CircleShape2D_rn0mr")

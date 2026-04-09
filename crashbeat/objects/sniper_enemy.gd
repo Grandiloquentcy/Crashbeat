@@ -99,6 +99,7 @@ func _fire_snipe() -> void:
 	var bullet = BULLET.instantiate()
 	bullet.global_position = global_position
 	bullet.direction = base_dir
+	bullet.damage = 15.0
 	get_tree().root.add_child(bullet)
 
 func _pick_new_wander_target() -> void:

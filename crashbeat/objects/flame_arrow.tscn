@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://rh3oj1dk8aft"]
+
+[ext_resource type="Script" uid="uid://brgkwvnlk4vfu" path="res://flame_arrow.gd" id="1_2hqjd"]
+[ext_resource type="Texture2D" uid="uid://binhi68gtn2my" path="res://art/1_10.png" id="2_yoswo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e8b45"]
+size = Vector2(168, 10)
+
+[node name="FlameArrow" type="Area2D" unique_id=2092869682]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_2hqjd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1514044424]
+position = Vector2(74, 0)
+scale = Vector2(2.48, 1)
+texture = ExtResource("2_yoswo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=294791069]
+position = Vector2(56, 1)
+shape = SubResource("RectangleShape2D_e8b45")

@@ -25,7 +25,7 @@
 [ext_resource type="FontFile" uid="uid://yk13clgllckl" path="res://fonts/Gugi-Regular.ttf" id="19_da54f"]
 [ext_resource type="PackedScene" uid="uid://b07nhhdh6x0xu" path="res://objects/upgrade_item.tscn" id="22_csi2k"]
 [ext_resource type="Texture2D" uid="uid://cyp4wootiosvk" path="res://art/tileset2_32by32.png" id="24_wuhwf"]
-[ext_resource type="PackedScene" uid="uid://doeb2arm4jqro" path="res://objects/enemies/lowknight.tscn" id="25_ax643"]
+[ext_resource type="PackedScene" uid="uid://c6876km0h8jp2" path="res://objects/enemies/catapult.tscn" id="27_0e6jq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wajwy"]
 texture = ExtResource("2_wuhwf")
@@ -3993,7 +3993,7 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(-35, -17, 3499, -23, 35
 script = ExtResource("1_r2qrm")
 
 [node name="DungeonTileMap" type="Node2D" parent="." unique_id=1883033849]
-position = Vector2(2340, -2016)
+position = Vector2(2337, -2013)
 scale = Vector2(2, 2)
 
 [node name="DungeonGround" type="TileMapLayer" parent="DungeonTileMap" unique_id=2119225381]
@@ -4307,8 +4307,5 @@ position = Vector2(256, 403)
 [node name="MedBossSpawner" parent="." unique_id=1680956664 instance=ExtResource("19_av0r6")]
 position = Vector2(2016, 513)
 
-[node name="MedBossSpawner2" parent="." unique_id=1628959014 instance=ExtResource("19_av0r6")]
-position = Vector2(2708, -1083)
-
-[node name="lowknight" parent="." unique_id=1205494958 instance=ExtResource("25_ax643")]
-position = Vector2(1369, -1341)
+[node name="Catapult2" parent="." unique_id=1079607009 instance=ExtResource("27_0e6jq")]
+position = Vector2(882, -760)

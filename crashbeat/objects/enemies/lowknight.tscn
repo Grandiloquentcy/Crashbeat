@@ -45,7 +45,7 @@ height = 322.0
 radius = 1052.0118
 
 [node name="lowknight" type="CharacterBody2D" unique_id=1205494958 groups=["enemies"]]
-scale = Vector2(0.15, 0.15)
+scale = Vector2(0.1, 0.1)
 script = ExtResource("1_ptifb")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1740431351]
@@ -62,6 +62,3 @@ shape = SubResource("CapsuleShape2D_d7osr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1378162360]
 shape = SubResource("CircleShape2D_kvtky")
-
-[node name="WeaponHolder" type="Marker2D" parent="." unique_id=210027567]
-position = Vector2(-59, 74)

@@ -3,13 +3,10 @@
 [ext_resource type="Script" uid="uid://bvapbavef7lli" path="res://objects/player.gd" id="1_ykyjo"]
 [ext_resource type="PackedScene" uid="uid://1wehcclpek11" path="res://objects/sprite.tscn" id="2_uxov2"]
 [ext_resource type="Texture2D" uid="uid://n4tba1njeop2" path="res://art/Crashbeat_character1.png" id="3_ghost"]
-[ext_resource type="Shader" path="res://shaders/occlusion_silhouette.gdshader" id="4_shader"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ghost"]
-shader = ExtResource("4_shader")
+[ext_resource type="Shader" uid="uid://cau2ckvob3jpj" path="res://shaders/occlusion_silhouette.gdshader" id="4_shader"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hqtel"]
-radius = 12.0
+radius = 11.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
 radius = 79.0
@@ -19,6 +16,9 @@ radius = 21.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ykyjo"]
 size = Vector2(27, 8)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ghost"]
+shader = ExtResource("4_shader")
 
 [node name="Player" type="CharacterBody2D" unique_id=433887511 groups=["player"]]
 collision_mask = 2
@@ -37,6 +37,10 @@ position = Vector2(-1, -1)
 zoom = Vector2(2, 2)
 
 [node name="HitBox" type="Area2D" parent="." unique_id=639609445]
+collision_layer = 8
+collision_mask = 16
+monitoring = true
+monitorable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=705880235]
 position = Vector2(-1, -1)
@@ -44,7 +48,8 @@ shape = SubResource("CircleShape2D_onrkg")
 
 [node name="MeleeDetector" type="Area2D" parent="." unique_id=125619248]
 position = Vector2(-1, -1)
-collision_layer = 0
+collision_layer = 16
+monitorable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeDetector" unique_id=2039300585]
 shape = SubResource("CircleShape2D_melee")
@@ -53,13 +58,13 @@ shape = SubResource("CircleShape2D_melee")
 position = Vector2(1.5, 29)
 shape = SubResource("RectangleShape2D_ykyjo")
 
-[node name="GhostSprite" type="Sprite2D" parent="."]
+[node name="GhostSprite" type="Sprite2D" parent="." unique_id=319568620]
 unique_name_in_owner = true
+visible = false
+z_index = 100
+z_as_relative = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_ghost")
 position = Vector2(0, 1)
 scale = Vector2(2, 2)
-texture_filter = 1
-z_as_relative = false
-z_index = 100
-visible = false
 texture = ExtResource("3_ghost")
-material = SubResource("ShaderMaterial_ghost")

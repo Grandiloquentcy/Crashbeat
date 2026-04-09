@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export_group("Stats")
 @export var max_health: float = 50.0
-@export var speed: float = 120.0
+@export var speed: float = 80.0
 @export var melee_damage: float = 15.0
 @export var attack_range: float = 60.0 # Adjusted so he doesn't stop too far away
 @export var windup_duration: float = 0.5
@@ -98,6 +98,7 @@ func _do_swing() -> void:
 	
 	add_child(slash)
 	slash.position = Vector2.ZERO
+	slash.global_position = global_position + dir * -25.0
 	
 	# --- SCALE DOWN HERE ---
 	# Option A: Absolute scale (Ignore Knight's size entirely)
@@ -127,7 +128,7 @@ func take_damage(amount: float) -> void:
 func _flash_hit() -> void:
 	if _hit_tween: _hit_tween.kill()
 	_hit_tween = create_tween()
-	sprite.self_modulate = Color(10, 10, 10, 1) # Bright white flash
+	sprite.self_modulate = Color(9.999, 0.0, 0.0, 1.0) # Bright white flash
 	_hit_tween.tween_property(sprite, "self_modulate", Color(1, 1, 1, 1), 0.1)
 
 func _die() -> void:
