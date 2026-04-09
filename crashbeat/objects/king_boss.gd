@@ -30,11 +30,11 @@ var attacks_required_before_summon: int = 3
 
 # tracking barrage settings
 var barrage_count: int = 15           # number of tracking bullets
-var barrage_interval: float = 0.12    # delay between each bullet
+var barrage_interval: float = 0.2    # delay between each bullet
 
 # triple shotgun settings
 var shotgun_pellets: int = 5          # bullets per shotgun blast
-var shotgun_spread: float = 75.0      # total spread angle in degrees
+var shotgun_spread: float = 120.0      # total spread angle in degrees
 var shotgun_shots: int = 3            # number of shotgun blasts
 var shotgun_shot_delay: float = 0.7   # delay between each blast
 

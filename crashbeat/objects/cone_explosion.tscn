@@ -70,5 +70,5 @@ script = ExtResource("1_t2641")
 shape = SubResource("CircleShape2D_sb8kt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2086538956]
-scale = Vector2(6.9375, 6.9375)
+scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_et1pr")

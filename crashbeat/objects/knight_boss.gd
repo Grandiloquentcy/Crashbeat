@@ -14,12 +14,12 @@ var _hit_tween: Tween
 var ui: Node = null  # set by CutsceneManager after cutscene
 
 # movement
-var wander_speed: float = 80.0       # speed when wandering toward player
-var charge_speed: float = 500.0      # speed during charge attack
+var wander_speed: float = 50.0       # speed when wandering toward player
+var charge_speed: float = 300.0      # speed during charge attack
 var charge_duration: float = 1.5     # max charge duration before stomp triggers
 var charge_timer: float = 0.0
 var charge_dir: Vector2 = Vector2.ZERO
-var stomp_range: float = 250.0       # distance to trigger stomp during charge
+var stomp_range: float = 50.0       # distance to trigger stomp during charge
 
 # attack settings
 var attack_cooldown: float = 1.5     # pause between attacks
@@ -139,8 +139,8 @@ func _do_stomp() -> void:
 	sprite.modulate = Color(1.0, 0.5, 0.1)
 	var ring = SHOCKWAVE_RING.instantiate()
 	ring.global_position = global_position
-	ring.max_radius = 450.0
-	ring.expand_speed = 450.0
+	ring.max_radius = 125.0
+	ring.expand_speed = 125.0
 	ring.damage = 30.0
 	ring.collision_layer = 2
 	ring.collision_mask = 1
@@ -153,8 +153,8 @@ func _do_ring_attack() -> void:
 	# large stomp — big slow ring
 	var ring = SHOCKWAVE_RING.instantiate()
 	ring.global_position = global_position
-	ring.max_radius = 900.0
-	ring.expand_speed = 300.0
+	ring.max_radius = 350.0
+	ring.expand_speed = 100.0
 	ring.damage = 30.0
 	ring.collision_layer = 2
 	ring.collision_mask = 1
@@ -176,7 +176,7 @@ func _do_cone_attack() -> void:
 	sprite.modulate = Color(1.0, 1.0, 1.0)
 
 	# fire explosions in a straight line, getting bigger as they go
-	var step_dist: float = 70.0
+	var step_dist: float = 30.0
 	for i in cone_count:
 		var dist = 60.0 + (i * step_dist)
 		var pos = global_position + Vector2.from_angle(base_angle) * dist

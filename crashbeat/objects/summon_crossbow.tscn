@@ -45,7 +45,7 @@ height = 356.0
 radius = 1983.6133
 
 [node name="SummonCrossbow" type="CharacterBody2D" unique_id=2128340667]
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
 script = ExtResource("1_hnoo3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2056128743]

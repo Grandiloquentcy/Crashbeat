@@ -7,6 +7,7 @@
 radius = 9.0
 
 [node name="BasicBullet" type="Area2D" unique_id=2092869682]
+scale = Vector2(0.5, 0.5)
 script = ExtResource("1_5l3hv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1514044424]

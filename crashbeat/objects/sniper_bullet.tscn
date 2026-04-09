@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dyp8rvjiyiubi" path="res://art/fastbullet.png" id="2_6a02s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e8b45"]
-size = Vector2(67, 16)
+size = Vector2(168, 10)
 
 [node name="SniperBullet" type="Area2D" unique_id=2092869682]
 script = ExtResource("1_qmrxh")

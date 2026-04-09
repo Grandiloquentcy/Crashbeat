@@ -6,11 +6,10 @@ var override_direction: Vector2 = Vector2.ZERO
 func _ready():
 	%SwordHitbox.monitoring = false
 	%SwordHitboxShape.visible = false
-
+	
 	if override_direction != Vector2.ZERO:
-		# enemy use — point directly at target direction
 		rotation = override_direction.angle()
-
+		
 	%SwordHitbox.monitoring = true
 	%SwordHitboxShape.visible = true
 	%SwordAnimation.play("slash", -1, 2.0)

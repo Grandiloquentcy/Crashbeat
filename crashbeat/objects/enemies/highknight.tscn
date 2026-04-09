@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cgyb4jadijvo2"]
+
+[ext_resource type="Script" uid="uid://blphh1xd5f75a" path="res://objects/enemies/highknight.gd" id="1_5wfvy"]
+[ext_resource type="Texture2D" uid="uid://cwk8habk28xjf" path="res://art/topknight.png" id="2_75gpb"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d7osr"]
+radius = 116.0
+height = 322.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xig3w"]
+atlas = ExtResource("2_75gpb")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8i2s"]
+atlas = ExtResource("2_75gpb")
+region = Rect2(0, 1024, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1qi1"]
+atlas = ExtResource("2_75gpb")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wpibm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xig3w")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8i2s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1qi1")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kvtky"]
+radius = 1052.0118
+
+[node name="highknight" type="CharacterBody2D" unique_id=1205494958 groups=["enemies"]]
+scale = Vector2(0.15, 0.15)
+script = ExtResource("1_5wfvy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1963761747]
+position = Vector2(0, -1)
+shape = SubResource("CapsuleShape2D_d7osr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=640968839]
+sprite_frames = SubResource("SpriteFrames_wpibm")
+animation = &"walk"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=51773456]
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=907798953]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1378162360]
+shape = SubResource("CircleShape2D_kvtky")

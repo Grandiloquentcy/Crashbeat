@@ -96,7 +96,7 @@ func _do_swing() -> void:
 	slash.override_direction = dir
 	add_child(slash)
 	slash.position = Vector2.ZERO
-	slash.scale = Vector2(1.2, 1.2) / scale  # counteract parent scale
+	slash.scale = Vector2(0.5, 0.5) / scale  # counteract parent scale at smaller size
 	attack_timer = attack_cooldown
 	state = State.COOLDOWN
 
