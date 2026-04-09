@@ -78,6 +78,7 @@ size = Vector2(167, 332)
 
 [node name="KnightBoss" type="CharacterBody2D" unique_id=352006312 groups=["enemies"]]
 scale = Vector2(0.3, 0.3)
+collision_layer = 2
 script = ExtResource("1_0k1xv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1751897295]

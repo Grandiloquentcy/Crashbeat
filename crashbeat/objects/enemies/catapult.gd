@@ -172,3 +172,6 @@ func _die() -> void:
 	var tween = create_tween()
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.5)
 	tween.tween_callback(queue_free)
+
+func apply_knockback(force: Vector2):
+	velocity += force * 0

@@ -166,3 +166,6 @@ func _on_player_exited(body: Node2D) -> void:
 		# if waiting to shoot again just go back to wandering
 		if state == State.SHOOT_COOLDOWN:
 			_pick_wander_target()
+			
+func apply_knockback(force: Vector2):
+	velocity += force 

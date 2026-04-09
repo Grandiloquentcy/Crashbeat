@@ -58,6 +58,27 @@ var upgrade_pool: Array = [
 	},
 ]
 
+var rare_upgrade_pool: Array = [
+	{
+		"id": "upgrade_rare_chariot",
+		"name": "The King's Chariot",
+		"desc": "Perfect dash into enemies to bash them, dealing huge damage and extending invincibility.",
+		"rarity": "rare"
+	},
+	{
+		"id": "upgrade_rare_burning",
+		"name": "Burning Blade",
+		"desc": "Hitting an enemy with any attack deals additional damage over time.",
+		"rarity": "rare"
+	},
+	{
+		"id": "upgrade_rare_queens",
+		"name": "The Queen's Gambit",
+		"desc": "Hits heal 1 HP. Missing a beat removes 6 HP.",
+		"rarity": "rare"
+	}
+]
+
 # the 3 upgrades picked for this offering — populated in _ready
 var upgrades: Array = []
 
@@ -92,44 +113,53 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 func _pick_random_upgrades() -> void:
-	# shuffle a copy of the pool and take the first 3
 	var pool_copy = upgrade_pool.duplicate()
 	pool_copy.shuffle()
-	upgrades = pool_copy.slice(0, 3)
+	upgrades.clear()
+	
+	# 20% chance for a rare upgrade
+	if randf() <= 1:
+		var rare_copy = rare_upgrade_pool.duplicate()
+		rare_copy.shuffle()
+		upgrades.append(rare_copy[0]) # Add 1 rare
+		upgrades.append(pool_copy[0]) # Add 2 standard
+		upgrades.append(pool_copy[1])
+	else:
+		upgrades = pool_copy.slice(0, 3) # 3 standard
+		
+	upgrades.shuffle() # Mix the rare card into a random position
 
 func _ready() -> void:
-	# set accents to hidden positions
-	top_accent.position    = top_hidden
-	bottom_accent.position = bottom_hidden
-	left_accent.position   = left_hidden
-	right_accent.position  = right_hidden
-
-	# pick 3 random upgrades from the pool
+	# ... (Keep position logic) ...
 	_pick_random_upgrades()
 
-	# populate cards with upgrade data and connect clicks
 	for i in card_nodes.size():
 		var card = card_nodes[i]
 		card.get_node("CardContent/UpgradeName").text = upgrades[i]["name"]
 		card.get_node("CardContent/UpgradeDesc").text = upgrades[i]["desc"]
 		var id = upgrades[i]["id"]
 
-		# hover highlight
+		# Rare embellishment logic
+		var is_rare = upgrades[i].has("rarity") and upgrades[i]["rarity"] == "rare"
+		var base_color = Color(1.0, 0.84, 0.0) if is_rare else Color(1.0, 1.0, 1.0) # Gold if rare
+		var hover_color = Color(1.3, 1.1, 0.5) if is_rare else Color(1.3, 1.3, 1.0)
+		
+		card.modulate = base_color
+
 		card.mouse_entered.connect(func():
 			var t = create_tween()
-			t.tween_property(card, "modulate", Color(1.3, 1.3, 1.0), 0.1)
+			t.tween_property(card, "modulate", hover_color, 0.1)
 		)
 		card.mouse_exited.connect(func():
 			var t = create_tween()
-			t.tween_property(card, "modulate", Color(1.0, 1.0, 1.0), 0.1)
+			t.tween_property(card, "modulate", base_color, 0.1)
 		)
 
-		# click to select
 		card.gui_input.connect(func(event):
 			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 				_on_card_clicked(id)
 		)
-
+		
 	cards.modulate.a = 0.0
 	visible = false
 

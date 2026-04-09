@@ -46,6 +46,7 @@ radius = 1052.0118
 
 [node name="highknight" type="CharacterBody2D" unique_id=1205494958 groups=["enemies"]]
 scale = Vector2(0.15, 0.15)
+collision_layer = 2
 script = ExtResource("1_5wfvy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1963761747]

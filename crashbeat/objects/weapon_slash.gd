@@ -55,22 +55,40 @@ func _on_big_upslash_animation_animation_finished(anim_name: StringName) -> void
 	if anim_name == "big_upslash":
 		queue_free()
 
+func apply_hit_effects(enemy: Node2D):
+	# Queen's Gambit Heal
+	if PlayerStats.has_queens_gambit:
+		var players = get_tree().get_nodes_in_group("player")
+		if players.size() > 0:
+			players[0].heal(PlayerStats.queens_gambit_heal_amount)
+			
+	# Burning Blade DoT
+	if PlayerStats.has_burning_blade:
+		var burn_effect = preload("res://objects/burn_effect.gd").new()
+		burn_effect.name = "BurnEffect"
+		enemy.add_child(burn_effect)
+		burn_effect.setup(PlayerStats.burning_blade_dot_damage, PlayerStats.burning_blade_stackable)
+
 func _on_sword_hitbox_body_entered(body: Node2D) -> void:
-	if body.is_in_group("enemies"): # categorized all enemies into group (category) to distinguish them from other objects
+	if body.is_in_group("enemies"):
 		if body.has_method("take_damage"):
 			body.take_damage(damage)
+			apply_hit_effects(body)
 
 func _on_spear_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
 		if body.has_method("take_damage"):
 			body.take_damage(damage)
+			apply_hit_effects(body)
 
 func _on_e_combo_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
 		if body.has_method("take_damage"):
 			body.take_damage(damage)
+			apply_hit_effects(body)
 
 func _on_big_upslash_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
 		if body.has_method("take_damage"):
 			body.take_damage(damage)
+			apply_hit_effects(body)

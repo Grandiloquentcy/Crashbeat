@@ -4,7 +4,7 @@ extends Node
 var max_health: float = 100.0
 var current_health: float = 100.0
 var move_speed: float = 200.0
-var dash_speed: float = 400.0
+var dash_speed: float = 650.0
 var dash_duration: float = 0.15
 var dash_cooldown: float = 0.5
 
@@ -21,8 +21,21 @@ var spear_cooldown: float = 1.5
 var sword_cooldown_max: float = 7.0
 var spear_cooldown_max: float = 8.0
 
-var combo_mode: bool = false # keeps track of whether player currently executing combo
-var active_combo: String = "" # stores which combo is active, by initiation key
+var combo_mode: bool = false
+var active_combo: String = ""
 
-# emit this whenever stats change so anything listening can update
+# --- RARE UPGRADES ---
+var has_kings_chariot: bool = false
+var chariot_bash_damage: float = 40.0
+var chariot_invincibility_bonus: float = 0.8 # Extra time added to invincibility after bash
+var chariot_knockback_force: float = 900.0
+
+var has_burning_blade: bool = false
+var burning_blade_dot_damage: float = 5.0 # Damage per tick
+var burning_blade_stackable: bool = true  # Set to false if you only want 1 burn active at a time
+
+var has_queens_gambit: bool = false
+var queens_gambit_heal_amount: float = 1.0
+var queens_gambit_penalty_amount: float = 6.0
+
 signal stats_changed

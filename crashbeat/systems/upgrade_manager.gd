@@ -59,5 +59,11 @@ func _apply_upgrade(id: String) -> void:
 				PlayerStats.max_health
 			)
 			PlayerStats.move_speed *= 0.85
+		"upgrade_rare_chariot":
+			PlayerStats.has_kings_chariot = true
+		"upgrade_rare_burning":
+			PlayerStats.has_burning_blade = true
+		"upgrade_rare_queens":
+			PlayerStats.has_queens_gambit = true
 	PlayerStats.stats_changed.emit()
 	print("Applied upgrade: ", id)

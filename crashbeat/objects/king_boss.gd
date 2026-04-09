@@ -256,3 +256,6 @@ func _on_player_entered(body: Node2D) -> void:
 		has_triggered = true
 		player = body
 		CutsceneManager.trigger_boss_cutscene(self)
+
+func apply_knockback(force: Vector2):
+	velocity += force * 0
