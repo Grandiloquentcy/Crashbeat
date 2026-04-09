@@ -3993,7 +3993,7 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(-35, -17, 3499, -23, 35
 script = ExtResource("1_r2qrm")
 
 [node name="DungeonTileMap" type="Node2D" parent="." unique_id=1883033849]
-position = Vector2(2340, -2016)
+position = Vector2(2337, -2013)
 scale = Vector2(2, 2)
 
 [node name="DungeonGround" type="TileMapLayer" parent="DungeonTileMap" unique_id=2119225381]
@@ -4306,12 +4306,6 @@ position = Vector2(256, 403)
 
 [node name="MedBossSpawner" parent="." unique_id=1680956664 instance=ExtResource("19_av0r6")]
 position = Vector2(2016, 513)
-
-[node name="MedBossSpawner2" parent="." unique_id=1628959014 instance=ExtResource("19_av0r6")]
-position = Vector2(2708, -1083)
-
-[node name="MedBossSpawner3" parent="." unique_id=1057141481 instance=ExtResource("19_av0r6")]
-position = Vector2(1337, -1076)
 
 [node name="Catapult2" parent="." unique_id=1079607009 instance=ExtResource("27_0e6jq")]
 position = Vector2(882, -760)

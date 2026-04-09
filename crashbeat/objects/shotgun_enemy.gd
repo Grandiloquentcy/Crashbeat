@@ -105,6 +105,7 @@ func _fire_spread() -> void:
 		var bullet = BULLET.instantiate()
 		bullet.global_position = global_position
 		bullet.direction = Vector2.from_angle(base_angle + offset)
+		bullet.damage = 10.0
 		get_tree().root.add_child(bullet)  # add to root so bullet isn't tied to this enemy
 
 func _pick_new_wander_target() -> void:

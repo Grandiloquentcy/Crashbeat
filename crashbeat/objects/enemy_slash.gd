@@ -18,8 +18,8 @@ func _on_sword_animation_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "slash":
 		queue_free()
 
-func _on_sword_hitbox_body_entered(body: Node2D) -> void:
+func _on_sword_hitbox_area_entered(area: Area2D) -> void:
 	# hits player, not enemies
-	if body.is_in_group("player"):
-		if body.has_method("take_damage"):
-			body.take_damage(damage)
+	if area.get_parent().is_in_group("player"):
+		if area.get_parent().has_method("take_damage"):
+			area.get_parent().take_damage(damage)

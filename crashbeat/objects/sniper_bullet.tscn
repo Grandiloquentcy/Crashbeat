@@ -7,6 +7,7 @@
 size = Vector2(168, 10)
 
 [node name="SniperBullet" type="Area2D" unique_id=2092869682]
+collision_mask = 8
 script = ExtResource("1_qmrxh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1514044424]
