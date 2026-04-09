@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://objects/upgrade_item.tscn" id="22_csi2k"]
 [ext_resource type="Texture2D" uid="uid://cyp4wootiosvk" path="res://art/tileset2_32by32.png" id="24_wuhwf"]
 [ext_resource type="PackedScene" uid="uid://doeb2arm4jqro" path="res://objects/enemies/lowknight.tscn" id="27_ax643"]
+[ext_resource type="PackedScene" uid="uid://c6876km0h8jp2" path="res://objects/enemies/catapult.tscn" id="27_0e6jq"]
 [ext_resource type="PackedScene" uid="uid://d1vsf6v0lvnw8" path="res://objects/basic_boss.tscn" id="28_boss"]
 [ext_resource type="PackedScene" uid="uid://dw2enxfo1dixi" path="res://objects/wander_enemy.tscn" id="29_wander"]
 [ext_resource type="Script" uid="uid://eq63w5non85t" path="res://objects/dungeon_room_lock.gd" id="30_drl"]
@@ -4168,7 +4169,13 @@ offset_bottom = 76.0
 theme_override_fonts/font = ExtResource("19_da54f")
 
 [node name="UpgradeItem" parent="." unique_id=1736094596 instance=ExtResource("22_csi2k")]
-position = Vector2(292, -1182)
+position = Vector2(256, 403)
+
+[node name="MedBossSpawner" parent="." unique_id=1680956664 instance=ExtResource("19_av0r6")]
+position = Vector2(2016, 513)
+
+[node name="Catapult2" parent="." unique_id=1079607009 instance=ExtResource("27_0e6jq")]
+position = Vector2(882, -760)
 
 [node name="lowknight" parent="." unique_id=1205494958 instance=ExtResource("27_ax643")]
 position = Vector2(1369, -1341)

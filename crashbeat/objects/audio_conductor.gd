@@ -23,6 +23,7 @@ var time_until_next_beat: float: # variable that is dynamically set to keep trac
 		if not metronome_enabled:
 			return beat_interval
 		return beat_interval - frame_time_counter
+var last_beat_emit_time: float = -999.0
 
 func _process(delta): # runs every visual frame of game. will use to keep track of elapsed time in song
 	if metronome_enabled and music_player.playing:
@@ -43,6 +44,10 @@ func _process(delta): # runs every visual frame of game. will use to keep track 
 	
 # function to make metronome tick and emit beat signal
 func beat_passed():
+	var now = Time.get_ticks_msec() / 1000.0
+	if (now - last_beat_emit_time) < beat_interval * 0.5: # if time since last beat emitted is less than half a beat interval, means lag spike caused duplicate trigger so we ignore it
+		return
+	last_beat_emit_time = now
 	Signals.Beat_Pass.emit() # signal that beat has occurred
 	# play the tick sound
 	metronome_player.play_tick(preload("res://music/tick.wav"))

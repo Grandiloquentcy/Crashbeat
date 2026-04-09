@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bwm0i8kf0e6so"]
+
+[ext_resource type="Script" uid="uid://bnv7reg1vgcs8" path="res://objects/enemies/ballista.gd" id="1_h1t5r"]
+[ext_resource type="Texture2D" uid="uid://bvlt07ronvu4w" path="res://art/New Piskel (18).png" id="2_jlqjh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gp626"]
+atlas = ExtResource("2_jlqjh")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytna4"]
+atlas = ExtResource("2_jlqjh")
+region = Rect2(128, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igcba"]
+atlas = ExtResource("2_jlqjh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuaal"]
+atlas = ExtResource("2_jlqjh")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbok7"]
+atlas = ExtResource("2_jlqjh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ca06j"]
+atlas = ExtResource("2_jlqjh")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kwyt"]
+atlas = ExtResource("2_jlqjh")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyppc"]
+atlas = ExtResource("2_jlqjh")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgavc"]
+atlas = ExtResource("2_jlqjh")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xfdk0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gp626")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytna4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_igcba")
+}],
+"loop": false,
+"name": &"firing",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuaal")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbok7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca06j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kwyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyppc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bgavc")
+}],
+"loop": false,
+"name": &"reloading",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wbylj"]
+radius = 40.04997
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wqdhi"]
+radius = 254.04921
+
+[node name="Ballista" type="CharacterBody2D" unique_id=2070250417 groups=["enemies"]]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_h1t5r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=422576009]
+sprite_frames = SubResource("SpriteFrames_xfdk0")
+animation = &"firing"
+frame = 2
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=598422048]
+shape = SubResource("CircleShape2D_wbylj")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=779989898]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=864670341]
+shape = SubResource("CircleShape2D_wqdhi")

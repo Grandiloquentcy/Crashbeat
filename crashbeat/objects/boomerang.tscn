@@ -42,16 +42,15 @@ _data = {
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h8sng"]
-radius = 22.0
-height = 50.0
+radius = 9.0
 
 [node name="Boomerang" type="Node2D" unique_id=731144958]
 script = ExtResource("1_h8sng")
 
 [node name="BoomerangSprite" type="Sprite2D" parent="." unique_id=1480676839]
 unique_name_in_owner = true
-position = Vector2(15.5, 16)
-scale = Vector2(2.9375, 3)
+position = Vector2(9.500001, 6.499999)
+scale = Vector2(2.1875, 1.8124999)
 texture = ExtResource("1_2uunm")
 hframes = 8
 
@@ -64,5 +63,5 @@ unique_name_in_owner = true
 
 [node name="BoomerangShape" type="CollisionShape2D" parent="BoomerangHitbox" unique_id=179115536]
 unique_name_in_owner = true
-position = Vector2(22, 14)
+position = Vector2(13, 6)
 shape = SubResource("CapsuleShape2D_h8sng")

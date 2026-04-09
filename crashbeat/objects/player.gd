@@ -15,6 +15,7 @@ var sword_cooldown_remaining: float = 0.0
 var spear_cooldown_remaining: float = 0.0
 
 var combo_timer: float = 10.0 # how long player has to complete combo after pressing e
+var combo_timer_ref: SceneTreeTimer = null
 var combo_on_beat: bool = false # tracks whether a combo press was on beat
 const E_COMBO_SEQ = ["left_click", "right_click", "left_click"] # sequence to complete e combo
 const R_COMBO_SEQ = ["right_click", "left_click", "right_click"] # sequence to complete r combo
@@ -182,17 +183,25 @@ func attack_failure(attack_key: String):
 		_try_dash(false)
 
 func on_combo_init(combo_type: String):
+	# cancel any existing combo timer (from prev combos)
+	if combo_timer_ref != null:
+		combo_timer_ref.timeout.disconnect(_on_combo_timeout)
+		
 	PlayerStats.combo_mode = true
 	PlayerStats.active_combo = combo_type
-	if combo_seq_input.size() > 0: # if previous combo was started, cancel it to do new one
-		combo_seq_input = []
+	combo_seq_input = []
 	combo_on_beat = false # set default of combo not being on beat; will update based on attack_success(key)
 	PlayerStats.active_combo = combo_type
 	can_attack = true
 	combo_time_remaining = combo_timer
 	melee_cooldown = 0.0
 	Signals.Reset_Already_Pressed.emit() # ensures player can start combo inputs immediately
-	await get_tree().create_timer(combo_timer).timeout # TODO: simple thing to consider adding is diff combo time for diff combos
+	
+	combo_timer_ref = get_tree().create_timer(combo_timer)
+	combo_timer_ref.timeout.connect(_on_combo_timeout)
+
+func _on_combo_timeout():
+	combo_timer_ref = null
 	if PlayerStats.combo_mode:
 		PlayerStats.combo_mode = false
 		PlayerStats.active_combo = ""

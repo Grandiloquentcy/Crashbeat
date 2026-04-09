@@ -11,10 +11,7 @@ const BARS_PER_SIDE: int = 3 # how many upcoming bars/curves to show on either s
 var total_time: float = 0.0 # tracks total time (in ms), enabling us to display progress in rhythm bar based on progress towards next beat
 var hit_window = GameSettings.HIT_WINDOW
 
-var spawned_initial_bars: bool = false
 var active_bars: Array = []
-
-var skip_first_beat: bool = true
 
 var combo_active: bool = false # tracks whether half bars need to be displayed or not
 var half_beat_bars: Array = [] # track half beat bars separately
@@ -22,6 +19,8 @@ var half_beat_bars: Array = [] # track half beat bars separately
 var dot_radius: float = 0.0 # variable to store radius of center dot (for bar offset in center)
 
 var anim_played: bool = false # bool to keep track of whether the animation for the center dot has already been played or not
+
+var current_generation: int = 0 # tracks which "wave" of bars currently active
 
 func _ready():
 	Signals.Beat_Pass.connect(beat_pass)
@@ -34,33 +33,26 @@ func _ready():
 	bar_sprite.visible = false # hide the template bar
 	
 func _process(delta):
-	if not spawned_initial_bars:
-		spawn_bars()
-		spawned_initial_bars = true
 	# Note: I used Claude Sonnet 4.6 to help generate much of this function. I then made edits as needed, and provided my own comments.
-	total_time += delta * 1000.0 # add how much time has passed (units are ms)
+	var capped_delta = min(delta, 0.05) # cap at 50ms (equiv to 20fps); avoids issues due to lag where bars overshoot despawn threshold
+	total_time += capped_delta * 1000.0 # add how much time has passed (units are ms)
 	var beat_interval = AudioConductor.beat_interval * 1000.0 # beat interval of song in ms
 	# keep track of bar speed across rhythm bar
 	var speed = TRAVEL_DIST / beat_interval # speed of bar, in px/ms
-	for bar_data in active_bars.duplicate():
+	for i in range(active_bars.size() -1, -1, -1):
+		var bar_data = active_bars[i]
 		var bar: Sprite2D = bar_data["node"]
 		if not is_instance_valid(bar): # skip this bar if already queue_freed its node
-			active_bars.erase(bar_data) # avoid this bar respawning
+			active_bars.remove_at(i) # avoid this bar respawning
 			continue # skips to next iteration of loop, for next bar in active_bars
 		var side: String = bar_data["side"]
 		
 		if side == "left":
-			bar.position.x += speed * delta * 1000.0
-			if bar.position.x > BAR_WIDTH / 2 - dot_radius: # if bar reached center
-				bar.queue_free() # despawn it
-				active_bars.erase(bar_data)
-				half_beat_bars.erase(bar_data)
+			bar.position.x += speed * capped_delta * 1000.0
+			bar.visible = bar.position.x < BAR_WIDTH / 2 - dot_radius # hide when inside dot
 		else:
-			bar.position.x -= speed * delta * 1000.0
-			if bar.position.x < BAR_WIDTH / 2 + dot_radius:
-				bar.queue_free()
-				active_bars.erase(bar_data)
-				half_beat_bars.erase(bar_data)
+			bar.position.x -= speed * capped_delta * 1000.0
+			bar.visible = bar.position.x > BAR_WIDTH / 2 + dot_radius # hide when inside dot
 	
 	# begin animation half hit-window before the beat so its length is adjusted to hit window
 	var half_window_sec: float = (hit_window / 1000.0) / 2.0
@@ -69,6 +61,7 @@ func _process(delta):
 		play_pulse() # perform animation for center circle
 	
 func spawn_bars():
+	var gen = current_generation # track current generation for bars spawned
 	for i in range(1, BARS_PER_SIDE + 1):
 		for side in ["left", "right"]: # spawn bars from left and right side of rhythm bar
 			var bar: Sprite2D = bar_sprite.duplicate() # create new instance of bar
@@ -81,14 +74,13 @@ func spawn_bars():
 			
 			if side == "left":
 				bar.position.x = half_w - offset # spawn on left side of rhythm bar
-				bar.rotation = PI/2 # does not need to be rotated, as template sprite's rotation makes it face toward center from left
 				bar.rotation = PI # set so vertical
 			else:
 				bar.position.x = BAR_WIDTH - half_w + offset # spawn on right side of rhythm bar
 				bar.rotation = -PI # set so vertical. if it was not symmetric this would flip it too (in case we want to change bar in future)
 			
 			add_child(bar)
-			active_bars.append({"node": bar, "side": side})
+			active_bars.append({"node": bar, "side": side, "generation": gen})
 			
 func on_combo_start(combo_type: String):
 	combo_active = true
@@ -97,15 +89,26 @@ func on_combo_start(combo_type: String):
 
 func on_combo_end():
 	combo_active = false
+	var nodes_to_remove = []
 	for bar_data in half_beat_bars:
-		if is_instance_valid(bar_data["node"]): # ensures the bar in the array still exists as node; otherwise, if it is queue_freed separately (like when it reaches center), would cause error
+		if is_instance_valid(bar_data["node"]): 
 			bar_data["node"].queue_free()
-		active_bars.erase(bar_data) # remove all half_beat bars from active bars array
+		nodes_to_remove.append(bar_data["node"])
+	for i in range(active_bars.size() - 1, -1, -1):
+		if active_bars[i]["node"] in nodes_to_remove:
+			active_bars.remove_at(i)
 	half_beat_bars.clear() # clear half beat bars array so new bars are not respawned anymore
 	
 func half_beat_pass():
 	if not combo_active:
 		return
+	# clear previous half beat bars before spawning new ones
+	for i in range(active_bars.size() - 1, -1, -1):
+		if half_beat_bars.has(active_bars[i]):
+			if is_instance_valid(active_bars[i]["node"]):
+				active_bars[i]["node"].queue_free()
+			active_bars.remove_at(i)
+	half_beat_bars.clear()
 	spawn_half_beat_bars(0.0) # spawn bars from left & right edges, like normal
 	
 func spawn_half_beat_bars(offset_fraction: float = 0.0):
@@ -128,7 +131,7 @@ func spawn_half_beat_bars(offset_fraction: float = 0.0):
 			bar.rotation = -PI
 			
 		add_child(bar)
-		var bar_data = {"node": bar, "side": side}
+		var bar_data = {"node": bar, "side": side, "generation": current_generation}
 		active_bars.append(bar_data)
 		half_beat_bars.append(bar_data) # note: we track the half beat bars in both arrays to ensure movement still works as updated in process func
 		
@@ -140,7 +143,12 @@ func play_pulse():
 	anim_played = false
 
 func beat_pass():
-	if skip_first_beat:
-		skip_first_beat = false
-		return
+	current_generation += 1 # increment generation to identify old bars that we need to clear
+	# remove all bars from prev generation
+	for i in range(active_bars.size() - 1, -1, -1):
+		var bar_data = active_bars[i]
+		if bar_data["generation"] < current_generation and not half_beat_bars.has(bar_data): # remove all bars older than last gen, except half beat bars that are managed separately
+			if is_instance_valid(bar_data["node"]):
+				bar_data["node"].queue_free()
+			active_bars.remove_at(i)
 	spawn_bars()
