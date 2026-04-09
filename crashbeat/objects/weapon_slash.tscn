@@ -234,6 +234,8 @@ libraries/ = SubResource("AnimationLibrary_vqs81")
 
 [node name="SwordHitbox" type="Area2D" parent="." unique_id=878568548]
 unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 3
 
 [node name="SwordHitboxShape" type="CollisionShape2D" parent="SwordHitbox" unique_id=1659972143]
 unique_name_in_owner = true
@@ -257,6 +259,8 @@ position = Vector2(34.582916, 7.648487)
 rotation = -0.7805897
 scale = Vector2(0.23628224, 0.23628224)
 skew = -0.009616971
+collision_layer = 0
+collision_mask = 3
 
 [node name="SpearHitboxShape" type="CollisionShape2D" parent="Spear/SpearHitbox" unique_id=1552564754]
 unique_name_in_owner = true
@@ -279,6 +283,8 @@ region_rect = Rect2(389, 22, 63, 62)
 
 [node name="EComboHitbox" type="Area2D" parent="ECombo" unique_id=678287476]
 unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 3
 
 [node name="EComboHitboxShape" type="CollisionShape2D" parent="ECombo/EComboHitbox" unique_id=8851176]
 unique_name_in_owner = true
@@ -304,6 +310,8 @@ frame = 6
 [node name="BigUpslashHitbox" type="Area2D" parent="BigUpslash" unique_id=1614826155]
 unique_name_in_owner = true
 visible = false
+collision_layer = 0
+collision_mask = 3
 
 [node name="BigUpslashHitboxShape" type="CollisionShape2D" parent="BigUpslash/BigUpslashHitbox" unique_id=1728145542]
 unique_name_in_owner = true
