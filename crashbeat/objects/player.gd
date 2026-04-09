@@ -44,7 +44,7 @@ func _ready():
 	Signals.Attack_Success.connect(attack_success)
 	Signals.Attack_Failure.connect(attack_failure)
 	Signals.Combo_Initiated.connect(on_combo_init)
-	$MeleeDetector.body_entered.connect(_on_melee_detector_body_entered)
+	$HitBox.area_entered.connect(_on_hitbox_area_entered)
 	# read starting values from PlayerStats
 	max_health = PlayerStats.max_health
 	current_health = max_health
@@ -355,7 +355,7 @@ func take_damage(amount: float) -> void:
 		is_dead = true
 		Signals.Player_Died.emit()
 
-func _on_melee_detector_body_entered(body: Node2D) -> void:
-	if body.is_in_group("enemies") and body.get("melee_damage") != null and melee_cooldown <= 0:
-		take_damage(body.melee_damage)
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	if area.get_parent().is_in_group("enemies") and area.get_parent().get("melee_damage") != null and melee_cooldown <= 0:
+		take_damage(area.get_parent().melee_damage)
 		melee_cooldown = 1.0

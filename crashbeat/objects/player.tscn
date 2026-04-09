@@ -37,6 +37,10 @@ position = Vector2(-1, -1)
 zoom = Vector2(2, 2)
 
 [node name="HitBox" type="Area2D" parent="." unique_id=639609445]
+collision_layer = 8
+collision_mask = 16
+monitoring = true
+monitorable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=705880235]
 position = Vector2(-1, -1)
@@ -44,7 +48,8 @@ shape = SubResource("CircleShape2D_onrkg")
 
 [node name="MeleeDetector" type="Area2D" parent="." unique_id=125619248]
 position = Vector2(-1, -1)
-collision_layer = 0
+collision_layer = 16
+monitorable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeDetector" unique_id=2039300585]
 shape = SubResource("CircleShape2D_melee")
