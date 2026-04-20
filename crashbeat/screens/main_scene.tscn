@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cgnobuef4gal2"]
 
 [ext_resource type="PackedScene" uid="uid://15og2tgtqi6g" path="res://objects/player.tscn" id="1_0f027"]
-[ext_resource type="Script" uid="uid://bc063akmy48v3" path="res://objects/main_scene.gd" id="1_r2qrm"]
+[ext_resource type="Script" uid="uid://bc063akmy48v3" path="res://screens/main_scene.gd" id="1_r2qrm"]
 [ext_resource type="Texture2D" uid="uid://bemx02d3dfwk7" path="res://art/dungeonTileset.png" id="2_wuhwf"]
 [ext_resource type="PackedScene" uid="uid://dcbw1mjuuv0o" path="res://ui/rhythm_bar.tscn" id="4_3i0t0"]
 [ext_resource type="Texture2D" uid="uid://bpadujit0ungs" path="res://art/decorative_cracks_floor.png" id="4_ax643"]
@@ -23,7 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://cyp4wootiosvk" path="res://art/tileset2_32by32.png" id="24_wuhwf"]
 [ext_resource type="PackedScene" uid="uid://c6876km0h8jp2" path="res://objects/enemies/catapult.tscn" id="27_0e6jq"]
 [ext_resource type="PackedScene" uid="uid://doeb2arm4jqro" path="res://objects/enemies/lowknight.tscn" id="27_ax643"]
-[ext_resource type="Script" path="res://objects/dungeon_room_lock.gd" id="30_drl"]
+[ext_resource type="Script" uid="uid://eq63w5non85t" path="res://objects/dungeon_room_lock.gd" id="30_drl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wajwy"]
 texture = ExtResource("2_wuhwf")
