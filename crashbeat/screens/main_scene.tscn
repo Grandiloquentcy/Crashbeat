@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cgnobuef4gal2"]
 
 [ext_resource type="PackedScene" uid="uid://15og2tgtqi6g" path="res://objects/player.tscn" id="1_0f027"]
-[ext_resource type="Script" uid="uid://bc063akmy48v3" path="res://objects/main_scene.gd" id="1_r2qrm"]
+[ext_resource type="Script" uid="uid://bc063akmy48v3" path="res://screens/main_scene.gd" id="1_r2qrm"]
 [ext_resource type="Texture2D" uid="uid://bemx02d3dfwk7" path="res://art/dungeonTileset.png" id="2_wuhwf"]
 [ext_resource type="PackedScene" uid="uid://dcbw1mjuuv0o" path="res://ui/rhythm_bar.tscn" id="4_3i0t0"]
 [ext_resource type="Texture2D" uid="uid://bpadujit0ungs" path="res://art/decorative_cracks_floor.png" id="4_ax643"]
@@ -4115,9 +4115,7 @@ unique_name_in_owner = true
 [node name="ComboIndicator" parent="CanvasLayer" unique_id=697021999 instance=ExtResource("10_ax643")]
 
 [node name="RhythmBar" parent="CanvasLayer" unique_id=888129658 instance=ExtResource("4_3i0t0")]
-offset_left = 507.0
 offset_top = 562.0
-offset_right = 507.0
 offset_bottom = 562.0
 
 [node name="FeedbackTextAnchor" type="Control" parent="CanvasLayer" unique_id=118136551]
