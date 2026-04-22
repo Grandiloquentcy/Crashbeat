@@ -28,7 +28,7 @@ var active_combo: String = ""
 var has_kings_chariot: bool = false
 var chariot_bash_damage: float = 40.0
 var chariot_invincibility_bonus: float = 0.8 # Extra time added to invincibility after bash
-var chariot_knockback_force: float = 900.0
+var chariot_knockback_force: float = 800.0
 
 var has_burning_blade: bool = false
 var burning_blade_dot_damage: float = 5.0 # Damage per tick

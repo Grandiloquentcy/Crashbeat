@@ -8,7 +8,7 @@ var _hit_tween: Tween
 
 # movement
 var speed: float = 60.0
-var detection_radius: float = 1500.0
+var detection_radius: float = 2000.0
 var wander_radius: float = 200.0
 var wait_min: float = 1.0
 var wait_max: float = 3.0

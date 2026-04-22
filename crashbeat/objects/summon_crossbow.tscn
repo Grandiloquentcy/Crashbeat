@@ -45,7 +45,7 @@ height = 356.0
 radius = 1983.6133
 
 [node name="SummonCrossbow" type="CharacterBody2D" unique_id=2128340667 groups=["enemies"]]
-scale = Vector2(0.09, 0.09)
+scale = Vector2(0.11, 0.11)
 collision_layer = 2
 script = ExtResource("1_hnoo3")
 

@@ -42,7 +42,7 @@ var dash_direction: Vector2 = Vector2.ZERO
 
 @onready var weapon_slash = preload("res://objects/weapon_slash.tscn")
 @onready var boomerang_scene = preload("res://objects/boomerang.tscn")
-@onready var sprite = $Sprite/%CrashbeatCharacter1
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ghost_sprite: Sprite2D = %GhostSprite
 
 var _overhead_layer: TileMapLayer = null
@@ -61,6 +61,8 @@ func _ready():
 	var overhead_nodes = get_tree().get_nodes_in_group("overhead_tiles")
 	if overhead_nodes.size() > 0:
 		_overhead_layer = overhead_nodes[0] as TileMapLayer
+	
+	sprite.play("idle")
 	
 	print("PLAYER READY. Chariot Upgrade Status: ", PlayerStats.has_kings_chariot)
 
@@ -111,7 +113,19 @@ func _physics_process(delta):
 	elif velocity.x > 0:
 		sprite.flip_h = false
 	ghost_sprite.flip_h = sprite.flip_h
+	
+	_update_animation()
 	_update_ghost_visibility()
+
+func _update_animation() -> void:
+	if is_dashing:
+		return
+	if velocity.length() > 0.1:
+		if sprite.animation != "walk":
+			sprite.play("walk")
+	else:
+		if sprite.animation != "idle":
+			sprite.play("idle")
 
 func _check_chariot_collisions() -> void:
 	var space = get_world_2d().direct_space_state
