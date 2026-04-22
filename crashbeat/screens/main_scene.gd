@@ -9,6 +9,7 @@ const GameOverScene = preload("res://ui/game_over.tscn")
 @onready var feedback_text_anchor = %FeedbackTextAnchor
 
 func _ready():
+	AudioConductor.stop_music() # stops main menu bg music
 	Signals.Attack_Success.connect(attack_success)
 	Signals.Attack_Failure.connect(attack_failure)
 	Signals.Clear_Feedback.connect(clear_feedback) # clear feedback text every beat

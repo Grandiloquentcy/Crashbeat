@@ -25,6 +25,11 @@ var time_until_next_beat: float: # variable that is dynamically set to keep trac
 		return beat_interval - frame_time_counter
 var last_beat_emit_time: float = -999.0
 
+func _ready():
+	# initialize music and sfx to half volume
+	set_volume("Music", 50)
+	set_volume("SFX", 50)
+
 func _process(delta): # runs every visual frame of game. will use to keep track of elapsed time in song
 	if metronome_enabled and music_player.playing:
 		var previous_time = frame_time_counter
@@ -51,6 +56,10 @@ func beat_passed():
 	Signals.Beat_Pass.emit() # signal that beat has occurred
 	# play the tick sound
 	metronome_player.play_tick(preload("res://music/tick.wav"))
+	
+# function to set volume for different audio buses (music, sfx, etc.)
+func set_volume(bus: String, value: float):
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), lerp(-40.0, 0.0, value / 10.0))
 	
 # helper function using MusicPlayer child node's methods to play music tracks
 func play_music(stream, bpm):

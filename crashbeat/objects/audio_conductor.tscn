@@ -9,9 +9,11 @@ script = ExtResource("1_rwb3n")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=493598273]
 unique_name_in_owner = true
+bus = &"Music"
 script = ExtResource("1_0mb5h")
 
 [node name="MetronomePlayer" type="AudioStreamPlayer" parent="." unique_id=910241307]
 unique_name_in_owner = true
 volume_db = 15.0
+bus = &"SFX"
 script = ExtResource("3_04n2h")

@@ -1,5 +1,73 @@
 [gd_scene format=3 uid="uid://cd64xlx3ryc62"]
 
+[ext_resource type="Script" uid="uid://dtn17wgnokmek" path="res://screens/main_menu.gd" id="1_t3bh0"]
+[ext_resource type="FontFile" uid="uid://g25pk6gchp0w" path="res://fonts/Ethnocentric-Regular.otf" id="2_5mnfb"]
+[ext_resource type="FontFile" uid="uid://iffxf3qtxfk0" path="res://fonts/space age.ttf" id="3_wu0qq"]
+[ext_resource type="Texture2D" uid="uid://p6pxsk1jnof8" path="res://art/button UI.png" id="4_5mnfb"]
+[ext_resource type="FontFile" uid="uid://bolufagpmw4xe" path="res://fonts/Audiowide-Regular.ttf" id="5_wu0qq"]
+[ext_resource type="FontFile" uid="uid://bwr4yljujcy7o" path="res://fonts/ZenDots-Regular.ttf" id="6_odldw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t3bh0"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.9607843)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_odldw"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.627451)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5mnfb"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tl0qj"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.627451)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wu0qq"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_td6ux"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.627451)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7uke"]
+bg_color = Color(0.22745098, 0.22352941, 0.29803923, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n5jj1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pdhp7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wu0qq"]
+atlas = ExtResource("4_5mnfb")
+region = Rect2(65, 65, 14, 14)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s2yvj"]
+
 [node name="MainMenu" type="Control" unique_id=1786211705]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +75,195 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_t3bh0")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1379368563]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.48700923, 0.48700923, 0.48700923, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=671591512]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=1923564082]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -154.0
+offset_top = 52.0
+offset_right = 154.0
+offset_bottom = 132.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/normal_font = ExtResource("2_5mnfb")
+theme_override_fonts/bold_font = ExtResource("2_5mnfb")
+theme_override_fonts/bold_italics_font = ExtResource("2_5mnfb")
+theme_override_fonts/italics_font = ExtResource("2_5mnfb")
+theme_override_fonts/mono_font = ExtResource("2_5mnfb")
+theme_override_font_sizes/normal_font_size = 22
+theme_override_font_sizes/bold_font_size = 71
+theme_override_font_sizes/bold_italics_font_size = 29
+theme_override_font_sizes/italics_font_size = 44
+bbcode_enabled = true
+text = "[b][color=\"fuchsia\"]Crash[/color][/b][i][color=\"cyan\"]Beat[/color][/i]"
+fit_content = true
+autowrap_mode = 0
+
+[node name="ButtonContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1961584770]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -150.0
+offset_right = 250.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PlayButton" type="Button" parent="CanvasLayer/ButtonContainer" unique_id=2056760386]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_wu0qq")
+theme_override_font_sizes/font_size = 37
+theme_override_styles/normal = SubResource("StyleBoxFlat_t3bh0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t3bh0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_odldw")
+text = "PLAY"
+
+[node name="SettingsButton" type="Button" parent="CanvasLayer/ButtonContainer" unique_id=442433012]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_wu0qq")
+theme_override_font_sizes/font_size = 37
+theme_override_styles/normal = SubResource("StyleBoxFlat_5mnfb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t3bh0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tl0qj")
+text = "SETTINGS"
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/ButtonContainer" unique_id=223600488]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_wu0qq")
+theme_override_font_sizes/font_size = 37
+theme_override_styles/normal = SubResource("StyleBoxFlat_wu0qq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t3bh0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_td6ux")
+text = "QUIT"
+
+[node name="SettingsBackdrop" type="ColorRect" parent="CanvasLayer" unique_id=269828289]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 0, 0.8117647)
+
+[node name="SettingsPopup" type="PanelContainer" parent="CanvasLayer" unique_id=2022504411]
+custom_minimum_size = Vector2(700, 275)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_c7uke")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/SettingsPopup" unique_id=1267006233]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/SettingsPopup/VBoxContainer" unique_id=1677237811]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/h_separation = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_n5jj1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pdhp7")
+icon = SubResource("AtlasTexture_wu0qq")
+icon_alignment = 1
+expand_icon = true
+
+[node name="SettingsTitle" type="RichTextLabel" parent="CanvasLayer/SettingsPopup/VBoxContainer" unique_id=1332428841]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/normal_font = ExtResource("5_wu0qq")
+theme_override_font_sizes/normal_font_size = 33
+bbcode_enabled = true
+text = "[center]SETTINGS[/center]"
+autowrap_mode = 0
+
+[node name="MusicVolumeContainer" type="HBoxContainer" parent="CanvasLayer/SettingsPopup/VBoxContainer" unique_id=2121681681]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 30
+
+[node name="MusicVolumeLabel" type="Label" parent="CanvasLayer/SettingsPopup/VBoxContainer/MusicVolumeContainer" unique_id=241462300]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
+theme_override_fonts/font = ExtResource("6_odldw")
+text = "Music Volume"
+
+[node name="MusicVolumeSlider" type="HSlider" parent="CanvasLayer/SettingsPopup/VBoxContainer/MusicVolumeContainer" unique_id=25105818]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_s2yvj")
+max_value = 10.0
+value = 5.0
+
+[node name="Separator" type="Control" parent="CanvasLayer/SettingsPopup/VBoxContainer" unique_id=1495054533]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="SFXVolumeContainer" type="HBoxContainer" parent="CanvasLayer/SettingsPopup/VBoxContainer" unique_id=205186473]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 30
+
+[node name="SFXVolumeLabel" type="Label" parent="CanvasLayer/SettingsPopup/VBoxContainer/SFXVolumeContainer" unique_id=422165001]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
+theme_override_fonts/font = ExtResource("6_odldw")
+text = "SFX Volume"
+
+[node name="SFXVolumeSlider" type="HSlider" parent="CanvasLayer/SettingsPopup/VBoxContainer/SFXVolumeContainer" unique_id=114873609]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_s2yvj")
+max_value = 10.0
+value = 5.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2135554533]
+
+[connection signal="pressed" from="CanvasLayer/ButtonContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/ButtonContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/SettingsPopup/VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="value_changed" from="CanvasLayer/SettingsPopup/VBoxContainer/MusicVolumeContainer/MusicVolumeSlider" to="." method="_on_music_volume_slider_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/SettingsPopup/VBoxContainer/SFXVolumeContainer/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
