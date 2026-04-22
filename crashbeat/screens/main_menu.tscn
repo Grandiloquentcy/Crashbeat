@@ -68,6 +68,31 @@ region = Rect2(65, 65, 14, 14)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s2yvj"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0rpb1"]
+bg_color = Color(0.76491153, 0.0042924206, 0.17152509, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uohr5"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3xu0"]
+bg_color = Color(0.37598675, 0, 0.0042684996, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [node name="MainMenu" type="Control" unique_id=1786211705]
 layout_mode = 3
 anchors_preset = 15
@@ -86,6 +111,7 @@ offset_left = 2.0
 offset_right = 2.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1, 1.0028936)
 color = Color(0.48700923, 0.48700923, 0.48700923, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=671591512]
@@ -260,6 +286,21 @@ theme_override_styles/grabber_area = SubResource("StyleBoxFlat_s2yvj")
 max_value = 10.0
 value = 5.0
 
+[node name="Separator2" type="Control" parent="CanvasLayer/SettingsPopup/VBoxContainer" unique_id=1467089145]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="CrashButton" type="Button" parent="CanvasLayer/SettingsPopup/VBoxContainer" unique_id=739315561]
+custom_minimum_size = Vector2(75, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_0rpb1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_uohr5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m3xu0")
+text = "CRASH"
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2135554533]
 
 [connection signal="pressed" from="CanvasLayer/ButtonContainer/PlayButton" to="." method="_on_play_button_pressed"]
@@ -268,3 +309,4 @@ value = 5.0
 [connection signal="pressed" from="CanvasLayer/SettingsPopup/VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
 [connection signal="value_changed" from="CanvasLayer/SettingsPopup/VBoxContainer/MusicVolumeContainer/MusicVolumeSlider" to="." method="_on_music_volume_slider_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/SettingsPopup/VBoxContainer/SFXVolumeContainer/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
+[connection signal="pressed" from="CanvasLayer/SettingsPopup/VBoxContainer/CrashButton" to="." method="_on_crash_button_pressed"]

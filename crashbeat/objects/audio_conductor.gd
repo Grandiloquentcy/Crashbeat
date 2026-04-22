@@ -27,8 +27,8 @@ var last_beat_emit_time: float = -999.0
 
 func _ready():
 	# initialize music and sfx to half volume
-	set_volume("Music", 50)
-	set_volume("SFX", 50)
+	set_volume("Music", 5.0)
+	set_volume("SFX", 5.0)
 
 func _process(delta): # runs every visual frame of game. will use to keep track of elapsed time in song
 	if metronome_enabled and music_player.playing:
