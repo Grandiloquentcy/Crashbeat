@@ -97,6 +97,7 @@ func _do_burst() -> void:
 		_pick_wander_target()
 		return
 
+	_flip_sprite()
 	# fire spread of bullets toward player
 	var base_angle = (player.global_position - global_position).angle()
 	var half_spread = deg_to_rad(burst_spread)

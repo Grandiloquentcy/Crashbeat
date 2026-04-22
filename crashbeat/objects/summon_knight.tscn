@@ -45,7 +45,7 @@ height = 356.0
 radius = 376.34027
 
 [node name="SummonKnight" type="CharacterBody2D" unique_id=2128340667 groups=["enemies"]]
-scale = Vector2(0.15, 0.15)
+scale = Vector2(0.09, 0.09)
 collision_layer = 2
 script = ExtResource("1_7y44o")
 
