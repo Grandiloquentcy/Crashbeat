@@ -1,6 +1,6 @@
 extends Area2D
 
-var damage: float = 50.0
+var damage: float = 15.0
 var has_hit: bool = false
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D

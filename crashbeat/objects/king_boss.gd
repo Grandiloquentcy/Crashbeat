@@ -18,6 +18,7 @@ var phase_changed: bool = false
 
 # invulnerability — active whenever summon knights are alive
 var is_invulnerable: bool = false
+var _summoning_in_progress: bool = false
 
 # attack settings
 var attack_cooldown: float = 3.0
@@ -79,8 +80,14 @@ func _physics_process(delta: float) -> void:
 		State.COOLDOWN: _do_cooldown(delta)
 
 func _check_invulnerability() -> void:
+	if _summoning_in_progress:
+		return
 	var knights = get_tree().get_nodes_in_group("summon_knights")
-	var should_be_invuln = knights.size() > 0
+	var alive_count = 0
+	for knight in knights:
+		if is_instance_valid(knight) and not knight._is_dying:
+			alive_count += 1
+	var should_be_invuln = alive_count > 0
 	if should_be_invuln != is_invulnerable:
 		is_invulnerable = should_be_invuln
 		if ui != null:
@@ -171,9 +178,15 @@ func _do_triple_shotgun() -> void:
 	_start_cooldown()
 
 func _do_summon() -> void:
+	_summoning_in_progress = true
+	is_invulnerable = true
+	if ui != null:
+		ui.set_invulnerable(true)
+
 	var count = summon_count_phase1 if phase == 1 else summon_count_phase2
 	var points = spawn_points.get_children()
 	if points.is_empty():
+		_summoning_in_progress = false
 		_start_cooldown()
 		return
 
@@ -198,6 +211,9 @@ func _do_summon() -> void:
 		get_tree().current_scene.add_child(knight)
 		await get_tree().create_timer(summon_delay).timeout
 
+	# wait one frame so all knights are fully in the tree
+	await get_tree().process_frame
+	_summoning_in_progress = false
 	_start_cooldown()
 
 func _windup() -> void:

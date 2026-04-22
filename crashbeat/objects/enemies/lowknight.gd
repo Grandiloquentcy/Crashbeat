@@ -25,7 +25,6 @@ var state = State.CHASE
 
 func _ready() -> void:
 	add_to_group("enemies")
-	add_to_group("summon_knights")
 	sprite.play("idle")
 	current_health = max_health
 
@@ -134,7 +133,6 @@ func _flash_hit() -> void:
 func _die() -> void:
 	if _is_dying: return
 	_is_dying = true
-	remove_from_group("summon_knights")
 	collision_layer = 0
 	collision_mask = 0
 	var tween = create_tween()

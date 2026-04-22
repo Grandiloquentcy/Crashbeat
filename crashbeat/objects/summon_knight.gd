@@ -2,10 +2,10 @@ extends CharacterBody2D
 
 var max_health: float = 50.0
 var current_health: float = max_health
-var speed: float = 120.0
+var speed: float = 80.0
 var melee_damage: float = 15.0
-var attack_range: float = 200.0       # how close before stopping to attack
-var windup_duration: float = 0.5     # brief pause before swinging
+var attack_range: float = 65.0       # how close before stopping to attack
+var windup_duration: float = 0.4     # brief pause before swinging
 var attack_cooldown: float = 1.2     # time between swings
 var attack_timer: float = 0.0
 var _is_dying: bool = false

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bhli0r3cle5qt"]
 
-[ext_resource type="Script" uid="uid://dpudtg5yfs7yj" path="res://objects/cone_explosion.gd" id="1_dgoop"]
+[ext_resource type="Script" uid="uid://d2vv5dg5pwr8y" path="res://objects/explosion.gd" id="1_dgoop"]
 [ext_resource type="Texture2D" uid="uid://bjqn4v3w8e4yb" path="res://art/explosion1.png" id="2_m0kxi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sb8kt"]

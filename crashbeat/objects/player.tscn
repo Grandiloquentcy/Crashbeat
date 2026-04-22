@@ -9,10 +9,10 @@
 radius = 11.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
-radius = 79.0
+radius = 11.045361
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_melee"]
-radius = 21.0
+radius = 11.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ykyjo"]
 size = Vector2(27, 8)
