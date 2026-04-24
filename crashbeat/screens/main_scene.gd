@@ -7,6 +7,7 @@ const GameOverScene = preload("res://ui/game_over.tscn")
 # note: to figure out how to position the hit/miss feedback text in the canvaslayer UI easily, I asked Claude and it gave me the idea to 
 # use a control node as a child of the CanvasLayer and set the position of the text to that anchor node's position
 @onready var feedback_text_anchor = %FeedbackTextAnchor
+@onready var pause_menu = $PauseMenu
 
 func _ready():
 	AudioConductor.stop_music() # stops main menu bg music
@@ -41,3 +42,7 @@ func _on_player_died():
 	var game_over = GameOverScene.instantiate()
 	add_child(game_over)
 	get_tree().paused = true
+	
+func _input(event):
+	if event.is_action_pressed("pause"): # reads esc ("pause") key, and opens pause menu
+		pause_menu.open_menu()

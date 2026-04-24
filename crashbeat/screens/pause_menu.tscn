@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://k4oqhvb4wayp"]
+
+[ext_resource type="FontFile" uid="uid://iffxf3qtxfk0" path="res://fonts/space age.ttf" id="1_hbqyx"]
+[ext_resource type="Script" uid="uid://crqhu7l2os3mt" path="res://screens/pause_menu.gd" id="1_mu52f"]
+[ext_resource type="PackedScene" uid="uid://5gq7n546tmk1" path="res://screens/settings_menu.tscn" id="2_mu52f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dqmq2"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.9607843)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0euuk"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.627451)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sfsux"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3t6gy"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.627451)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mkskb"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ln6x"]
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.627451)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=52513552]
+process_mode = 3
+visible = false
+script = ExtResource("1_mu52f")
+
+[node name="Background" type="ColorRect" parent="." unique_id=832695146]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 1.0028936)
+color = Color(0.4862745, 0.4862745, 0.4862745, 0.56078434)
+
+[node name="PauseTitle" type="Label" parent="." unique_id=1144988958]
+offset_left = 367.0
+offset_top = 48.0
+offset_right = 791.0
+offset_bottom = 124.0
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_hbqyx")
+theme_override_font_sizes/font_size = 80
+text = "PAUSED"
+
+[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=2016956046]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -150.0
+offset_right = 250.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ResumeButton" type="Button" parent="ButtonContainer" unique_id=330852425]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_hbqyx")
+theme_override_font_sizes/font_size = 37
+theme_override_styles/normal = SubResource("StyleBoxFlat_dqmq2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dqmq2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0euuk")
+text = "RESUME"
+
+[node name="SettingsButton" type="Button" parent="ButtonContainer" unique_id=2060132840]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_hbqyx")
+theme_override_font_sizes/font_size = 37
+theme_override_styles/normal = SubResource("StyleBoxFlat_sfsux")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dqmq2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3t6gy")
+text = "SETTINGS"
+
+[node name="QuitButton" type="Button" parent="ButtonContainer" unique_id=583004868]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_hbqyx")
+theme_override_font_sizes/font_size = 37
+theme_override_styles/normal = SubResource("StyleBoxFlat_mkskb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dqmq2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7ln6x")
+text = "QUIT"
+
+[node name="SettingsBackdrop" type="ColorRect" parent="." unique_id=1727650231]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 0, 0.8117647)
+
+[node name="SettingsMenu" parent="." unique_id=1795086199 instance=ExtResource("2_mu52f")]
+visible = false
+
+[connection signal="pressed" from="ButtonContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="ButtonContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]

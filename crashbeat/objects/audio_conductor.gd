@@ -59,7 +59,12 @@ func beat_passed():
 	
 # function to set volume for different audio buses (music, sfx, etc.)
 func set_volume(bus: String, value: float):
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), lerp(-40.0, 0.0, value / 10.0))
+	var bus_index = AudioServer.get_bus_index(bus)
+	if value == 0: # should mute all sound instead of mapping it to quiet value
+		AudioServer.set_bus_mute(bus_index, true)
+	else:
+		AudioServer.set_bus_mute(bus_index, false)
+		AudioServer.set_bus_volume_db(bus_index, lerp(-40.0, 0.0, value / 10.0))
 	
 # helper function using MusicPlayer child node's methods to play music tracks
 func play_music(stream, bpm):

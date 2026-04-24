@@ -19,3 +19,5 @@ signal Player_Died()
 
 signal Combo_Initiated(combo_type: String) # signal fired when combo starts, takes in which combo started -- by letter -- as arg
 signal Combo_Ended() # signal fired when combo ends, used for rhythm bar combo indication
+
+signal Menu_Closed # emit signal when menu is closed

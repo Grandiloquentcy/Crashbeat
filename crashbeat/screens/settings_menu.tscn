@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://5gq7n546tmk1"]
+
+[ext_resource type="Texture2D" uid="uid://p6pxsk1jnof8" path="res://art/button UI.png" id="1_2eol7"]
+[ext_resource type="Script" uid="uid://d146c8c177urf" path="res://screens/settings_menu.gd" id="1_7lx4s"]
+[ext_resource type="FontFile" uid="uid://bolufagpmw4xe" path="res://fonts/Audiowide-Regular.ttf" id="2_7lx4s"]
+[ext_resource type="FontFile" uid="uid://bwr4yljujcy7o" path="res://fonts/ZenDots-Regular.ttf" id="3_2gyi4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gk3ve"]
+bg_color = Color(0.22745098, 0.22352941, 0.29803923, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vld0p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fqckl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1oyp2"]
+atlas = ExtResource("1_2eol7")
+region = Rect2(65, 65, 14, 14)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85v5o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3q2r"]
+bg_color = Color(0.76491153, 0.0042924206, 0.17152509, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcoqh"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_01kfu"]
+bg_color = Color(0.37598675, 0, 0.0042684996, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="SettingsMenu" type="Control" unique_id=1795086199]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7lx4s")
+
+[node name="SettingsPopup" type="PanelContainer" parent="." unique_id=889882927]
+custom_minimum_size = Vector2(700, 275)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_gk3ve")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPopup" unique_id=1770297719]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="CloseButton" type="Button" parent="SettingsPopup/VBoxContainer" unique_id=1376908445]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/h_separation = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_vld0p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fqckl")
+icon = SubResource("AtlasTexture_1oyp2")
+icon_alignment = 1
+expand_icon = true
+
+[node name="SettingsTitle" type="RichTextLabel" parent="SettingsPopup/VBoxContainer" unique_id=411572327]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/normal_font = ExtResource("2_7lx4s")
+theme_override_font_sizes/normal_font_size = 33
+bbcode_enabled = true
+text = "[center]SETTINGS[/center]"
+autowrap_mode = 0
+
+[node name="MusicVolumeContainer" type="HBoxContainer" parent="SettingsPopup/VBoxContainer" unique_id=1804509203]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 30
+
+[node name="MusicVolumeLabel" type="Label" parent="SettingsPopup/VBoxContainer/MusicVolumeContainer" unique_id=1791423582]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
+theme_override_fonts/font = ExtResource("3_2gyi4")
+text = "Music Volume"
+
+[node name="MusicVolumeSlider" type="HSlider" parent="SettingsPopup/VBoxContainer/MusicVolumeContainer" unique_id=1617141576]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_85v5o")
+max_value = 10.0
+value = 5.0
+
+[node name="Separator" type="Control" parent="SettingsPopup/VBoxContainer" unique_id=848442808]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="SFXVolumeContainer" type="HBoxContainer" parent="SettingsPopup/VBoxContainer" unique_id=1910670818]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 30
+
+[node name="SFXVolumeLabel" type="Label" parent="SettingsPopup/VBoxContainer/SFXVolumeContainer" unique_id=2016873271]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
+theme_override_fonts/font = ExtResource("3_2gyi4")
+text = "SFX Volume"
+
+[node name="SFXVolumeSlider" type="HSlider" parent="SettingsPopup/VBoxContainer/SFXVolumeContainer" unique_id=359117172]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_85v5o")
+max_value = 10.0
+value = 5.0
+
+[node name="Separator2" type="Control" parent="SettingsPopup/VBoxContainer" unique_id=1461134319]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="CrashButton" type="Button" parent="SettingsPopup/VBoxContainer" unique_id=366882161]
+custom_minimum_size = Vector2(75, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_g3q2r")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lcoqh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_01kfu")
+text = "CRASH"
+
+[connection signal="pressed" from="SettingsPopup/VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="value_changed" from="SettingsPopup/VBoxContainer/MusicVolumeContainer/MusicVolumeSlider" to="." method="_on_music_volume_slider_value_changed"]
+[connection signal="value_changed" from="SettingsPopup/VBoxContainer/SFXVolumeContainer/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
+[connection signal="pressed" from="SettingsPopup/VBoxContainer/CrashButton" to="." method="_on_crash_button_pressed"]

@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://cgyb4jadijvo2" path="res://objects/enemies/highknight.tscn" id="23_s5awm"]
 [ext_resource type="PackedScene" uid="uid://bwm0i8kf0e6so" path="res://objects/enemies/ballista.tscn" id="24_0e6jq"]
 [ext_resource type="Texture2D" uid="uid://cyp4wootiosvk" path="res://art/tileset2_32by32.png" id="24_wuhwf"]
+[ext_resource type="PackedScene" uid="uid://k4oqhvb4wayp" path="res://screens/pause_menu.tscn" id="25_n8jov"]
 [ext_resource type="PackedScene" uid="uid://c6876km0h8jp2" path="res://objects/enemies/catapult.tscn" id="27_0e6jq"]
 [ext_resource type="PackedScene" uid="uid://doeb2arm4jqro" path="res://objects/enemies/lowknight.tscn" id="27_ax643"]
 [ext_resource type="Script" uid="uid://eq63w5non85t" path="res://objects/dungeon_room_lock.gd" id="30_drl"]
@@ -4195,3 +4196,5 @@ position = Vector2(2011, -741)
 
 [node name="Ballista" parent="." unique_id=1138044078 instance=ExtResource("24_0e6jq")]
 position = Vector2(1104, -1940.9999)
+
+[node name="PauseMenu" parent="." unique_id=533346307 instance=ExtResource("25_n8jov")]
