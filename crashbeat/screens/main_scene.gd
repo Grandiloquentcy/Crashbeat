@@ -8,6 +8,7 @@ const GameOverScene = preload("res://ui/game_over.tscn")
 # use a control node as a child of the CanvasLayer and set the position of the text to that anchor node's position
 @onready var feedback_text_anchor = %FeedbackTextAnchor
 @onready var pause_menu = $PauseMenu
+@onready var _dungeon_gen = $DungeonGenerator
 
 func _ready():
 	AudioConductor.stop_music() # stops main menu bg music
@@ -18,6 +19,7 @@ func _ready():
 	AudioConductor.play_music(preload("res://music/Creo - Dimension.mp3"), 115.0)
 	#await get_tree().create_timer(60.0/230.0-60.0/900.0).timeout
 	AudioConductor.metronome_enabled = true
+	#_dungeon_gen.generate() # disabled — dungeon generation temporarily off
 
 func attack_success(attack_key: String): # if user does attack on beat
 	var feedback_txt_inst = feedback_text.instantiate() # create instance of feedback text for user screen

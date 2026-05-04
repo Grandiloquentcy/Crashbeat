@@ -1,11 +1,13 @@
 extends Area2D
 
-@onready var _room_lock: TileMapLayer = get_parent().get_node("DungeonRoomLock")
+@onready var _room_lock: TileMapLayer = get_parent().get_node("DungeonTileMap#DungeonRoomLock")
 
 var _has_triggered: bool = false
 var _enemies_alive: int = 0
 
 func _ready() -> void:
+	if _room_lock == null:
+		return
 	_room_lock.visible = false
 	_room_lock.collision_enabled = false
 	body_entered.connect(_on_body_entered)

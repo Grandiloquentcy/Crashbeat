@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://bgl12vrvrx4df" path="res://art/decorative_cracks_walls.png" id="5_s5awm"]
 [ext_resource type="Texture2D" uid="uid://s7shrn007wa5" path="res://art/Objects.png" id="6_0e6jq"]
 [ext_resource type="Texture2D" uid="uid://crcd7kv0shal1" path="res://art/walls_floor.png" id="7_quxo1"]
-[ext_resource type="PackedScene" uid="uid://nib2mu6j5181" path="res://ui/cooldown_bars.tscn" id="8_av0r6"]
 [ext_resource type="PackedScene" uid="uid://hhmb08bro5de" path="res://ui/combo_indicator.tscn" id="10_ax643"]
 [ext_resource type="Script" uid="uid://ho87d64t0s73" path="res://objects/attack_input_handler.gd" id="11_fyipr"]
 [ext_resource type="PackedScene" path="res://objects/minimap.tscn" id="16_minimap"]
@@ -26,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://c6876km0h8jp2" path="res://objects/enemies/catapult.tscn" id="27_0e6jq"]
 [ext_resource type="PackedScene" uid="uid://doeb2arm4jqro" path="res://objects/enemies/lowknight.tscn" id="27_ax643"]
 [ext_resource type="Script" uid="uid://eq63w5non85t" path="res://objects/dungeon_room_lock.gd" id="30_drl"]
+[ext_resource type="Script" uid="uid://b26j3q574pejd" path="res://objects/dungeon_generator.gd" id="31_dgen"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wajwy"]
 texture = ExtResource("2_wuhwf")
@@ -4036,6 +4036,11 @@ parsed_geometry_type = 1
 [node name="MainScene" type="Node2D" unique_id=216436607]
 script = ExtResource("1_r2qrm")
 
+[node name="DungeonRooms" type="Node2D" parent="." unique_id=1234567900]
+
+[node name="DungeonGenerator" type="Node" parent="." unique_id=1234567901]
+script = ExtResource("31_dgen")
+
 [node name="DungeonTileMap" type="Node2D" parent="." unique_id=1883033849]
 position = Vector2(2337, -2013)
 scale = Vector2(2, 2)
@@ -4141,9 +4146,6 @@ offset_top = 1775.0
 offset_right = 1416.0
 offset_bottom = 1880.0
 
-[node name="CooldownBars" parent="CanvasLayer" unique_id=891521343 instance=ExtResource("8_av0r6")]
-offset_left = 5.0
-offset_right = 5.0
 
 [node name="YsortObjects" type="Node2D" parent="." unique_id=2076071760]
 y_sort_enabled = true
