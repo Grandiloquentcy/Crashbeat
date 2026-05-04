@@ -23,6 +23,7 @@ CutsceneManager="*uid://ccx3ncx58k57w"
 GameSettings="*res://game_settings.gd"
 UpgradeManager="*uid://bo16glqpbvrk4"
 PlayerStats="*uid://bia70flywqkjw"
+StyleMeter="*uid://cye3a7tmayjdk"
 
 [display]
 

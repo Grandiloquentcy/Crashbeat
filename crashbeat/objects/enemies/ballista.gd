@@ -137,12 +137,19 @@ func _on_player_exited(body: Node2D) -> void:
 # ---- damage / death (same as sniper) ----
 
 func take_damage(amount: float) -> void:
-	if _is_dying:
-		return
+	if _is_dying: return  
 	current_health -= amount
-	_flash_hit()
+	_flash_hit() 
 	if current_health <= 0:
-		_die()
+		var damage_overkill: float = absf(current_health)
+		var kill_source: String = "unknown"
+		var attacker_position: Vector2 = global_position
+		if has_meta("last_kill_source"):
+			kill_source = get_meta("last_kill_source")
+		if has_meta("last_attacker_position"):
+			attacker_position = get_meta("last_attacker_position")
+		Signals.Enemy_Killed.emit(self, damage_overkill, attacker_position, kill_source)
+		_die() 
 
 func _flash_hit() -> void:
 	if _hit_tween != null:

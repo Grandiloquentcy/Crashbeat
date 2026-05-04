@@ -4,7 +4,7 @@ extends CharacterBody2D
 @export var max_health: float = 50.0
 @export var speed: float = 80.0
 @export var melee_damage: float = 15.0
-@export var attack_range: float = 60.0 # Adjusted so he doesn't stop too far away
+@export var attack_range: float = 60.0
 @export var windup_duration: float = 0.5
 @export var attack_cooldown: float = 1.2
 
@@ -33,7 +33,6 @@ func _physics_process(delta: float) -> void:
 
 	attack_timer = maxf(attack_timer - delta, 0.0)
 
-	# Safety check for player reference
 	if player == null:
 		var players = get_tree().get_nodes_in_group("player")
 		if players.size() > 0:
@@ -58,7 +57,6 @@ func _do_chase() -> void:
 		nav_agent.target_position = player.global_position
 		if not nav_agent.is_navigation_finished():
 			var next = nav_agent.get_next_path_position()
-			# Normalizing prevents the "jitter" when close
 			velocity = (next - global_position).normalized() * speed
 			sprite.play("walk")
 		else:
@@ -75,7 +73,6 @@ func _start_windup() -> void:
 	state = State.WINDUP
 	sprite.play("idle")  
 	
-	# Visual cue for attack
 	var tween = create_tween()
 	tween.tween_property(sprite, "modulate", Color(1.5, 0.5, 0.5), windup_duration)
 	await tween.finished
@@ -99,20 +96,13 @@ func _do_swing() -> void:
 	slash.position = Vector2.ZERO
 	slash.global_position = global_position + dir * -25.0
 	
-	# --- SCALE DOWN HERE ---
-	# Option A: Absolute scale (Ignore Knight's size entirely)
-	# This forces the slash to be a specific size regardless of how big the knight is
 	slash.scale = Vector2(0.5, 0.5) / scale 
-	
-	# Option B: Relative scale (If you want it to be slightly smaller than the knight)
-	# slash.scale = Vector2(0.8, 0.8) 
 	
 	attack_timer = attack_cooldown
 	state = State.COOLDOWN
 
 func _flip_sprite() -> void:
 	if player != null:
-		# Adds a small deadzone to prevent rapid flipping when standing on top
 		var x_diff = player.global_position.x - global_position.x
 		if abs(x_diff) > 5.0:
 			sprite.flip_h = x_diff < 0
@@ -122,12 +112,28 @@ func take_damage(amount: float) -> void:
 	current_health -= amount
 	_flash_hit()
 	if current_health <= 0:
+		# Calculate overkill: how far past 0 HP did the killing blow go
+		# current_health is now negative or zero — abs() gives us the excess
+		var damage_overkill: float = absf(current_health)  # <-- ADDED
+		
+		# Read attacker metadata if it was tagged before damage was dealt
+		var kill_source: String = "unknown"  # <-- ADDED
+		var attacker_position: Vector2 = global_position  # <-- ADDED (fallback to self)
+		
+		if has_meta("last_kill_source"):  # <-- ADDED
+			kill_source = get_meta("last_kill_source")
+		if has_meta("last_attacker_position"):  # <-- ADDED
+			attacker_position = get_meta("last_attacker_position")
+		
+		# Fire the global kill signal — StyleMeter listens to this
+		Signals.Enemy_Killed.emit(self, damage_overkill, attacker_position, kill_source)  # <-- ADDED
+		
 		_die()
 
 func _flash_hit() -> void:
 	if _hit_tween: _hit_tween.kill()
 	_hit_tween = create_tween()
-	sprite.self_modulate = Color(9.999, 0.0, 0.0, 1.0) # Bright white flash
+	sprite.self_modulate = Color(9.999, 0.0, 0.0, 1.0)
 	_hit_tween.tween_property(sprite, "self_modulate", Color(1, 1, 1, 1), 0.1)
 
 func _die() -> void:

@@ -100,7 +100,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"idle",
-"speed": 5.0
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -162,7 +162,8 @@ script = ExtResource("1_ykyjo")
 position = Vector2(-2.3841858e-07, 0)
 scale = Vector2(0.7916667, 0.7916667)
 sprite_frames = SubResource("SpriteFrames_uxov2")
-animation = &"walk"
+animation = &"idle"
+frame_progress = 0.44067872
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2065431120]
 position = Vector2(-1, -1)
