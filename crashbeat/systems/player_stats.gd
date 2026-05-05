@@ -43,4 +43,30 @@ var has_queens_gambit: bool = false
 var queens_gambit_heal_amount: float = 1.0
 var queens_gambit_penalty_amount: float = 6.0
 
+func reset() -> void: # reset stats on death
+	currency = 0
+	max_health = 100.0
+	current_health = max_health
+	sword_damage_success = 10.0
+	sword_damage_failure = 5.0
+	spear_damage_success = 20.0
+	combo_e_damage = 50.0
+	combo_r_damage = 30.0
+	combo_q_damage = 200.0
+	spear_damage_failure = 10.0
+	sword_cooldown = 0.5
+	spear_cooldown = 1.5
+	sword_cooldown_max = 7.0
+	spear_cooldown_max = 8.0
+	style = 0
+	score = 0
+	move_speed = 200.0
+	dash_speed = 650.0
+	dash_duration = 0.15
+	dash_cooldown = 0.5
+	has_kings_chariot = false
+	has_burning_blade = false
+	has_queens_gambit = false
+	stats_changed.emit()
+
 signal stats_changed
