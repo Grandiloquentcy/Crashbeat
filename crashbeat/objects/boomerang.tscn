@@ -49,7 +49,7 @@ script = ExtResource("1_h8sng")
 
 [node name="BoomerangSprite" type="Sprite2D" parent="." unique_id=1480676839]
 unique_name_in_owner = true
-position = Vector2(9.500001, 6.499999)
+position = Vector2(-2.999999, -0.9999995)
 scale = Vector2(2.1875, 1.8124999)
 texture = ExtResource("1_2uunm")
 hframes = 8
@@ -60,8 +60,9 @@ libraries/ = SubResource("AnimationLibrary_6gidp")
 
 [node name="BoomerangHitbox" type="Area2D" parent="." unique_id=1147824053]
 unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 3
 
 [node name="BoomerangShape" type="CollisionShape2D" parent="BoomerangHitbox" unique_id=179115536]
 unique_name_in_owner = true
-position = Vector2(13, 6)
 shape = SubResource("CapsuleShape2D_h8sng")

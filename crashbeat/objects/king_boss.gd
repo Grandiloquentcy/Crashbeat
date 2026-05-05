@@ -238,7 +238,15 @@ func take_damage(amount: float) -> void:
 		ui.update_health(current_health, max_health)
 	_check_phase()
 	if current_health <= 0:
-		_die()
+		var damage_overkill: float = absf(current_health)
+		var kill_source: String = "unknown"
+		var attacker_position: Vector2 = global_position
+		if has_meta("last_kill_source"):
+			kill_source = get_meta("last_kill_source")
+		if has_meta("last_attacker_position"):
+			attacker_position = get_meta("last_attacker_position")
+		Signals.Enemy_Killed.emit(self, damage_overkill, attacker_position, kill_source)
+		_die() 
 
 func _flash_hit() -> void:
 	if _hit_tween != null:

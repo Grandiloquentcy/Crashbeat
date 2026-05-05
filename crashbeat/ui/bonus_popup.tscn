@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d1d2kkm86ssjd"]
+
+[ext_resource type="FontFile" uid="uid://bwr4yljujcy7o" path="res://fonts/ZenDots-Regular.ttf" id="1_xwfqv"]
+[ext_resource type="Script" uid="uid://bdeg5dlssihym" path="res://ui/bonus_popup.gd" id="2_v7pab"]
+
+[node name="BonusPopup" type="Label" unique_id=89018]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("1_xwfqv")
+theme_override_font_sizes/font_size = 24
+text = "BONUS +777"
+vertical_alignment = 1
+script = ExtResource("2_v7pab")

@@ -7,6 +7,8 @@ var move_speed: float = 200.0
 var dash_speed: float = 650.0
 var dash_duration: float = 0.15
 var dash_cooldown: float = 0.5
+var style: int = 0
+var score: int = 0
 
 # weapon stats
 var sword_damage_success: float = 10.0
