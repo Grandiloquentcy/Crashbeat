@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://o2f6n3rlfie0"]
+
+[ext_resource type="Texture2D" uid="uid://bdhum22abss24" path="res://art/spheres.png" id="1_bil8s"]
+[ext_resource type="Script" uid="uid://by8scvrlmh3af" path="res://objects/currency.gd" id="1_nif5j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gjtjw"]
+radius = 8.062258
+
+[node name="Currency" type="Node2D" unique_id=1092198583]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_nif5j")
+
+[node name="CurrencySprite" type="Sprite2D" parent="." unique_id=1599033509]
+texture = ExtResource("1_bil8s")
+region_enabled = true
+region_rect = Rect2(64, 96, 16, 16)
+
+[node name="CollectDetectionArea" type="Area2D" parent="." unique_id=2063203683]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectDetectionArea" unique_id=1229080774]
+shape = SubResource("CircleShape2D_gjtjw")
+
+[connection signal="area_entered" from="CollectDetectionArea" to="." method="_on_collect_detection_area_area_entered"]
+[connection signal="body_entered" from="CollectDetectionArea" to="." method="_on_collect_detection_area_body_entered"]

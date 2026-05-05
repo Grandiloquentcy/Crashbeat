@@ -45,9 +45,9 @@ height = 322.0
 radius = 1052.0118
 
 [node name="lowknight" type="CharacterBody2D" unique_id=1205494958 groups=["enemies"]]
-collision_mask = 3
 scale = Vector2(0.1, 0.1)
 collision_layer = 2
+collision_mask = 3
 script = ExtResource("1_ptifb")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1740431351]

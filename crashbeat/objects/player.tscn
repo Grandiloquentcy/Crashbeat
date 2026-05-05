@@ -150,6 +150,10 @@ radius = 11.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ykyjo"]
 size = Vector2(27, 8)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f46kd"]
+radius = 12.727272
+height = 63.63636
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ghost"]
 shader = ExtResource("4_shader")
 
@@ -191,6 +195,12 @@ shape = SubResource("CircleShape2D_melee")
 [node name="MapCollisionBox" type="CollisionShape2D" parent="." unique_id=365861505]
 position = Vector2(0, 29)
 shape = SubResource("RectangleShape2D_ykyjo")
+
+[node name="CoinCollectorHitBox" type="Area2D" parent="." unique_id=665992673]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CoinCollectorHitBox" unique_id=492022807]
+position = Vector2(3.6363635, 0)
+shape = SubResource("CapsuleShape2D_f46kd")
 
 [node name="GhostSprite" type="Sprite2D" parent="." unique_id=319568620]
 unique_name_in_owner = true

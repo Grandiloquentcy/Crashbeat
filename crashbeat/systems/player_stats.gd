@@ -24,6 +24,9 @@ var spear_cooldown_max: float = 8.0
 var combo_mode: bool = false
 var active_combo: String = ""
 
+# currency
+var currency: int = 0;
+
 # --- RARE UPGRADES ---
 var has_kings_chariot: bool = false
 var chariot_bash_damage: float = 40.0
