@@ -23,7 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://k4oqhvb4wayp" path="res://screens/pause_menu.tscn" id="25_n8jov"]
 [ext_resource type="PackedScene" uid="uid://cpopbih5b4u4j" path="res://ui/StyleHUD.tscn" id="26_md4fb"]
 [ext_resource type="PackedScene" uid="uid://c6876km0h8jp2" path="res://objects/enemies/catapult.tscn" id="27_0e6jq"]
-[ext_resource type="PackedScene" path="res://ui/currency_ui.tscn" id="27_23sco"]
+[ext_resource type="PackedScene" uid="uid://5gtlum0dujt" path="res://ui/currency_ui.tscn" id="27_23sco"]
 [ext_resource type="PackedScene" uid="uid://doeb2arm4jqro" path="res://objects/enemies/lowknight.tscn" id="27_ax643"]
 [ext_resource type="Script" uid="uid://eq63w5non85t" path="res://objects/dungeon_room_lock.gd" id="30_drl"]
 [ext_resource type="Script" path="res://objects/dungeon_generator.gd" id="31_dgen"]

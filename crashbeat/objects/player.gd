@@ -298,7 +298,7 @@ func spawn_slash(damage: float, on_beat: bool):
 	slash.on_beat = on_beat
 	add_child(slash)
 	slash.position = Vector2(0, 0)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(AudioConductor.beat_interval * 0.5).timeout
 	Signals.Reset_Already_Pressed.emit()
 	can_attack = true
 
@@ -311,7 +311,7 @@ func spawn_spear(damage: float, on_beat: bool):
 	spear.on_beat = on_beat
 	add_child(spear)
 	spear.position = Vector2(0, 0)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(AudioConductor.beat_interval * 0.5).timeout
 	Signals.Reset_Already_Pressed.emit()
 	can_attack = true
 
