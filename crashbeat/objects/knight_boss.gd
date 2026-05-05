@@ -12,6 +12,7 @@ var current_health: float = max_health
 var _is_dying: bool = false
 var _hit_tween: Tween
 var ui: Node = null  # set by CutsceneManager after cutscene
+@export var currency_dropped: int = 10
 
 # movement
 var wander_speed: float = 50.0       # speed when wandering toward player
@@ -57,6 +58,7 @@ const CONE_EXPLOSION = preload("res://objects/cone_explosion.tscn")
 @onready var detection: Area2D = $DetectionArea
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var body_detector: Area2D = $BodyDetector  # new area for contact detection
+@onready var CURRENCY_SCENE = preload("res://objects/currency.tscn")
 
 func _ready() -> void:
 	var shape = detection.get_node("CollisionShape2D").shape
@@ -238,6 +240,9 @@ func _die() -> void:
 	_is_dying = true
 	collision_layer = 0
 	collision_mask = 0
+	
+	call_deferred("_spawn_currency")
+	
 	if ui != null:
 		ui.hide_healthbar()
 	var tween = create_tween()
@@ -254,6 +259,14 @@ func _on_player_entered(body: Node2D) -> void:
 		has_triggered = true
 		player = body
 		CutsceneManager.trigger_boss_cutscene(self)
+
+func _spawn_currency():
+	# spawn currency at enemy position
+	for i in currency_dropped:
+		var currency = CURRENCY_SCENE.instantiate()
+		get_parent().add_child(currency)
+		currency.global_position = global_position
+		currency.global_position += Vector2(randf_range(-8, 8), randf_range(-8, 8)) # scatter coins randomly so they dont just overlap 
 
 func apply_knockback(force: Vector2):
 	velocity += force 

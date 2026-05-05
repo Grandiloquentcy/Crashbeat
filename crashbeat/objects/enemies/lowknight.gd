@@ -144,16 +144,19 @@ func _die() -> void:
 	collision_layer = 0
 	collision_mask = 0
 	
+	call_deferred("_spawn_currency")
+	
+	var tween = create_tween()
+	tween.tween_property(sprite, "modulate:a", 0.0, 0.4)
+	tween.tween_callback(queue_free)
+
+func _spawn_currency():
 	# spawn currency at enemy position
 	for i in currency_dropped:
 		var currency = CURRENCY_SCENE.instantiate()
 		get_parent().add_child(currency)
 		currency.global_position = global_position
 		currency.global_position += Vector2(randf_range(-8, 8), randf_range(-8, 8)) # scatter coins randomly so they dont just overlap 
-	
-	var tween = create_tween()
-	tween.tween_property(sprite, "modulate:a", 0.0, 0.4)
-	tween.tween_callback(queue_free)
 
 func apply_knockback(force: Vector2):
 	velocity += force 

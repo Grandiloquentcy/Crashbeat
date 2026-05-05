@@ -23,11 +23,14 @@ var _circle_pos: Vector2 = Vector2.ZERO
 var _circle_progress: float = 0.0
 var _warning_circle: Node2D = null
 
+@export var currency_dropped: int = 2
+
 const EXPLOSION = preload("res://objects/explosion.tscn")
 const WARNING_CIRCLE = preload("res://objects/enemies/warning_circle.tscn")
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var detection: Area2D = $DetectionArea
+@onready var CURRENCY_SCENE = preload("res://objects/currency.tscn")
 
 func _ready() -> void:
 	var collision = detection.get_node("CollisionShape2D")
@@ -176,9 +179,20 @@ func _die() -> void:
 		_warning_circle = null
 	collision_layer = 0
 	collision_mask = 0
+	
+	call_deferred("_spawn_currency")
+	
 	var tween = create_tween()
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.5)
 	tween.tween_callback(queue_free)
+
+func _spawn_currency():
+	# spawn currency at enemy position
+	for i in currency_dropped:
+		var currency = CURRENCY_SCENE.instantiate()
+		get_parent().add_child(currency)
+		currency.global_position = global_position
+		currency.global_position += Vector2(randf_range(-8, 8), randf_range(-8, 8)) # scatter coins randomly so they dont just overlap 
 
 func apply_knockback(force: Vector2):
 	velocity += force * 0
