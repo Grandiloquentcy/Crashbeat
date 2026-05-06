@@ -1,6 +1,6 @@
 extends Area2D
 
-@onready var _room_lock: TileMapLayer = get_parent().get_node("DungeonTileMap#DungeonRoomLock")
+@onready var _room_lock: TileMapLayer = get_parent().get_node("DungeonRoomLock")
 
 var _has_triggered: bool = false
 var _enemies_alive: int = 0
