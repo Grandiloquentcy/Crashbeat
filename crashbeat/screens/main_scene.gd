@@ -11,6 +11,11 @@ const GameOverScene = preload("res://ui/game_over.tscn")
 @onready var _dungeon_gen = $DungeonGenerator
 
 func _ready():
+	SaveManager.load_save()
+	var players = get_tree().get_nodes_in_group("player")
+	if players.size() > 0:
+		players[0].current_health = PlayerStats.current_health
+	AudioConductor.stop_music()
 	AudioConductor.stop_music() # stops main menu bg music
 	Signals.Attack_Success.connect(attack_success)
 	Signals.Attack_Failure.connect(attack_failure)

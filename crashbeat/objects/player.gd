@@ -50,7 +50,7 @@ func _ready():
 	$HitBox.area_entered.connect(_on_hitbox_area_entered)
 	
 	max_health = PlayerStats.max_health
-	current_health = max_health
+	current_health = PlayerStats.current_health
 	PlayerStats.stats_changed.connect(_on_stats_changed)
 	Signals.Player_Damaged.emit(current_health, max_health)
 	

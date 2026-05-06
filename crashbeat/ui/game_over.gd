@@ -17,5 +17,6 @@ func _process(_delta) -> void:
 	
 func _do_reset() -> void:
 	get_tree().paused = false # unpause scene
+	SaveManager.delete_save()
 	PlayerStats.reset() # reset all player stats on death
 	get_tree().change_scene_to_file("res://screens/main_menu.tscn")
