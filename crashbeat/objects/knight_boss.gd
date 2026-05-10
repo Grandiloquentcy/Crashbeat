@@ -216,6 +216,8 @@ func take_damage(amount: float) -> void:
 	if _is_dying: return  
 	current_health -= amount
 	_flash_hit() 
+	if ui != null:
+		ui.update_health(current_health, max_health)
 	if current_health <= 0:
 		var damage_overkill: float = absf(current_health)
 		var kill_source: String = "unknown"
