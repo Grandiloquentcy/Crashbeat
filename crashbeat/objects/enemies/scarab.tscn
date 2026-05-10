@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cqsplsfh2oa6y"]
+
+[ext_resource type="Texture2D" uid="uid://ld7lu6rfglx6" path="res://art/scarab.png" id="1_bk233"]
+[ext_resource type="Script" uid="uid://cs7jmljsjeux1" path="res://objects/enemies/scarab.gd" id="1_pa8w4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pa8w4"]
+size = Vector2(6, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7cwdy"]
+radius = 28.01785
+
+[node name="Scarab" type="CharacterBody2D" unique_id=319892693 groups=["enemies"]]
+collision_layer = 3
+script = ExtResource("1_pa8w4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1658036060]
+texture = ExtResource("1_bk233")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=111703401]
+shape = SubResource("RectangleShape2D_pa8w4")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=608196252]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1699470016]
+shape = SubResource("CircleShape2D_7cwdy")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=129186539]

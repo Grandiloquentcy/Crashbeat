@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cc1c8nhyaong6"]
+
+[ext_resource type="Script" uid="uid://dkke1si0lb38w" path="res://statue.gd" id="1_6ysn4"]
+[ext_resource type="Texture2D" uid="uid://cy6xos60fxgyr" path="res://art/statue.png" id="2_atq3m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsf2o"]
+size = Vector2(31, 129)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ayskj"]
+radius = 183.02458
+
+[node name="Statue" type="CharacterBody2D" unique_id=665458607 groups=["enemies"]]
+scale = Vector2(0.7, 0.7)
+collision_layer = 3
+script = ExtResource("1_6ysn4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1142412775]
+position = Vector2(-7.6293945e-06, -1.9073486e-06)
+scale = Vector2(1.5625, 1.4765625)
+texture = ExtResource("2_atq3m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=234467715]
+position = Vector2(1.5, 12.5)
+shape = SubResource("RectangleShape2D_xsf2o")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1144727552]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=182966508]
+shape = SubResource("CircleShape2D_ayskj")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=85231088]
