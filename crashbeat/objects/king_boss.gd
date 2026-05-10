@@ -72,6 +72,7 @@ func _ready() -> void:
 	var shape = detection.get_node("CollisionShape2D").shape
 	shape.radius = 900.0
 	detection.body_entered.connect(_on_player_entered)
+	Signals.Player_Died.connect(_on_player_died)
 
 func _physics_process(delta: float) -> void:
 	if _is_dying or player == null:
@@ -261,6 +262,7 @@ func _die() -> void:
 	if _is_dying:
 		return
 	_is_dying = true
+	Signals.Boss_Fight_Ended.emit()
 	# kill all remaining knights when king dies
 	for knight in get_tree().get_nodes_in_group("summon_knights"):
 		if knight.has_method("_die"):
@@ -284,6 +286,7 @@ func _on_player_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and not has_triggered:
 		has_triggered = true
 		player = body
+		Signals.Boss_Fight_Started.emit()
 		CutsceneManager.trigger_boss_cutscene(self)
 
 func _spawn_currency():
@@ -296,3 +299,9 @@ func _spawn_currency():
 
 func apply_knockback(force: Vector2):
 	velocity += force * 0
+	
+func _on_player_died() -> void:
+	# get rid of ui elements from boss fight after player dies
+	if ui != null:
+		ui.queue_free()
+		ui = null

@@ -67,6 +67,7 @@ func _ready() -> void:
 	body_detector.body_entered.connect(_on_body_contact)
 	sprite.flip_h = true
 	sprite.play("idle")  # play idle animation on loop permanently
+	Signals.Player_Died.connect(_on_player_died)
 
 func _physics_process(delta: float) -> void:
 	if _is_dying or player == null:
@@ -240,6 +241,7 @@ func _die() -> void:
 	if _is_dying:
 		return
 	_is_dying = true
+	Signals.Boss_Fight_Ended.emit()
 	collision_layer = 0
 	collision_mask = 0
 	
@@ -257,7 +259,8 @@ func start_fighting() -> void:
 	state = State.WANDERING
 
 func _on_player_entered(body: Node2D) -> void:
-	if body.is_in_group("player") and not has_triggered:
+	if body.is_in_group("player") and not has_triggered: # start boss fight
+		Signals.Boss_Fight_Started.emit()
 		has_triggered = true
 		player = body
 		CutsceneManager.trigger_boss_cutscene(self)
@@ -272,3 +275,9 @@ func _spawn_currency():
 
 func apply_knockback(force: Vector2):
 	velocity += force 
+
+func _on_player_died() -> void:
+	# get rid of ui elements from boss fight after player dies
+	if ui != null:
+		ui.queue_free()
+		ui = null

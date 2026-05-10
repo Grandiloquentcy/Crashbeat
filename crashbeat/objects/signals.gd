@@ -32,3 +32,8 @@ signal Enemy_Killed(enemy: Node, damage_overkill: float, attacker_position: Vect
 
 # Emitted whenever the player would have been hit but was invincible (dodge bonus)
 signal Player_Dodged()
+
+# signal for when boss fight begins; changes music
+signal Boss_Fight_Started()
+# signal for when boss fight ends; resets music
+signal Boss_Fight_Ended()
