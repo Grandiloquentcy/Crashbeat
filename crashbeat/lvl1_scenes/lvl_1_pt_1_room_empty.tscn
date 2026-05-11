@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=4 uid="uid://bx7rar4m2n1k"]
+[gd_scene format=4 uid="uid://bx7rar4m2n1k"]
 
 [ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_droom"]
 
