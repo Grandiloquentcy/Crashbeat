@@ -13,7 +13,7 @@ const WALL_COL: int = 13
 const WALL_THICKNESS: int = 2
 const UPGRADE_TARGET_RATIO: float = 0.18
 
-const ROOM_SCENES = {
+const ROOM_SCENES_LVL1 = {
 	"start": preload("res://lvl1_scenes/lvl_1_start_room.tscn"),
 	"boss": preload("res://lvl1_scenes/lvl_1_pt_1_boss_room.tscn"),
 	"a": preload("res://lvl1_scenes/lvl_1_pt_1_room_a.tscn"),
@@ -35,6 +35,31 @@ const ROOM_SCENES = {
 	"ice_cliff": preload("res://lvl1_scenes/lvl_1_unique_ice_cliff.tscn"),
 	"ruined_town": preload("res://lvl1_scenes/lvl_1_unique_ruined_town.tscn"),
 	"empty": preload("res://lvl1_scenes/lvl_1_pt_1_room_empty.tscn"),
+}
+
+const ROOM_SCENES_LVL2 = {
+	"start": preload("res://lvl2_scenes/lvl_2_start_room.tscn"),
+	"boss":  preload("res://lvl2_scenes/lvl_2_pt_1_boss_room.tscn"),
+	"a": preload("res://lvl2_scenes/lvl_2_pt_1_room_a.tscn"),
+	"b": preload("res://lvl2_scenes/lvl_2_pt_1_room_b.tscn"),
+	"c": preload("res://lvl2_scenes/lvl_2_pt_1_room_c.tscn"),
+	"d": preload("res://lvl2_scenes/lvl_2_pt_1_room_d.tscn"),
+	"e": preload("res://lvl2_scenes/lvl_2_pt_1_room_e.tscn"),
+	"f": preload("res://lvl2_scenes/lvl_2_pt_1_room_f.tscn"),
+	"g": preload("res://lvl2_scenes/lvl_2_pt_1_room_g.tscn"),
+	"h": preload("res://lvl2_scenes/lvl_2_pt_1_room_h.tscn"),
+	"i": preload("res://lvl2_scenes/lvl_2_pt_1_room_i.tscn"),
+	"j": preload("res://lvl2_scenes/lvl_2_pt_1_room_j.tscn"),
+	"k": preload("res://lvl2_scenes/lvl_2_pt_1_room_k.tscn"),
+	"l": preload("res://lvl2_scenes/lvl_2_pt_1_room_l.tscn"),
+	"m": preload("res://lvl2_scenes/lvl_2_pt_1_room_m.tscn"),
+	"n": preload("res://lvl2_scenes/lvl_2_pt_1_room_n.tscn"),
+	"oasis":         preload("res://lvl2_scenes/lvl_2_unique_oasis.tscn"),
+	"great_pyramid": preload("res://lvl2_scenes/lvl_2_unique_great_pyramid.tscn"),
+	"desert_town":   preload("res://lvl2_scenes/lvl_2_unique_desert_town.tscn"),
+	"ruined_statue": preload("res://lvl2_scenes/lvl_2_unique_ruined_statue.tscn"),
+	"scorpion_den":  preload("res://lvl2_scenes/lvl_2_unique_scorpion_den.tscn"),
+	"empty": preload("res://lvl2_scenes/lvl_2_pt_1_room_empty.tscn"),
 }
 
 # Maps sorted connector string -> list of room IDs with exactly those connectors
@@ -74,6 +99,11 @@ const ROOM_CONNECTORS = {
 	"mountain_cave":["N", "S", "E", "W"],
 	"ice_cliff":    ["W", "S", "E"],
 	"ruined_town":  ["W", "N", "E"],
+	"oasis":         ["N", "E"],
+	"great_pyramid": ["N", "S", "W", "E"],
+	"desert_town":   ["S", "E", "W"],
+	"ruined_statue": ["S", "E"],
+	"scorpion_den":  ["N", "W", "E"],
 	"empty":        [],
 }
 
@@ -99,6 +129,21 @@ var grid: Dictionary = {}
 # cell -> Array of direction strings ("N","S","E","W") that must be reachable from this cell
 var required_connectors: Dictionary = {}
 
+var level: int = 1
+
+func set_level(n: int) -> void:
+	level = n
+
+
+func _get_room_scenes() -> Dictionary:
+	return ROOM_SCENES_LVL2 if level == 2 else ROOM_SCENES_LVL1
+
+
+func _unique_ids_for_level() -> Array:
+	if level == 2:
+		return ["oasis", "great_pyramid", "desert_town", "ruined_statue", "scorpion_den", "boss"]
+	return ["tent_camp", "mountain_cave", "ice_cliff", "ruined_town", "boss"]
+
 
 func _is_wall_col(x: int) -> bool:
 	return x >= WALL_COL and x < WALL_COL + WALL_THICKNESS
@@ -119,7 +164,7 @@ func _room_fits(col: int, row: int, w: int, h: int) -> bool:
 
 
 func _place_room(room_id: String, col: int, row: int) -> Node2D:
-	var scene = ROOM_SCENES[room_id]
+	var scene = _get_room_scenes()[room_id]
 	var inst = scene.instantiate()
 	rooms_container.add_child(inst)
 	var sz: Vector2i = inst.room_size_cells
@@ -172,12 +217,12 @@ func _add_required(cell: Vector2i, dir: String) -> void:
 
 
 func _try_place_unique(room_id: String, col_min: int, col_max: int, row_min: int, row_max: int) -> bool:
-	var scene = ROOM_SCENES[room_id]
+	var scene = _get_room_scenes()[room_id]
 	var tmp = scene.instantiate()
 	var sz: Vector2i = tmp.room_size_cells
 	tmp.free()
 
-	var spacing_ids = ["tent_camp", "mountain_cave", "ice_cliff", "ruined_town", "boss"]
+	var spacing_ids = _unique_ids_for_level()
 
 	# Build candidates that satisfy 2-cell minimum gap from other unique rooms
 	# and have a 1-cell clear buffer on all sides (prevents adjacency to other rooms)
@@ -273,7 +318,7 @@ func _anchor_cell(room_id: String, dir: String) -> Vector2i:
 	return result
 
 
-func _drunken_walk(from_cell: Vector2i, to_cell: Vector2i) -> bool:
+func _drunken_walk(from_cell: Vector2i, to_cell: Vector2i, from_inward: String = "", to_inward: String = "") -> bool:
 	# Phase 1: Record path cells and their connections, then place rooms
 	var path = [from_cell]
 	var connections: Dictionary = {}
@@ -340,6 +385,16 @@ func _drunken_walk(from_cell: Vector2i, to_cell: Vector2i) -> bool:
 			var dirs_for_cell = connections.get(cell, ["N", "S", "E", "W"])
 			var room_id = _pick_room_for_connectors(dirs_for_cell)
 			_place_room(room_id, cell.x, cell.y)
+
+	# Phase 3: Record connector facing the unique room on each anchor endpoint
+	# so _upgrade_room_connectors will pick/upgrade rooms with the correct outward door.
+	# Fixes the case where the walker's last step is perpendicular to the unique room
+	# (e.g. approaching ruined_town's W anchor from the North leaves a N/S-only "c" room
+	# in front of it that has no E connector to actually reach the room).
+	if from_inward != "":
+		_add_required(from_cell, from_inward)
+	if to_inward != "":
+		_add_required(to_cell, to_inward)
 
 	return true
 
@@ -521,7 +576,7 @@ func _validate_and_patch_connectivity() -> void:
 
 
 func _ensure_unique_connections() -> void:
-	var unique_ids = ["tent_camp", "mountain_cave", "ice_cliff", "ruined_town", "boss"]
+	var unique_ids = _unique_ids_for_level()
 	var processed_roots: Dictionary = {}
 
 	for cell in grid:
@@ -751,70 +806,141 @@ func generate() -> void:
 	await get_tree().create_timer(0.12).timeout
 
 	# Phase 2: Place boss first so unique-room spacing checks see it, then unique rooms + obstacles
-	var boss_col = randi_range(BOSS_COL_MIN, BOSS_COL_MAX)
-	while not _room_fits(boss_col, MAIN_ROW, 2, 2) and boss_col < MAX_COLS - 2:
-		boss_col += 1
-	_place_room("boss", boss_col, MAIN_ROW)
-	var ice_cliff_row = GRID_ROW_MIN - randi_range(1, 2)
-	var ruined_town_row = GRID_ROW_MAX - 2
-	_place_room("ice_cliff",     12, ice_cliff_row)
-	_place_room("mountain_cave", 12, 6)
-	_place_room("ruined_town",   11, ruined_town_row)
-	_place_room("b", 11, ice_cliff_row + 2)
-	_place_room("b", 15, ice_cliff_row + 2)
-	_place_room("b", 11, 7)
-	_place_room("b", 15, 7)
-	_place_room("b", 10, ruined_town_row + 1)
-	_place_room("b", 16, ruined_town_row + 1)
-	_fill_wall_col()
-	var tent_placed: bool = _try_place_unique("tent_camp",      1,  5, GRID_ROW_MIN, 5)
-	Signals.Dungeon_Gen_Progress.emit(3, 7)
-	await get_tree().create_timer(0.12).timeout
+	if level == 1:
+		var boss_col = randi_range(BOSS_COL_MIN, BOSS_COL_MAX)
+		while not _room_fits(boss_col, MAIN_ROW, 2, 2) and boss_col < MAX_COLS - 2:
+			boss_col += 1
+		_place_room("boss", boss_col, MAIN_ROW)
+		var ice_cliff_row = GRID_ROW_MIN - randi_range(1, 2)
+		var ruined_town_row = GRID_ROW_MAX - 2
+		_place_room("ice_cliff",     12, ice_cliff_row)
+		_place_room("mountain_cave", 12, 6)
+		_place_room("ruined_town",   11, ruined_town_row)
+		_place_room("b", 11, ice_cliff_row + 2)
+		_place_room("b", 15, ice_cliff_row + 2)
+		_place_room("b", 11, 7)
+		_place_room("b", 15, 7)
+		_place_room("b", 10, ruined_town_row + 1)
+		_place_room("b", 16, ruined_town_row + 1)
+		_fill_wall_col()
+		var tent_placed: bool = _try_place_unique("tent_camp",      1,  5, GRID_ROW_MIN, 5)
+		Signals.Dungeon_Gen_Progress.emit(3, 7)
+		await get_tree().create_timer(0.12).timeout
 
-	# Phase 3: New topology — 4 spurs from start, 1 side branch, 3 converging to boss.
-	# Mandatory walks (must succeed or we regenerate):
-	#   - start -> mountain_cave (only wall crossing)
-	#   - mountain_cave -> boss
-	# Optional walks ignore failure.
+		# Phase 3: New topology — 4 spurs from start, 1 side branch, 3 converging to boss.
+		# Mandatory walks (must succeed or we regenerate):
+		#   - start -> mountain_cave (only wall crossing)
+		#   - mountain_cave -> boss
+		# Optional walks ignore failure.
 
-	var start_cell = Vector2i(0, MAIN_ROW)
-	var mc_w = _anchor_cell("mountain_cave", "W")
-	var mc_e = _anchor_cell("mountain_cave", "E")
-	var boss_w = _anchor_cell("boss", "W")
+		var start_cell = Vector2i(0, MAIN_ROW)
+		var mc_w = _anchor_cell("mountain_cave", "W")
+		var mc_e = _anchor_cell("mountain_cave", "E")
+		var boss_w = _anchor_cell("boss", "W")
 
-	var walked_to_mc = _drunken_walk(start_cell, mc_w)
-	var walked_to_boss = _drunken_walk(mc_e, boss_w)
-	if not walked_to_mc or not walked_to_boss:
-		await generate()
-		return
+		var walked_to_mc = _drunken_walk(start_cell, mc_w, "", "E")
+		var walked_to_boss = _drunken_walk(mc_e, boss_w, "W", "E")
+		if not walked_to_mc or not walked_to_boss:
+			await generate()
+			return
 
-	var ic_w = _anchor_cell("ice_cliff", "W")
-	if ic_w != Vector2i(-1, -1):
-		_drunken_walk(start_cell, ic_w)
+		var ic_w = _anchor_cell("ice_cliff", "W")
+		if ic_w != Vector2i(-1, -1):
+			_drunken_walk(start_cell, ic_w, "", "E")
 
-	var rt_w = _anchor_cell("ruined_town", "W")
-	if rt_w != Vector2i(-1, -1):
-		_drunken_walk(start_cell, rt_w)
+		var rt_w = _anchor_cell("ruined_town", "W")
+		if rt_w != Vector2i(-1, -1):
+			_drunken_walk(start_cell, rt_w, "", "E")
 
-	if tent_placed:
-		var tent_target = _anchor_cell("tent_camp", "W")
-		if tent_target == Vector2i(-1, -1) or tent_target == start_cell:
-			tent_target = _anchor_cell("tent_camp", "S")
-		if tent_target != Vector2i(-1, -1):
-			_drunken_walk(start_cell, tent_target)
-		var tent_e = _anchor_cell("tent_camp", "E")
-		if tent_e != Vector2i(-1, -1) and ic_w != Vector2i(-1, -1):
-			_drunken_walk(tent_e, ic_w)
+		if tent_placed:
+			var tent_target_dir = "W"
+			var tent_target = _anchor_cell("tent_camp", "W")
+			if tent_target == Vector2i(-1, -1) or tent_target == start_cell:
+				tent_target = _anchor_cell("tent_camp", "S")
+				tent_target_dir = "S"
+			if tent_target != Vector2i(-1, -1):
+				_drunken_walk(start_cell, tent_target, "", OPPOSITE[tent_target_dir])
+			var tent_e = _anchor_cell("tent_camp", "E")
+			if tent_e != Vector2i(-1, -1) and ic_w != Vector2i(-1, -1):
+				_drunken_walk(tent_e, ic_w, "W", "E")
 
-	var ic_e = _anchor_cell("ice_cliff", "E")
-	var rt_e = _anchor_cell("ruined_town", "E")
-	var walked_ic_boss: bool = ic_e == Vector2i(-1, -1) or _drunken_walk(ic_e, boss_w)
-	var walked_rt_boss: bool = rt_e == Vector2i(-1, -1) or _drunken_walk(rt_e, boss_w)
-	if not walked_ic_boss or not walked_rt_boss:
-		await generate()
-		return
-	Signals.Dungeon_Gen_Progress.emit(4, 7)
-	await get_tree().create_timer(0.12).timeout
+		var ic_e = _anchor_cell("ice_cliff", "E")
+		var rt_e = _anchor_cell("ruined_town", "E")
+		var walked_ic_boss: bool = ic_e == Vector2i(-1, -1) or _drunken_walk(ic_e, boss_w, "W", "E")
+		var walked_rt_boss: bool = rt_e == Vector2i(-1, -1) or _drunken_walk(rt_e, boss_w, "W", "E")
+		if not walked_ic_boss or not walked_rt_boss:
+			await generate()
+			return
+		Signals.Dungeon_Gen_Progress.emit(4, 7)
+		await get_tree().create_timer(0.12).timeout
+	else:
+		# Lvl 2 placement
+		var boss_col_lvl2 = MAX_COLS - 2  # col 24
+		var boss_row_lvl2 = MAIN_ROW
+		while not _room_fits(boss_col_lvl2, boss_row_lvl2, 2, 2) and boss_col_lvl2 > 0:
+			boss_col_lvl2 -= 1
+		if _room_fits(boss_col_lvl2, boss_row_lvl2, 2, 2):
+			_place_room("boss", boss_col_lvl2, boss_row_lvl2)
+		# Great Pyramid 4x4 farthest right (before boss)
+		if _room_fits(18, 4, 4, 4):
+			_place_room("great_pyramid", 18, 4)
+		# Desert Town 3x2 top middle
+		if _room_fits(11, GRID_ROW_MIN, 3, 2):
+			_place_room("desert_town", 11, GRID_ROW_MIN)
+		# Ruined Statue 2x2 top left
+		if _room_fits(0, GRID_ROW_MIN, 2, 2):
+			_place_room("ruined_statue", 0, GRID_ROW_MIN)
+		# Oasis 3x3 bottom left
+		if _room_fits(0, GRID_ROW_MAX - 2, 3, 3):
+			_place_room("oasis", 0, GRID_ROW_MAX - 2)
+		# Scorpion Den 3x2 bottom right
+		if _room_fits(18, GRID_ROW_MAX - 1, 3, 2):
+			_place_room("scorpion_den", 18, GRID_ROW_MAX - 1)
+		_fill_wall_col()
+		Signals.Dungeon_Gen_Progress.emit(3, 7)
+		await get_tree().create_timer(0.12).timeout
+
+		var start_cell = Vector2i(0, MAIN_ROW)
+		var statue_s = _anchor_cell("ruined_statue", "S")
+		var statue_e = _anchor_cell("ruined_statue", "E")
+		var town_w = _anchor_cell("desert_town", "W")
+		var town_e = _anchor_cell("desert_town", "E")
+		var town_s = _anchor_cell("desert_town", "S")
+		var oasis_n = _anchor_cell("oasis", "N")
+		var oasis_e = _anchor_cell("oasis", "E")
+		var scorp_w = _anchor_cell("scorpion_den", "W")
+		var scorp_n = _anchor_cell("scorpion_den", "N")
+		var scorp_e = _anchor_cell("scorpion_den", "E")
+		var pyr_w = _anchor_cell("great_pyramid", "W")
+		var pyr_s = _anchor_cell("great_pyramid", "S")
+		var pyr_e = _anchor_cell("great_pyramid", "E")
+		var boss_w_l2 = _anchor_cell("boss", "W")
+
+		# Critical walks (must succeed) — restart on failure
+		var w_pyr_boss = boss_w_l2 == Vector2i(-1, -1) or pyr_e == Vector2i(-1, -1) or _drunken_walk(pyr_e, boss_w_l2, "W", "E")
+		var w_town_pyr = town_e == Vector2i(-1, -1) or pyr_w == Vector2i(-1, -1) or _drunken_walk(town_e, pyr_w, "W", "E")
+
+		# Best-effort walks (don't fail on these)
+		if statue_s != Vector2i(-1, -1):
+			_drunken_walk(start_cell, statue_s, "", "N")
+		if town_w != Vector2i(-1, -1):
+			_drunken_walk(start_cell, town_w, "", "E")
+		if oasis_n != Vector2i(-1, -1):
+			_drunken_walk(start_cell, oasis_n, "", "S")
+		if statue_e != Vector2i(-1, -1) and town_w != Vector2i(-1, -1):
+			_drunken_walk(statue_e, town_w, "W", "E")
+		if oasis_e != Vector2i(-1, -1) and scorp_w != Vector2i(-1, -1):
+			_drunken_walk(oasis_e, scorp_w, "W", "E")
+		if town_s != Vector2i(-1, -1) and scorp_n != Vector2i(-1, -1):
+			_drunken_walk(town_s, scorp_n, "N", "S")
+		if scorp_e != Vector2i(-1, -1) and pyr_s != Vector2i(-1, -1):
+			_drunken_walk(scorp_e, pyr_s, "S", "N")
+
+		if not w_pyr_boss or not w_town_pyr:
+			await generate()
+			return
+		Signals.Dungeon_Gen_Progress.emit(4, 7)
+		await get_tree().create_timer(0.12).timeout
 
 	# Phase 4: Add branching paths
 	var path_cells: Array = []
@@ -868,6 +994,7 @@ func generate() -> void:
 	# Phase 6: Move player to start
 	var players = get_tree().get_nodes_in_group("player")
 	if players.size() > 0:
+		players[0].velocity = Vector2.ZERO
 		players[0].global_position = start_inst.global_position
 	Signals.Dungeon_Gen_Progress.emit(7, 7)
 	await get_tree().create_timer(0.12).timeout

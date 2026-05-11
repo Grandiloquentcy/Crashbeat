@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dmrj7wvv5kvnj"]
+
+[ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_droom"]
+
+[node name="RoomL" type="Node2D"]
+script = ExtResource("1_droom")
+room_size_cells = Vector2i(1, 2)
+outline_color = Color(0.2, 0.5, 1, 1)
+
+[node name="Connectors" type="Node2D" parent="."]
+
+[node name="North" type="Node2D" parent="Connectors"]
+position = Vector2(0, -320)
+
+[node name="South" type="Node2D" parent="Connectors"]
+position = Vector2(0, 320)
+
+[node name="East" type="Node2D" parent="Connectors"]
+position = Vector2(160, 0)
+
+[node name="West" type="Node2D" parent="Connectors"]
+position = Vector2(-160, 0)
