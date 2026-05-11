@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bgf0qdr14skx3"]
+
+[ext_resource type="Script" uid="uid://cenbyd6c4hdx2" path="res://ra.gd" id="1_yt2jx"]
+[ext_resource type="Texture2D" uid="uid://ydaslarovt3c" path="res://art/sun-1.png (3).png" id="2_oxao5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eks3n"]
+radius = 127.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fmkxf"]
+radius = 389.00128
+
+[node name="Ra" type="CharacterBody2D" unique_id=402354102 groups=["enemies"]]
+scale = Vector2(0.6, 0.6)
+collision_layer = 3
+script = ExtResource("1_yt2jx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1116604044]
+scale = Vector2(0.3871429, 0.3871429)
+texture = ExtResource("2_oxao5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=378391258]
+shape = SubResource("CircleShape2D_eks3n")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=760718666]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=503296907]
+shape = SubResource("CircleShape2D_fmkxf")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=826069683]

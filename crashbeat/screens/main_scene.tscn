@@ -12,8 +12,7 @@
 [ext_resource type="Script" uid="uid://ho87d64t0s73" path="res://objects/attack_input_handler.gd" id="11_fyipr"]
 [ext_resource type="PackedScene" path="res://objects/minimap.tscn" id="16_minimap"]
 [ext_resource type="Script" uid="uid://bvqeg3421d774" path="res://objects/world_border.gd" id="17_wborder"]
-[ext_resource type="PackedScene" path="res://ui/health_bar.tscn" id="18_hbar"]
-[ext_resource type="PackedScene" path="res://objects/med_boss_spawner.tscn" id="19_av0r6"]
+[ext_resource type="PackedScene" uid="uid://hym6aqk61nxe" path="res://ui/health_bar.tscn" id="18_hbar"]
 [ext_resource type="FontFile" uid="uid://yk13clgllckl" path="res://fonts/Gugi-Regular.ttf" id="19_da54f"]
 [ext_resource type="PackedScene" uid="uid://mg426sm5ayh" path="res://objects/enemies/medknight.tscn" id="22_ax643"]
 [ext_resource type="PackedScene" uid="uid://b07nhhdh6x0xu" path="res://objects/upgrade_item.tscn" id="22_csi2k"]
@@ -29,8 +28,9 @@
 [ext_resource type="PackedScene" uid="uid://df31l4crnhgry" path="res://objects/enemies/scribe.tscn" id="30_544wo"]
 [ext_resource type="Script" uid="uid://eq63w5non85t" path="res://objects/dungeon_room_lock.gd" id="30_drl"]
 [ext_resource type="Script" uid="uid://b26j3q574pejd" path="res://objects/dungeon_generator.gd" id="31_dgen"]
-[ext_resource type="PackedScene" path="res://ui/loading_screen.tscn" id="32_lscr"]
+[ext_resource type="PackedScene" uid="uid://bgf0qdr14skx3" path="res://objects/enemies/ra.tscn" id="31_g3us1"]
 [ext_resource type="PackedScene" uid="uid://bqrd86wm773en" path="res://objects/enemies/tomb.tscn" id="31_hcoxo"]
+[ext_resource type="PackedScene" path="res://ui/loading_screen.tscn" id="32_lscr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wajwy"]
 texture = ExtResource("2_wuhwf")
@@ -4198,9 +4198,6 @@ position = Vector2(1369, -1341)
 [node name="highknight" parent="DungeonEnemies" unique_id=516389567 instance=ExtResource("23_s5awm")]
 position = Vector2(481.00006, -1825)
 
-[node name="MedBossSpawner2" parent="." unique_id=1680956664 instance=ExtResource("19_av0r6")]
-position = Vector2(2894, -1339)
-
 [node name="UpgradeItem2" parent="." unique_id=1736094596 instance=ExtResource("22_csi2k")]
 position = Vector2(745, -1121)
 
@@ -4226,3 +4223,6 @@ position = Vector2(479, -1010)
 
 [node name="Tomb" parent="." unique_id=56468766 instance=ExtResource("31_hcoxo")]
 position = Vector2(484, -771)
+
+[node name="Ra" parent="." unique_id=402354102 instance=ExtResource("31_g3us1")]
+position = Vector2(2821, -1352)
