@@ -4125,6 +4125,10 @@ tile_set = SubResource("TileSet_0e6jq")
 unique_name_in_owner = true
 
 [node name="ComboIndicator" parent="CanvasLayer" unique_id=697021999 instance=ExtResource("10_ax643")]
+offset_left = 1012.0
+offset_top = 481.0
+offset_right = 1012.0
+offset_bottom = 481.0
 
 [node name="RhythmBar" parent="CanvasLayer" unique_id=888129658 instance=ExtResource("4_3i0t0")]
 offset_top = 562.0

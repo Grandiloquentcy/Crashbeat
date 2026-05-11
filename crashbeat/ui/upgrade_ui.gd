@@ -9,52 +9,62 @@ var upgrade_pool: Array = [
 	{
 		"id": "upgrade_med_speed",
 		"name": "Light Armor",
-		"desc": "Move speed increased by 25%, Health decreased by 10."
+		"desc": "Move speed increased by 25%, Health decreased by 10.",
+		"cost": 3
 	},
 	{
 		"id": "upgrade_med_sword",
 		"name": "Sharper Edge",
-		"desc": "Sword damage increased by 50%."
+		"desc": "Sword damage increased by 50%.",
+		"cost": 3
 	},
 	{
 		"id": "upgrade_med_health",
 		"name": "Iron Will",
-		"desc": "Max health increased by 25."
+		"desc": "Max health increased by 25.",
+		"cost": 3
 	},
 	{
 		"id": "upgrade_med_beat",
 		"name": "War Drum",
-		"desc": "Beat hit window increased by 50%."
+		"desc": "Beat hit window increased by 50%.",
+		"cost": 3
 	},
 	{
 		"id": "upgrade_med_cd",
 		"name": "Nimble Hands",
-		"desc": "Failed attack cooldowns decreased by 50%."
+		"desc": "Failed attack cooldowns decreased by 50%.",
+		"cost": 3
 	},
 	{
 		"id": "upgrade_med_onbeat",
 		"name": "Battle Hymn",
-		"desc": "On beat attack damage increased by 70%."
+		"desc": "On beat attack damage increased by 70%.",
+		"cost": 3
 	},
 	{
 		"id": "upgrade_med_offbeat",
 		"name": "Blood Tithe",
-		"desc": "Off beat damage increased by 100%."
+		"desc": "Off beat damage increased by 100%.",
+		"cost": 4
 	},
 	{
 		"id": "upgrade_med_spear",
 		"name": "Executioner's Weight",
-		"desc": "Spear damage doubled, off beat cooldown also doubled."
+		"desc": "Spear damage doubled, off beat cooldown also doubled.",
+		"cost": 4
 	},
 	{
 		"id": "upgrade_med_charge",
 		"name": "Shadow Step",
-		"desc": "Invincible dash window increased by 50%."
+		"desc": "Invincible dash window increased by 50%.",
+		"cost": 4
 	},
 	{
 		"id": "upgrade_med_heavyarmor",
 		"name": "Bastion",
-		"desc": "Max health increased by 75, movespeed decreased by 15%."
+		"desc": "Max health increased by 75, movespeed decreased by 15%.",
+		"cost": 5
 	},
 ]
 
@@ -63,19 +73,22 @@ var rare_upgrade_pool: Array = [
 		"id": "upgrade_rare_chariot",
 		"name": "The King's Chariot",
 		"desc": "Perfect dash into enemies to bash them, dealing huge damage and extending invincibility.",
-		"rarity": "rare"
+		"rarity": "rare",
+		"cost": 8
 	},
 	{
 		"id": "upgrade_rare_burning",
 		"name": "Burning Blade",
 		"desc": "Hitting an enemy with any attack deals additional damage over time.",
-		"rarity": "rare"
+		"rarity": "rare",
+		"cost": 8
 	},
 	{
 		"id": "upgrade_rare_queens",
 		"name": "The Queen's Gambit",
 		"desc": "Hits heal 1 HP. Missing a beat removes 6 HP.",
-		"rarity": "rare"
+		"rarity": "rare",
+		"cost": 8
 	}
 ]
 
@@ -130,40 +143,54 @@ func _pick_random_upgrades() -> void:
 	upgrades.shuffle() # Mix the rare card into a random position
 
 func _ready() -> void:
-	# ... (Keep position logic) ...
+	process_mode = Node.PROCESS_MODE_ALWAYS # ensure upgrade code runs even when game is paused
 	_pick_random_upgrades()
 
 	for i in card_nodes.size():
 		var card = card_nodes[i]
+		var upgrade = upgrades[i]
+		var cost = upgrade.get("cost", 0)
+		var can_afford = PlayerStats.currency >= cost # keeps track of whether player can afford upgrade
 		card.get_node("CardContent/UpgradeName").text = upgrades[i]["name"]
 		card.get_node("CardContent/UpgradeDesc").text = upgrades[i]["desc"]
-		var id = upgrades[i]["id"]
+		card.get_node("CardContent/UpgradeCost/CountLabel").text = "X" + str(cost)
 
 		# Rare embellishment logic
 		var is_rare = upgrades[i].has("rarity") and upgrades[i]["rarity"] == "rare"
 		var base_color = Color(1.0, 0.84, 0.0) if is_rare else Color(1.0, 1.0, 1.0) # Gold if rare
 		var hover_color = Color(1.3, 1.1, 0.5) if is_rare else Color(1.3, 1.3, 1.0)
 		
+		# grey out card color if player can't afford it rn
+		if not can_afford:
+			base_color = Color(0.4, 0.4, 0.4)
+			hover_color = Color(0.4, 0.4, 0.4)
+			
 		card.modulate = base_color
+		var id = upgrade["id"]
 
 		card.mouse_entered.connect(func():
-			var t = create_tween()
-			t.tween_property(card, "modulate", hover_color, 0.1)
+			if PlayerStats.currency >= cost:
+				var t = create_tween()
+				t.tween_property(card, "modulate", hover_color, 0.1)
 		)
 		card.mouse_exited.connect(func():
-			var t = create_tween()
-			t.tween_property(card, "modulate", base_color, 0.1)
+			if PlayerStats.currency >= cost:
+				var t = create_tween()
+				t.tween_property(card, "modulate", base_color, 0.1)
 		)
 
 		card.gui_input.connect(func(event):
 			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-				_on_card_clicked(id)
+				if PlayerStats.currency >= cost:
+					_on_card_clicked(id, cost)
 		)
 		
 	cards.modulate.a = 0.0
 	visible = false
 
 func play() -> void:
+	layer = 10 # set to high layer so it renders over everything else (previously style hud was still visible)
+	get_tree().paused = true # pause game
 	visible = true
 	background.modulate.a = 0.0  # start transparent
 
@@ -194,7 +221,10 @@ func _slide_out() -> void:
 	tween.tween_property(right_accent,  "position",   right_hidden,  slide_duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	await tween.finished
 
-func _on_card_clicked(upgrade_id: String) -> void:
+func _on_card_clicked(upgrade_id: String, cost: int) -> void:
+	get_tree().paused = false # unpause game
+	PlayerStats.currency -= cost # make player pay for upgrade
+	Signals.Currency_Changed.emit(PlayerStats.currency)
 	upgrade_selected.emit(upgrade_id)
 	await _slide_out()
 	visible = false
@@ -209,4 +239,17 @@ func _on_card_clicked(upgrade_id: String) -> void:
 		enemy.set_physics_process(true)
 		enemy.set_process(true)
 
+	queue_free()
+
+
+func _on_close_button_pressed() -> void:
+	get_tree().paused = false # unpause game
+	await _slide_out()
+	visible = false
+	var player = get_tree().get_nodes_in_group("player")[0]
+	player.set_process_input(true)
+	player.set_physics_process(true)
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		enemy.set_physics_process(true)
+		enemy.set_process(true)
 	queue_free()

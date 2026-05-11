@@ -237,7 +237,8 @@ class _Glyph extends Node2D:
 		# pulse the circle slightly so it feels alive
 		queue_redraw()
 		if _timer <= 0.0:
-			_fire()
+			if is_inside_tree():
+				_fire()
 			queue_free()
 
 	func _draw() -> void:
@@ -247,12 +248,16 @@ class _Glyph extends Node2D:
 		draw_circle(Vector2.ZERO, circle_size, c)
 
 	func _fire() -> void:
+		if not is_inside_tree():
+			return
+		if get_tree().current_scene == null:
+			return
 		# 0 = EXPLOSION, 1 = SUMMON  (matches the enum order in Scribe)
 		if glyph_type == 0:
 			var explosion = _EXPLOSION.instantiate()
 			explosion.global_position = global_position
 			explosion.scale = Vector2(0.65, 0.65) / scale 
-			get_tree().root.add_child(explosion)
+			get_tree().current_scene.add_child(explosion)
 		else:
 			var scarab = _SCARAB.instantiate()
 			get_tree().current_scene.add_child(scarab)

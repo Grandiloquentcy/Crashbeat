@@ -8,7 +8,7 @@
 script = ExtResource("1_govr")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=199451465]
-layer = 2
+layer = 20
 
 [node name="GameOverImage" type="TextureRect" parent="CanvasLayer" unique_id=135406184]
 anchors_preset = 15

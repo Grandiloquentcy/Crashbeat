@@ -8,23 +8,22 @@
 atlas = ExtResource("2_5kuaf")
 region = Rect2(64, 96, 16, 16)
 
-[node name="CurrencyUI" type="Control" unique_id=906111547]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
+[node name="CurrencyUI" type="CanvasLayer" unique_id=1471026083]
 script = ExtResource("1_qt8l0")
 
 [node name="DisplayContainer" type="HBoxContainer" parent="." unique_id=2098727502]
 custom_minimum_size = Vector2(200, 0)
-layout_mode = 1
-offset_right = 200.0
-offset_bottom = 26.0
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -48.0
+offset_right = 210.0
+offset_bottom = -22.0
+grow_vertical = 0
 scale = Vector2(2, 2)
+size_flags_horizontal = 0
+size_flags_vertical = 8
 theme_override_constants/separation = 4
 
 [node name="MarginContainer" type="MarginContainer" parent="DisplayContainer" unique_id=757361313]

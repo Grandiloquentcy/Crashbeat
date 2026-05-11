@@ -6,7 +6,7 @@ var _ready_to_continue: bool = false # ensures that lingering keypress from end 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS # avoid this getting paused
 	get_tree().paused = false
-	await get_tree().create_timer(3.0).timeout
+	await get_tree().create_timer(1.5).timeout
 	_ready_to_continue = true
 	cont_text.visible = true # show player they can press any key to continue
 	
@@ -19,4 +19,5 @@ func _do_reset() -> void:
 	get_tree().paused = false # unpause scene
 	SaveManager.delete_save()
 	PlayerStats.reset() # reset all player stats on death
+	CutsceneManager.reset()
 	get_tree().change_scene_to_file("res://screens/main_menu.tscn")
