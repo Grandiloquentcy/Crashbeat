@@ -1,0 +1,31 @@
+[gd_scene format=4 uid="uid://cx4r7bram2v5t"]
+
+[ext_resource type="Script" path="res://screens/loading_scene.gd" id="1_lscr"]
+
+[node name="LoadingScene" type="Node"]
+script = ExtResource("1_lscr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Background" type="ColorRect" parent="CanvasLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="Center" type="CenterContainer" parent="CanvasLayer/Background"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Background/Center"]
+custom_minimum_size = Vector2(400, 80)
+
+[node name="Label" type="Label" parent="CanvasLayer/Background/Center/VBoxContainer"]
+text = "Loading..."
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/Background/Center/VBoxContainer"]
+custom_minimum_size = Vector2(400, 24)
+
+[node name="PercentLabel" type="Label" parent="CanvasLayer/Background/Center/VBoxContainer"]
+text = "0%"
+horizontal_alignment = 1

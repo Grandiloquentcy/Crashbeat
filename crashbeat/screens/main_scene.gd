@@ -16,10 +16,12 @@ func _ready():
 	Signals.Attack_Failure.connect(attack_failure)
 	Signals.Clear_Feedback.connect(clear_feedback) # clear feedback text every beat
 	Signals.Player_Died.connect(_on_player_died)
-	AudioConductor.play_music(preload("res://music/Creo - Dimension.mp3"), 115.0)
 	#await get_tree().create_timer(60.0/230.0-60.0/900.0).timeout
 	AudioConductor.metronome_enabled = true
-	#_dungeon_gen.generate() # disabled — dungeon generation temporarily off
+	await get_tree().process_frame
+	await get_tree().process_frame
+	#await _dungeon_gen.generate()
+	AudioConductor.play_music(preload("res://music/Creo - Dimension.mp3"), 115.0)
 
 func attack_success(attack_key: String): # if user does attack on beat
 	var feedback_txt_inst = feedback_text.instantiate() # create instance of feedback text for user screen

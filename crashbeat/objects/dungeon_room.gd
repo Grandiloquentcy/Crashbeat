@@ -1,25 +1,11 @@
 extends Node2D
 
-func get_connectors() -> Array:
-	var connectors_node = get_node_or_null("Connectors")
-	if connectors_node == null:
-		return []
-	var result = []
-	for child in connectors_node.get_children():
-		result.append(child.name)
-	return result
+@export var room_size_cells: Vector2i = Vector2i(1, 1)
+@export var outline_color: Color = Color(1.0, 0.8, 0.2)
 
-func has_connector(dir: String) -> bool:
-	var connectors_node = get_node_or_null("Connectors")
-	if connectors_node == null:
-		return false
-	return connectors_node.has_node(dir)
-
-func get_connector_pos(dir: String) -> Vector2:
-	var connectors_node = get_node_or_null("Connectors")
-	if connectors_node == null:
-		return Vector2.ZERO
-	var connector = connectors_node.get_node_or_null(dir)
-	if connector == null:
-		return Vector2.ZERO
-	return connector.position
+func _draw() -> void:
+	if room_size_cells == Vector2i(1, 1):
+		return
+	var half_w = room_size_cells.x * 160.0
+	var half_h = room_size_cells.y * 160.0
+	draw_rect(Rect2(-half_w, -half_h, half_w * 2.0, half_h * 2.0), outline_color, false, 6.0)

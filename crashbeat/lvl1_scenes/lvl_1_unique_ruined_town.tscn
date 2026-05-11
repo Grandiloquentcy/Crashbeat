@@ -1,0 +1,27 @@
+[gd_scene format=4 uid="uid://rt5wn3town6p"]
+
+[ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_script"]
+
+[node name="UniqueRuinedTown" type="Node2D"]
+script = ExtResource("1_script")
+room_size_cells = Vector2i(5, 3)
+
+[node name="Label" type="Label" parent="."]
+offset_left = -800.0
+offset_top = -480.0
+offset_right = 800.0
+offset_bottom = 480.0
+text = "Ruined Town"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Connectors" type="Node2D" parent="."]
+
+[node name="North" type="Node2D" parent="Connectors"]
+position = Vector2(0, -480)
+
+[node name="East" type="Node2D" parent="Connectors"]
+position = Vector2(800, 0)
+
+[node name="West" type="Node2D" parent="Connectors"]
+position = Vector2(-800, 0)

@@ -12,8 +12,8 @@
 [ext_resource type="Script" uid="uid://ho87d64t0s73" path="res://objects/attack_input_handler.gd" id="11_fyipr"]
 [ext_resource type="PackedScene" path="res://objects/minimap.tscn" id="16_minimap"]
 [ext_resource type="Script" uid="uid://bvqeg3421d774" path="res://objects/world_border.gd" id="17_wborder"]
-[ext_resource type="PackedScene" uid="uid://hym6aqk61nxe" path="res://ui/health_bar.tscn" id="18_hbar"]
-[ext_resource type="PackedScene" uid="uid://se1ucw18cf1d" path="res://objects/med_boss_spawner.tscn" id="19_av0r6"]
+[ext_resource type="PackedScene" path="res://ui/health_bar.tscn" id="18_hbar"]
+[ext_resource type="PackedScene" path="res://objects/med_boss_spawner.tscn" id="19_av0r6"]
 [ext_resource type="FontFile" uid="uid://yk13clgllckl" path="res://fonts/Gugi-Regular.ttf" id="19_da54f"]
 [ext_resource type="PackedScene" uid="uid://mg426sm5ayh" path="res://objects/enemies/medknight.tscn" id="22_ax643"]
 [ext_resource type="PackedScene" uid="uid://b07nhhdh6x0xu" path="res://objects/upgrade_item.tscn" id="22_csi2k"]
@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://doeb2arm4jqro" path="res://objects/enemies/lowknight.tscn" id="27_ax643"]
 [ext_resource type="Script" uid="uid://eq63w5non85t" path="res://objects/dungeon_room_lock.gd" id="30_drl"]
 [ext_resource type="Script" uid="uid://b26j3q574pejd" path="res://objects/dungeon_generator.gd" id="31_dgen"]
+[ext_resource type="PackedScene" path="res://ui/loading_screen.tscn" id="32_lscr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wajwy"]
 texture = ExtResource("2_wuhwf")
@@ -4146,7 +4147,6 @@ offset_top = 1775.0
 offset_right = 1416.0
 offset_bottom = 1880.0
 
-
 [node name="YsortObjects" type="Node2D" parent="." unique_id=2076071760]
 y_sort_enabled = true
 
@@ -4203,3 +4203,5 @@ position = Vector2(1104, -1940.9999)
 [node name="PauseMenu" parent="." unique_id=533346307 instance=ExtResource("25_n8jov")]
 
 [node name="StyleHUD" parent="." unique_id=702750848 instance=ExtResource("26_md4fb")]
+
+[node name="LoadingScreen" parent="." unique_id=1100759661 instance=ExtResource("32_lscr")]
