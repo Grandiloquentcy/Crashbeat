@@ -21,7 +21,7 @@ func _ready():
 	Signals.Attack_Failure.connect(attack_failure)
 	Signals.Clear_Feedback.connect(clear_feedback) # clear feedback text every beat
 	Signals.Player_Died.connect(_on_player_died)
-	AudioConductor.play_music(preload("res://music/Creo - Dimension.mp3"), 115.0) # load main game music
+	AudioConductor.play_music(preload("res://music/Ancient Tomb - Block Tales OST.mp3"), 110.0) # load main game music
 	AudioConductor.set_boss_music(preload("res://music/Boss Music 1.mp3"), 140.0) # preload first boss music for later
 	#await get_tree().create_timer(60.0/230.0-60.0/900.0).timeout
 	AudioConductor.metronome_enabled = true
