@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/loading_screen.gd" id="1_lscr"]
+[ext_resource type="FontFile" uid="uid://yk13clgllckl" path="res://fonts/Gugi-Regular.ttf" id="2_lscr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lscr1"]
+font = ExtResource("2_lscr")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_lscr2"]
+font = ExtResource("2_lscr")
+font_size = 18
+
+[node name="LoadingScreen" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_lscr")
+
+[node name="Background" type="ColorRect" parent="."]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+color = Color(0, 0, 0, 0.85)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background"]
+custom_minimum_size = Vector2(400, 120)
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -60.0
+offset_right = 200.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GeneratingLabel" type="Label" parent="Background/VBoxContainer"]
+layout_mode = 2
+text = "Generating Map..."
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_lscr1")
+
+[node name="ProgressBar" type="ProgressBar" parent="Background/VBoxContainer"]
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+min_value = 0.0
+max_value = 100.0
+value = 0.0
+
+[node name="PercentLabel" type="Label" parent="Background/VBoxContainer"]
+layout_mode = 2
+text = "0%"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_lscr2")

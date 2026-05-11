@@ -1,0 +1,30 @@
+[gd_scene format=4 uid="uid://mc4unt3cave7"]
+
+[ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_script"]
+
+[node name="UniqueMountainCave" type="Node2D"]
+script = ExtResource("1_script")
+room_size_cells = Vector2i(3, 3)
+
+[node name="Label" type="Label" parent="."]
+offset_left = -480.0
+offset_top = -480.0
+offset_right = 480.0
+offset_bottom = 480.0
+text = "Mountain Cave"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Connectors" type="Node2D" parent="."]
+
+[node name="North" type="Node2D" parent="Connectors"]
+position = Vector2(0, -480)
+
+[node name="South" type="Node2D" parent="Connectors"]
+position = Vector2(0, 480)
+
+[node name="East" type="Node2D" parent="Connectors"]
+position = Vector2(480, 0)
+
+[node name="West" type="Node2D" parent="Connectors"]
+position = Vector2(-480, 0)

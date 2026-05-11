@@ -24,6 +24,8 @@ signal Menu_Closed # emit signal when menu is closed
 
 signal Currency_Changed(currency: int) # signal fired when player currency updates (for ui)
 
+signal Dungeon_Gen_Progress(phase: int, total: int)
+
 # --- Style bonus system signals ---
 # Emitted by enemies when they die. damage_overkill is how far past 0 HP the killing blow went.
 # attacker_position is where the attack came from for distance bonuses.

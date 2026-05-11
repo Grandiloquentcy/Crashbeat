@@ -176,7 +176,7 @@ disabled = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1891412216]
 position = Vector2(-1, -1)
-zoom = Vector2(2, 2)
+zoom = Vector2(0.15, 0.15)
 
 [node name="HitBox" type="Area2D" parent="." unique_id=639609445]
 collision_layer = 8

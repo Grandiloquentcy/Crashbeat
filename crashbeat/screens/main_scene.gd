@@ -15,7 +15,6 @@ func _ready():
 	var players = get_tree().get_nodes_in_group("player")
 	if players.size() > 0:
 		players[0].current_health = PlayerStats.current_health
-	AudioConductor.stop_music()
 	AudioConductor.stop_music() # stops main menu bg music
 	Signals.Attack_Success.connect(attack_success)
 	Signals.Attack_Failure.connect(attack_failure)
@@ -25,7 +24,9 @@ func _ready():
 	AudioConductor.set_boss_music(preload("res://music/Boss Music 1.mp3"), 140.0) # preload first boss music for later
 	#await get_tree().create_timer(60.0/230.0-60.0/900.0).timeout
 	AudioConductor.metronome_enabled = true
-	#_dungeon_gen.generate() # disabled — dungeon generation temporarily off
+	await get_tree().process_frame
+	await get_tree().process_frame
+	#await _dungeon_gen.generate()
 
 func attack_success(attack_key: String): # if user does attack on beat
 	var feedback_txt_inst = feedback_text.instantiate() # create instance of feedback text for user screen

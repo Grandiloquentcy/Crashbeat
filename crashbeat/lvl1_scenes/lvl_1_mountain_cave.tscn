@@ -3550,7 +3550,7 @@ tile_set = SubResource("TileSet_imwp4")
 [node name="Connectors" type="Node2D" parent="." unique_id=1151535414]
 
 [node name="East" type="Node2D" parent="Connectors" unique_id=633222670]
-position = Vector2(-357, 780)
+position = Vector2(-314, 322)
 
 [node name="West" type="Node2D" parent="Connectors" unique_id=2075885824]
 position = Vector2(1664, 502)

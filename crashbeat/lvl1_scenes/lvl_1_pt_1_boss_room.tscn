@@ -5684,6 +5684,7 @@ tile_proxies/coords_level = [[0, Vector2i(0, 0)], [3, Vector2i(0, 0)], [0, Vecto
 
 [node name="lvl1_pt1_bossRoom" type="Node2D" unique_id=1681140920]
 script = ExtResource("2_droom")
+room_size_cells = Vector2i(2, 2)
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=161556607]
 texture_filter = 1
@@ -5717,4 +5718,4 @@ tile_set = SubResource("TileSet_kpnp1")
 [node name="Connectors" type="Node2D" parent="." unique_id=2063485412]
 
 [node name="West" type="Node2D" parent="Connectors" unique_id=91270424]
-position = Vector2(-256, 0)
+position = Vector2(-320, 0)

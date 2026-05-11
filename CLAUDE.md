@@ -89,10 +89,17 @@ The pipeline steps are:
 - Enemy sprites are scaled to 0.375x in their scenes
 - `unique_name_in_owner = true` + `%NodeName` syntax used for important scene-wide node references
 
-## Current State (as of March 2026)
+## Current State (as of May 2026)
 - Slash attack (left click) fully implemented with hit/miss beat detection
-- 4 enemy types placed in world, AI working
-- No player health / death system yet
-- No enemy health / death system yet
-- Minimap: not yet implemented (in progress)
-- Q, E, R attack keys recognized but have no attack behavior yet
+- Q, E, R attack keys implemented as combo finishers (`spawn_e_combo`, `spawn_r_combo`, `spawn_q_combo` in `player.gd`); combos triggered via `Combo_Initiated` signal
+- Right click and dash inputs wired
+- Player health / damage / death system implemented (`take_damage`, `heal`, `is_dead`, `Player_Damaged`, `Player_Died` signals)
+- Enemy health / death system implemented for all enemy types + bosses (each has `take_damage()`, emits `Enemy_Killed`)
+- Style meter system (`systems/style_meter.gd`) tracks kills and dodges
+- Minimap implemented (`objects/minimap.gd`) and instantiated in `main_scene.tscn` CanvasLayer
+- Procedural dungeon generation active — `dungeon_generator.gd` runs on `main_scene.gd` startup; 14 regular rooms (a–n) + 4 unique rooms (tent_camp, mountain_cave, ice_cliff, ruined_town) + start/boss/empty rooms
+- Empty rooms now have collision (StaticBody2D, layer 2) so the player can't walk through unreachable cells
+- Loading screens wired: `screens/loading_scene.tscn` (threaded scene load from main menu) and `ui/loading_screen.tscn` (in-scene progress via `Dungeon_Gen_Progress` signal)
+- Pause menu (ESC) with Resume / Settings / Quit; settings menu has SFX/Music volume sliders and an intentional "crash" button that sets fried audio
+- Bosses: `king_boss.gd`, `knight_boss.gd`, `basic_boss.gd`, plus summons (`summon_knight.gd`, `summon_crossbow.gd`)
+- Additional enemy types beyond the original 4: ballista, catapult, lowknight/medknight/highknight
