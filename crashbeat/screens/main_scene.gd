@@ -11,17 +11,22 @@ const GameOverScene = preload("res://ui/game_over.tscn")
 @onready var _dungeon_gen = $DungeonGenerator
 
 func _ready():
+	#SaveManager.load_save()
+	var players = get_tree().get_nodes_in_group("player")
+	if players.size() > 0:
+		players[0].current_health = PlayerStats.current_health
 	AudioConductor.stop_music() # stops main menu bg music
 	Signals.Attack_Success.connect(attack_success)
 	Signals.Attack_Failure.connect(attack_failure)
 	Signals.Clear_Feedback.connect(clear_feedback) # clear feedback text every beat
 	Signals.Player_Died.connect(_on_player_died)
+	AudioConductor.play_music(preload("res://music/Creo - Dimension.mp3"), 115.0) # load main game music
+	AudioConductor.set_boss_music(preload("res://music/Boss Music 1.mp3"), 140.0) # preload first boss music for later
 	#await get_tree().create_timer(60.0/230.0-60.0/900.0).timeout
 	AudioConductor.metronome_enabled = true
 	await get_tree().process_frame
 	await get_tree().process_frame
 	#await _dungeon_gen.generate()
-	AudioConductor.play_music(preload("res://music/Creo - Dimension.mp3"), 115.0)
 
 func attack_success(attack_key: String): # if user does attack on beat
 	var feedback_txt_inst = feedback_text.instantiate() # create instance of feedback text for user screen

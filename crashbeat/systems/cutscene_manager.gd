@@ -60,3 +60,7 @@ func trigger_boss_cutscene(boss: Node) -> void:
 
 	# start the boss fight after cutscene finishes
 	boss.start_fighting()
+	
+func reset() -> void:
+	played_bosses.clear()
+	ui_instance = null

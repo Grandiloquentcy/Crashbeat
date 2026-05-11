@@ -12,6 +12,7 @@ var current_health: float = max_health
 var _is_dying: bool = false
 var _hit_tween: Tween
 var ui: Node = null  # set by CutsceneManager after cutscene
+@export var currency_dropped: int = 10
 
 # movement
 var wander_speed: float = 50.0       # speed when wandering toward player
@@ -57,6 +58,7 @@ const CONE_EXPLOSION = preload("res://objects/cone_explosion.tscn")
 @onready var detection: Area2D = $DetectionArea
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var body_detector: Area2D = $BodyDetector  # new area for contact detection
+@onready var CURRENCY_SCENE = preload("res://objects/currency.tscn")
 
 func _ready() -> void:
 	var shape = detection.get_node("CollisionShape2D").shape
@@ -65,6 +67,7 @@ func _ready() -> void:
 	body_detector.body_entered.connect(_on_body_contact)
 	sprite.flip_h = true
 	sprite.play("idle")  # play idle animation on loop permanently
+	Signals.Player_Died.connect(_on_player_died)
 
 func _physics_process(delta: float) -> void:
 	if _is_dying or player == null:
@@ -214,6 +217,8 @@ func take_damage(amount: float) -> void:
 	if _is_dying: return  
 	current_health -= amount
 	_flash_hit() 
+	if ui != null:
+		ui.update_health(current_health, max_health)
 	if current_health <= 0:
 		var damage_overkill: float = absf(current_health)
 		var kill_source: String = "unknown"
@@ -236,8 +241,12 @@ func _die() -> void:
 	if _is_dying:
 		return
 	_is_dying = true
+	Signals.Boss_Fight_Ended.emit()
 	collision_layer = 0
 	collision_mask = 0
+	
+	call_deferred("_spawn_currency")
+	
 	if ui != null:
 		ui.hide_healthbar()
 	var tween = create_tween()
@@ -250,10 +259,25 @@ func start_fighting() -> void:
 	state = State.WANDERING
 
 func _on_player_entered(body: Node2D) -> void:
-	if body.is_in_group("player") and not has_triggered:
+	if body.is_in_group("player") and not has_triggered: # start boss fight
+		Signals.Boss_Fight_Started.emit()
 		has_triggered = true
 		player = body
 		CutsceneManager.trigger_boss_cutscene(self)
 
+func _spawn_currency():
+	# spawn currency at enemy position
+	for i in currency_dropped:
+		var currency = CURRENCY_SCENE.instantiate()
+		get_parent().add_child(currency)
+		currency.global_position = global_position
+		currency.global_position += Vector2(randf_range(-8, 8), randf_range(-8, 8)) # scatter coins randomly so they dont just overlap 
+
 func apply_knockback(force: Vector2):
 	velocity += force 
+
+func _on_player_died() -> void:
+	# get rid of ui elements from boss fight after player dies
+	if ui != null:
+		ui.queue_free()
+		ui = null

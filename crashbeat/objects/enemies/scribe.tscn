@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://df31l4crnhgry"]
+
+[ext_resource type="Script" uid="uid://dw770me8rqvtr" path="res://objects/enemies/scribe.gd" id="1_2ydhy"]
+[ext_resource type="Texture2D" uid="uid://c34u7wvwf8g8e" path="res://art/wizardcat.jpg" id="1_o66eh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ydhy"]
+size = Vector2(143, 238)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_awtai"]
+radius = 401.24432
+
+[node name="Scribe" type="CharacterBody2D" unique_id=1745369033 groups=["enemies"]]
+scale = Vector2(0.3, 0.3)
+collision_layer = 3
+script = ExtResource("1_2ydhy")
+currency_dropped = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2143768360]
+position = Vector2(0, 7.6293945e-06)
+scale = Vector2(0.20244566, 0.18425074)
+texture = ExtResource("1_o66eh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=225450765]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_2ydhy")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=430272877]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=676360487]
+shape = SubResource("CircleShape2D_awtai")

@@ -13,11 +13,11 @@ func setup(bonus_name: String, points: float) -> void:
 	if points >= 1000.0:
 		modulate = Color(1.0, 0.302, 1.0, 1.0)
 	elif points >= 500.0:
-		modulate = Color(1.0, 0.6, 0.2)
+		modulate = Color(0.6, 0.592, 1.0, 1.0)
 	elif points >= 250.0:
-		modulate = Color(1.0, 0.9, 0.3)
+		modulate = Color(0.527, 0.979, 1.0, 1.0)
 	else:
-		modulate = Color(0.6, 1.0, 1.0)
+		modulate = Color(0.888, 0.918, 1.0, 1.0)
 
 func _ready() -> void:
 	_start_offset = SLIDE_IN_OFFSET

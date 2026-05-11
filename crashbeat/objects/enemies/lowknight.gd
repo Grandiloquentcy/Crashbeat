@@ -10,6 +10,8 @@ extends CharacterBody2D
 
 @export_group("Scenes")
 @export var ENEMY_SLASH = preload("res://objects/enemy_slash.tscn")
+@export var CURRENCY_SCENE = preload("res://objects/currency.tscn")
+@export var currency_dropped: int = 1
 
 var current_health: float = max_health
 var attack_timer: float = 0.0
@@ -141,9 +143,20 @@ func _die() -> void:
 	_is_dying = true
 	collision_layer = 0
 	collision_mask = 0
+	
+	call_deferred("_spawn_currency")
+	
 	var tween = create_tween()
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.4)
 	tween.tween_callback(queue_free)
+
+func _spawn_currency():
+	# spawn currency at enemy position
+	for i in currency_dropped:
+		var currency = CURRENCY_SCENE.instantiate()
+		get_parent().add_child(currency)
+		currency.global_position = global_position
+		currency.global_position += Vector2(randf_range(-8, 8), randf_range(-8, 8)) # scatter coins randomly so they dont just overlap 
 
 func apply_knockback(force: Vector2):
 	velocity += force 

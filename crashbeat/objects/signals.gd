@@ -20,7 +20,9 @@ signal Player_Died()
 signal Combo_Initiated(combo_type: String)
 signal Combo_Ended()
 
-signal Menu_Closed
+signal Menu_Closed # emit signal when menu is closed
+
+signal Currency_Changed(currency: int) # signal fired when player currency updates (for ui)
 
 signal Dungeon_Gen_Progress(phase: int, total: int)
 
@@ -32,3 +34,8 @@ signal Enemy_Killed(enemy: Node, damage_overkill: float, attacker_position: Vect
 
 # Emitted whenever the player would have been hit but was invincible (dodge bonus)
 signal Player_Dodged()
+
+# signal for when boss fight begins; changes music
+signal Boss_Fight_Started()
+# signal for when boss fight ends; resets music
+signal Boss_Fight_Ended()

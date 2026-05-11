@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bqrd86wm773en"]
+
+[ext_resource type="Texture2D" uid="uid://dvsvttwi7u7gm" path="res://art/idiot.jpg" id="1_weju5"]
+[ext_resource type="Script" uid="uid://djo50cjju5s06" path="res://objects/enemies/tomb.gd" id="1_wp2kc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wp2kc"]
+size = Vector2(398, 253)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wj40o"]
+radius = 491.63605
+
+[node name="Tomb" type="CharacterBody2D" unique_id=56468766]
+scale = Vector2(0.2, 0.2)
+collision_layer = 3
+script = ExtResource("1_wp2kc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=316805331]
+texture = ExtResource("1_weju5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1159080592]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_wp2kc")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=661357658]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1493876299]
+shape = SubResource("CircleShape2D_wj40o")

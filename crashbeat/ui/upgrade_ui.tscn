@@ -3,6 +3,9 @@
 [ext_resource type="FontFile" uid="uid://bwr4yljujcy7o" path="res://fonts/ZenDots-Regular.ttf" id="1_abe00"]
 [ext_resource type="Script" uid="uid://m8xnkonafrp7" path="res://ui/upgrade_ui.gd" id="1_ly1xi"]
 [ext_resource type="Texture2D" uid="uid://cihf62xef1h0x" path="res://art/OIP.jpg" id="2_xq7op"]
+[ext_resource type="Texture2D" uid="uid://bdhum22abss24" path="res://art/spheres.png" id="4_fmmo1"]
+[ext_resource type="Texture2D" uid="uid://p6pxsk1jnof8" path="res://art/button UI.png" id="4_u1j0f"]
+[ext_resource type="FontFile" uid="uid://cql0quv3bm686" path="res://fonts/Silkscreen.ttf" id="5_g238w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ly1xi"]
 content_margin_left = 16.0
@@ -23,6 +26,18 @@ corner_radius_bottom_left = 6
 [sub_resource type="LabelSettings" id="LabelSettings_xq7op"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_u1j0f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhj3o"]
+atlas = ExtResource("4_fmmo1")
+region = Rect2(64, 96, 16, 16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ji803"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fmmo1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g238w"]
+atlas = ExtResource("4_u1j0f")
+region = Rect2(65, 65, 14, 14)
 
 [node name="UpgradeUI" type="CanvasLayer" unique_id=1623090445]
 script = ExtResource("1_ly1xi")
@@ -101,6 +116,30 @@ theme_override_font_sizes/font_size = 16
 text = "test description 1"
 label_settings = SubResource("LabelSettings_u1j0f")
 
+[node name="UpgradeCost" type="HBoxContainer" parent="Root/CardsContainer/Card1/CardContent" unique_id=1109168037]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/CardsContainer/Card1/CardContent/UpgradeCost" unique_id=662742919]
+layout_mode = 2
+theme_override_constants/margin_top = -3
+
+[node name="CurrencyIcon" type="TextureRect" parent="Root/CardsContainer/Card1/CardContent/UpgradeCost/MarginContainer" unique_id=993814098]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_xhj3o")
+stretch_mode = 2
+
+[node name="CountLabel" type="RichTextLabel" parent="Root/CardsContainer/Card1/CardContent/UpgradeCost" unique_id=1942970658]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_fonts/normal_font = ExtResource("5_g238w")
+text = "X"
+
 [node name="Card2" type="PanelContainer" parent="Root/CardsContainer" unique_id=652005511]
 custom_minimum_size = Vector2(0, 133)
 layout_mode = 2
@@ -110,7 +149,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ly1xi")
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="UpgradeName" type="Label" parent="Root/CardsContainer/Card2/CardContent" unique_id=627821768]
+[node name="UpgradeName" type="Label" parent="Root/CardsContainer/Card2/CardContent" unique_id=333499795]
 custom_minimum_size = Vector2(568, 36)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_abe00")
@@ -118,12 +157,36 @@ theme_override_font_sizes/font_size = 40
 text = "test upgrade 1"
 label_settings = SubResource("LabelSettings_xq7op")
 
-[node name="UpgradeDesc" type="Label" parent="Root/CardsContainer/Card2/CardContent" unique_id=2051892124]
+[node name="UpgradeDesc" type="Label" parent="Root/CardsContainer/Card2/CardContent" unique_id=13211815]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_abe00")
 theme_override_font_sizes/font_size = 16
 text = "test description 1"
 label_settings = SubResource("LabelSettings_u1j0f")
+
+[node name="UpgradeCost" type="HBoxContainer" parent="Root/CardsContainer/Card2/CardContent" unique_id=1910254815]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/CardsContainer/Card2/CardContent/UpgradeCost" unique_id=1176258193]
+layout_mode = 2
+theme_override_constants/margin_top = -3
+
+[node name="CurrencyIcon" type="TextureRect" parent="Root/CardsContainer/Card2/CardContent/UpgradeCost/MarginContainer" unique_id=1817844269]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_xhj3o")
+stretch_mode = 2
+
+[node name="CountLabel" type="RichTextLabel" parent="Root/CardsContainer/Card2/CardContent/UpgradeCost" unique_id=1420105983]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_fonts/normal_font = ExtResource("5_g238w")
+text = "X"
 
 [node name="Card3" type="PanelContainer" parent="Root/CardsContainer" unique_id=1618650430]
 custom_minimum_size = Vector2(0, 133)
@@ -134,7 +197,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ly1xi")
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="UpgradeName" type="Label" parent="Root/CardsContainer/Card3/CardContent" unique_id=261431980]
+[node name="UpgradeName" type="Label" parent="Root/CardsContainer/Card3/CardContent" unique_id=879484795]
 custom_minimum_size = Vector2(568, 36)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_abe00")
@@ -142,9 +205,50 @@ theme_override_font_sizes/font_size = 40
 text = "test upgrade 1"
 label_settings = SubResource("LabelSettings_xq7op")
 
-[node name="UpgradeDesc" type="Label" parent="Root/CardsContainer/Card3/CardContent" unique_id=1641599269]
+[node name="UpgradeDesc" type="Label" parent="Root/CardsContainer/Card3/CardContent" unique_id=566946089]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_abe00")
 theme_override_font_sizes/font_size = 16
 text = "test description 1"
 label_settings = SubResource("LabelSettings_u1j0f")
+
+[node name="UpgradeCost" type="HBoxContainer" parent="Root/CardsContainer/Card3/CardContent" unique_id=1677730591]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/CardsContainer/Card3/CardContent/UpgradeCost" unique_id=1013893198]
+layout_mode = 2
+theme_override_constants/margin_top = -3
+
+[node name="CurrencyIcon" type="TextureRect" parent="Root/CardsContainer/Card3/CardContent/UpgradeCost/MarginContainer" unique_id=118758797]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_xhj3o")
+stretch_mode = 2
+
+[node name="CountLabel" type="RichTextLabel" parent="Root/CardsContainer/Card3/CardContent/UpgradeCost" unique_id=604365274]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_fonts/normal_font = ExtResource("5_g238w")
+text = "X"
+
+[node name="CloseButton" type="Button" parent="Root" unique_id=1596991218]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 0
+offset_left = 1126.0
+offset_right = 1156.0
+offset_bottom = 30.0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/h_separation = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_ji803")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fmmo1")
+icon = SubResource("AtlasTexture_g238w")
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="pressed" from="Root/CloseButton" to="." method="_on_close_button_pressed"]

@@ -22,7 +22,12 @@ func _on_settings_button_pressed() -> void:
 	settings_popup.visible = true
 
 func _on_quit_button_pressed() -> void:
-	get_tree().quit()
+	var player = get_tree().get_nodes_in_group("player")[0]
+	if player:
+		PlayerStats.current_health = player.current_health # ensure player health is proprely synced for save 
+	SaveManager.save()
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://screens/main_menu.tscn")
 
 func _on_settings_closed():
 	settings_backdrop.visible = false
