@@ -241,6 +241,7 @@ func _die() -> void:
 	if _is_dying:
 		return
 	_is_dying = true
+	Signals.Boss_Defeated.emit(self, global_position)
 	Signals.Boss_Fight_Ended.emit()
 	collision_layer = 0
 	collision_mask = 0

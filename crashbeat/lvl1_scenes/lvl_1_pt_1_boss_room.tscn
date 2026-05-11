@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://7gfmmdj3quca" path="res://art/lvl1pt1_tilemap.png" id="1_vhy47"]
 [ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="2_droom"]
+[ext_resource type="PackedScene" path="res://objects/med_boss_spawner.tscn" id="3_emeh2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ec35u"]
 texture = ExtResource("1_vhy47")
@@ -5719,3 +5720,6 @@ tile_set = SubResource("TileSet_kpnp1")
 
 [node name="West" type="Node2D" parent="Connectors" unique_id=91270424]
 position = Vector2(-320, 0)
+
+[node name="MedBossSpawner" parent="." unique_id=1680956664 instance=ExtResource("3_emeh2")]
+position = Vector2(-64, -4)

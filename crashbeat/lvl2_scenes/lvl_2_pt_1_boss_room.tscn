@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://copydad1dow6t"]
+
+[ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_droom"]
+
+[node name="lvl2_pt1_bossRoom" type="Node2D"]
+script = ExtResource("1_droom")
+room_size_cells = Vector2i(2, 2)
+
+[node name="Visual" type="ColorRect" parent="."]
+position = Vector2(-320, -320)
+size = Vector2(640, 640)
+color = Color(0.4, 0.3, 0.15, 1)
+
+[node name="Connectors" type="Node2D" parent="."]
+
+[node name="West" type="Node2D" parent="Connectors"]
+position = Vector2(-320, 0)

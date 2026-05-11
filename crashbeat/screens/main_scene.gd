@@ -1,6 +1,8 @@
 extends Node2D
 
 const GameOverScene = preload("res://ui/game_over.tscn")
+const PORTAL_SCENE = preload("res://objects/portal.tscn")
+const LOADING_SCREEN_SCENE = preload("res://ui/loading_screen.tscn")
 
 @onready var feedback_text = preload("res://objects/feedback_text.tscn")
 @onready var canvas_layer = %CanvasLayer
@@ -20,13 +22,15 @@ func _ready():
 	Signals.Attack_Failure.connect(attack_failure)
 	Signals.Clear_Feedback.connect(clear_feedback) # clear feedback text every beat
 	Signals.Player_Died.connect(_on_player_died)
+	Signals.Boss_Defeated.connect(_on_boss_defeated)
+	add_to_group("main_scene")
 	AudioConductor.play_music(preload("res://music/Ancient Tomb - Block Tales OST.mp3"), 110.0) # load main game music
 	AudioConductor.set_boss_music(preload("res://music/Boss Music 1.mp3"), 140.0) # preload first boss music for later
 	#await get_tree().create_timer(60.0/230.0-60.0/900.0).timeout
 	AudioConductor.metronome_enabled = true
 	await get_tree().process_frame
 	await get_tree().process_frame
-	#await _dungeon_gen.generate()
+	await _dungeon_gen.generate()
 
 func attack_success(attack_key: String): # if user does attack on beat
 	var feedback_txt_inst = feedback_text.instantiate() # create instance of feedback text for user screen
@@ -55,3 +59,39 @@ func _on_player_died():
 func _input(event):
 	if event.is_action_pressed("pause"): # reads esc ("pause") key, and opens pause menu
 		pause_menu.open_menu()
+
+func _on_boss_defeated(_boss: Node, boss_position: Vector2) -> void:
+	if _dungeon_gen.level != 1:
+		return
+	# Guard against multiple portals
+	for c in get_children():
+		if c.scene_file_path == PORTAL_SCENE.resource_path:
+			return
+	var portal = PORTAL_SCENE.instantiate()
+	add_child(portal)
+	# Position portal at the middle of the boss room's right edge.
+	# Boss room is 2x2; its global_position is the visual center.
+	var portal_pos = boss_position
+	for cell in _dungeon_gen.grid:
+		var data = _dungeon_gen.grid[cell]
+		if data["room_id"] == "boss":
+			var inst = data["instance"]
+			var sz: Vector2i = inst.room_size_cells
+			portal_pos = inst.global_position + Vector2(sz.x * 160.0, 0)
+			break
+	portal.global_position = portal_pos
+
+func transition_to_lvl_2() -> void:
+	# Hide the lvl 1 village/mountain backdrop so lvl 2 doesn't show it
+	var village = get_node_or_null("VillageTileMap")
+	if village:
+		village.visible = false
+	# Re-instantiate loading screen (the lvl 1 one queue_freed itself)
+	var ls = LOADING_SCREEN_SCENE.instantiate()
+	add_child(ls)
+	_dungeon_gen.set_level(2)
+	# Clear any lingering lvl 1 enemies
+	for n in get_tree().get_nodes_in_group("enemies"):
+		n.queue_free()
+	await get_tree().process_frame
+	await _dungeon_gen.generate()

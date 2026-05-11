@@ -39,3 +39,5 @@ signal Player_Dodged()
 signal Boss_Fight_Started()
 # signal for when boss fight ends; resets music
 signal Boss_Fight_Ended()
+
+signal Boss_Defeated(boss: Node, boss_position: Vector2)

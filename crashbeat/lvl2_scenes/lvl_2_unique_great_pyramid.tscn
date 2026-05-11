@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dmrj70w7a8h4v"]
+
+[ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_droom"]
+
+[node name="UniqueGreatPyramid" type="Node2D"]
+script = ExtResource("1_droom")
+room_size_cells = Vector2i(4, 4)
+
+[node name="Name" type="Label" parent="."]
+offset_left = -640.0
+offset_top = -640.0
+offset_right = 640.0
+offset_bottom = 640.0
+text = "Great Pyramid"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Connectors" type="Node2D" parent="."]
+
+[node name="North" type="Node2D" parent="Connectors"]
+position = Vector2(0, -640)
+
+[node name="South" type="Node2D" parent="Connectors"]
+position = Vector2(0, 640)
+
+[node name="East" type="Node2D" parent="Connectors"]
+position = Vector2(640, 0)
+
+[node name="West" type="Node2D" parent="Connectors"]
+position = Vector2(-640, 0)

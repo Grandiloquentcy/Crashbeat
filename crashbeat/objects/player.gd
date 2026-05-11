@@ -416,6 +416,7 @@ func combo_attack(combo_key: String):
 	elif combo_key == "q": spawn_q_combo(PlayerStats.combo_q_damage)
 
 func take_damage(amount: float) -> void:
+	return
 	if is_dead: return
 	if is_invincible:
 		Signals.Player_Dodged.emit()
