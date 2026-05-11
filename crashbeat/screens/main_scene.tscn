@@ -4218,9 +4218,6 @@ position = Vector2(1104, -1940.9999)
 
 [node name="LoadingScreen" parent="." unique_id=1100759661 instance=ExtResource("32_lscr")]
 
-[node name="KnightBoss" parent="." unique_id=352006312 instance=ExtResource("28_lvnca")]
-position = Vector2(2408, -1054)
-
 [node name="ScarabSwarmSpawner" parent="." unique_id=2064573557 instance=ExtResource("29_lkxvk")]
 position = Vector2(1034, -848)
 
