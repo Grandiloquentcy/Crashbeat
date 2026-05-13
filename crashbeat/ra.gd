@@ -16,19 +16,19 @@ var ui: Node = null
 # --- movement (kiting) ---
 var move_speed: float = 75.0
 var preferred_distance: float = 560.0
-var distance_tolerance: float = 50.0
+var distance_tolerance: float = 30.0
 
 # --- attack pacing ---
-var attack_cooldown: float = 1.4
+var attack_cooldown: float = 2
 var cooldown_timer: float = 0.0
 
 # --- solar beam ---
 var beam_charge_duration: float = 2.2
 var beam_active_duration: float = 3.5
-var beam_track_speed_deg: float = 110.0
-var beam_contact_damage: float = 28.0
-var beam_damage_rate: float = 0.25
-var beam_length: float = 1200.0
+var beam_track_speed_deg: float = 70.0
+var beam_contact_damage: float = 20.0
+var beam_damage_rate: float = 0.2
+var beam_length: float = 10000.0
 var beam_width: float = 38.0
 
 # beam runtime state
@@ -44,11 +44,12 @@ var _beam_visual_color: Color = Color.TRANSPARENT
 var explosion_count: int = 5
 var explosion_spread: float = 140.0
 var explosion_stagger: float = 0.12
-var explosion_glyph_duration: float = 1.1
+var explosion_glyph_duration: float = 2.5
 var field_radius: float = 55.0
 var field_lifetime: float = 4.0
 var field_tick_damage: float = 8.0
 var field_tick_interval: float = 0.6
+var field_warn_duration: float = 1
 
 # --- scarab swarm ---
 var scarab_summon_count: int = 4
@@ -296,13 +297,21 @@ func _attack_explosions() -> void:
 	await get_tree().create_timer(0.3).timeout
 
 func _spawn_explosion_with_field(pos: Vector2) -> void:
-	# reuse the existing explosion scene for the immediate burst
-	var explosion = EXPLOSION.instantiate()
-	explosion.global_position = pos
-	get_tree().current_scene.add_child(explosion)
-
-	# drop a lingering damage circle at the same spot
+	# drop the lingering field first so its warning preview appears before the explosion
 	_spawn_damage_field(pos)
+
+	# spawn the explosion itself after the warning has had time to telegraph
+	_spawn_delayed_explosion(pos, field_warn_duration)
+
+func _spawn_delayed_explosion(pos: Vector2, delay: float) -> void:
+	# small detached coroutine so we don't block the explosion-loop's stagger timing
+	get_tree().create_timer(delay).timeout.connect(func():
+		if _is_dying:
+			return
+		var explosion = EXPLOSION.instantiate()
+		explosion.global_position = pos
+		get_tree().current_scene.add_child(explosion)
+	)
 
 func _spawn_damage_field(pos: Vector2) -> void:
 	var field = _DamageField.new()
@@ -311,6 +320,7 @@ func _spawn_damage_field(pos: Vector2) -> void:
 	field.lifetime = field_lifetime
 	field.tick_damage = field_tick_damage
 	field.tick_interval = field_tick_interval
+	field.warn_duration = field_warn_duration
 	get_tree().current_scene.add_child(field)
 
 # ---------- scarab swarm ----------
@@ -461,26 +471,40 @@ func _on_player_died() -> void:
 
 
 # -----------------------------------------------------------------------------
-# Lingering damage circle left by Ra's explosions. Draws itself, ticks damage
-# periodically against any player standing in its radius, fades out, frees itself.
+# Lingering damage circle. Shows a warning preview first, then begins ticking
+# damage, fades out as it ages, and frees itself.
 # -----------------------------------------------------------------------------
 class _DamageField extends Node2D:
 	var radius: float = 55.0
 	var lifetime: float = 4.0
 	var tick_damage: float = 8.0
 	var tick_interval: float = 0.6
+	var warn_duration: float = 0.6
 
+	var _warn_timer: float = 0.0
 	var _life_timer: float = 0.0
 	var _tick_timer: float = 0.0
+	var _is_active: bool = false
 
-	const COLOR_FIELD: Color = Color(0.9, 0.3, 0.1, 0.45)
+	const COLOR_WARN: Color = Color(1.0, 0.5, 0.2, 0.35)
+	const COLOR_FIELD: Color = Color(0.9, 0.3, 0.1, 0.55)
 
 	func _ready() -> void:
+		_warn_timer = warn_duration
 		_life_timer = lifetime
 		_tick_timer = tick_interval
 		queue_redraw()
 
 	func _process(delta: float) -> void:
+		if not _is_active:
+			# warning phase — visible but not damaging
+			_warn_timer -= delta
+			if _warn_timer <= 0.0:
+				_is_active = true
+			queue_redraw()
+			return
+
+		# active phase
 		_life_timer -= delta
 		_tick_timer -= delta
 
@@ -494,7 +518,6 @@ class _DamageField extends Node2D:
 			queue_free()
 
 	func _apply_tick() -> void:
-		# find the player by group and check distance manually — no Area2D needed
 		var players = get_tree().get_nodes_in_group("player")
 		if players.is_empty():
 			return
@@ -504,6 +527,15 @@ class _DamageField extends Node2D:
 				p.take_damage(tick_damage)
 
 	func _draw() -> void:
-		var alpha_t = clamp(_life_timer / lifetime, 0.0, 1.0)
-		var c = Color(COLOR_FIELD.r, COLOR_FIELD.g, COLOR_FIELD.b, COLOR_FIELD.a * alpha_t)
-		draw_circle(Vector2.ZERO, radius, c)
+		if not _is_active:
+			# warning preview: pulsing translucent circle
+			var t = clamp(1.0 - (_warn_timer / warn_duration), 0.0, 1.0)
+			var pulse = 0.5 + 0.5 * sin(t * TAU * 3.0)
+			var c = COLOR_WARN
+			c.a = lerp(0.2, 0.6, pulse)
+			draw_circle(Vector2.ZERO, radius, c)
+		else:
+			# active damage field, fades as it ages
+			var alpha_t = clamp(_life_timer / lifetime, 0.0, 1.0)
+			var c = Color(COLOR_FIELD.r, COLOR_FIELD.g, COLOR_FIELD.b, COLOR_FIELD.a * alpha_t)
+			draw_circle(Vector2.ZERO, radius, c)

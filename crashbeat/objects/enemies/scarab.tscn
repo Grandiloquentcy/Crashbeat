@@ -10,7 +10,7 @@ size = Vector2(6, 14)
 radius = 28.01785
 
 [node name="Scarab" type="CharacterBody2D" unique_id=319892693 groups=["enemies"]]
-collision_layer = 3
+collision_layer = 2
 script = ExtResource("1_pa8w4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1658036060]

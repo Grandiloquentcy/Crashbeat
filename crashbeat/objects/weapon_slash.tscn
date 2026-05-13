@@ -93,7 +93,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_68dqk"]
-size = Vector2(40, 24)
+size = Vector2(20, 101)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f5cmt"]
 size = Vector2(180.5, 11)
@@ -222,7 +222,8 @@ script = ExtResource("1_4vnbf")
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 z_index = 1
-scale = Vector2(0.7, 0.7)
+position = Vector2(10.33125, -0.999997)
+scale = Vector2(0.428125, 2.0000002)
 texture = ExtResource("2_usudv")
 offset = Vector2(70, 0)
 hframes = 3
@@ -239,7 +240,7 @@ collision_mask = 3
 
 [node name="SwordHitboxShape" type="CollisionShape2D" parent="SwordHitbox" unique_id=1659972143]
 unique_name_in_owner = true
-position = Vector2(52, -1)
+position = Vector2(42, -1.5)
 shape = SubResource("RectangleShape2D_68dqk")
 
 [node name="Spear" type="Sprite2D" parent="." unique_id=1013800825]

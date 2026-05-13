@@ -4225,4 +4225,4 @@ position = Vector2(479, -1010)
 position = Vector2(484, -771)
 
 [node name="Ra" parent="." unique_id=402354102 instance=ExtResource("31_g3us1")]
-position = Vector2(2821, -1352)
+position = Vector2(3003, -1340)
