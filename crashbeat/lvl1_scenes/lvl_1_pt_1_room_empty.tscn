@@ -1,21 +1,170 @@
 [gd_scene format=4 uid="uid://bx7rar4m2n1k"]
 
 [ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_droom"]
+[ext_resource type="Texture2D" uid="uid://curdx04dtovg5" path="res://art/leaves/treeTilemap.png" id="2_34ckc"]
+[ext_resource type="Texture2D" uid="uid://btgcuqk6cx77b" path="res://art/leaves/bigTreeLeaves3.png" id="3_ur0sw"]
+[ext_resource type="Texture2D" uid="uid://cvb8wa5370p3o" path="res://art/leaves/bigTreeLeaves1.png" id="4_hjjko"]
+[ext_resource type="Texture2D" uid="uid://dn8cg2eh644qf" path="res://art/leaves/bigTreeLeaves2.png" id="5_tr8i1"]
+[ext_resource type="Material" path="res://shaders/overhead_fade_material.tres" id="6_fade"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_empty_collider"]
 size = Vector2(320, 320)
 
-[node name="EmptyRoom" type="Node2D"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l4t6m"]
+texture = ExtResource("2_34ckc")
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+1:2/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+3:2/0 = 0
+4:0/0 = 0
+4:1/0 = 0
+4:2/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+5:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_a6jwl"]
+sources/2 = SubResource("TileSetAtlasSource_l4t6m")
+tile_proxies/coords_level = [[0, Vector2i(0, 0)], [2, Vector2i(0, 0)], [0, Vector2i(0, 1)], [2, Vector2i(0, 1)], [0, Vector2i(0, 2)], [2, Vector2i(0, 2)], [0, Vector2i(1, 0)], [2, Vector2i(1, 0)], [0, Vector2i(1, 1)], [2, Vector2i(1, 1)], [0, Vector2i(1, 2)], [2, Vector2i(1, 2)], [0, Vector2i(2, 0)], [2, Vector2i(2, 0)], [0, Vector2i(2, 1)], [2, Vector2i(2, 1)], [0, Vector2i(2, 2)], [2, Vector2i(2, 2)], [1, Vector2i(0, 0)], [2, Vector2i(3, 0)], [1, Vector2i(0, 1)], [2, Vector2i(3, 1)], [1, Vector2i(0, 2)], [2, Vector2i(3, 2)], [1, Vector2i(1, 0)], [2, Vector2i(4, 0)], [1, Vector2i(1, 1)], [2, Vector2i(4, 1)], [1, Vector2i(1, 2)], [2, Vector2i(4, 2)], [1, Vector2i(2, 0)], [2, Vector2i(5, 0)], [1, Vector2i(2, 1)], [2, Vector2i(5, 1)], [1, Vector2i(2, 2)], [2, Vector2i(5, 2)]]
+
+[node name="EmptyRoom" type="Node2D" unique_id=1840644704]
 script = ExtResource("1_droom")
 
-[node name="Visual" type="ColorRect" parent="."]
-position = Vector2(-160, -160)
-size = Vector2(320, 320)
+[node name="Visual" type="ColorRect" parent="." unique_id=1713974240]
+offset_left = -160.0
+offset_top = -160.0
+offset_right = 160.0
+offset_bottom = 160.0
 color = Color(0.06, 0.06, 0.08, 1)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1400609497]
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=451589026]
 shape = SubResource("RectangleShape2D_empty_collider")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=251462811]
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAACAAMAAgAFAAEAAAACAAQAAgAFAAIAAAADAAMAAgABAAEAAAADAAQAAgABAAIAAAAEAAMAAgACAAEAAAAEAAQAAgACAAIAAAD7/wIAAgADAAAAAAD7/wMAAgADAAEAAAD7/wQAAgADAAIAAAD8/wIAAgAEAAAAAAD8/wMAAgAEAAEAAAD8/wQAAgAEAAIAAAD9/wIAAgAFAAAAAAD9/wMAAgAFAAEAAAD9/wQAAgAFAAIAAAAAAAIAAgADAAAAAAAAAAMAAgADAAEAAAAAAAQAAgADAAIAAAABAAIAAgAEAAAAAAABAAMAAgAEAAEAAAABAAQAAgAEAAIAAAACAAIAAgAFAAAAAAD+/wMAAgABAAEAAAD+/wQAAgABAAIAAAD//wIAAgACAAAAAAD//wMAAgACAAEAAAD//wQAAgACAAIAAAA=")
+tile_set = SubResource("TileSet_a6jwl")
+
+[node name="OverheadSprites" type="Node2D" parent="." unique_id=1988268991]
+z_index = 100
+z_as_relative = false
+
+[node name="BigTreeLeaves3" type="Sprite2D" parent="OverheadSprites" unique_id=1105976514]
+material = ExtResource("6_fade")
+texture_filter = 1
+position = Vector2(-10, -14)
+scale = Vector2(4, 4)
+texture = ExtResource("3_ur0sw")
+
+[node name="BigTreeLeaves11" type="Sprite2D" parent="OverheadSprites/BigTreeLeaves3" unique_id=1895102526]
+texture_filter = 1
+position = Vector2(0.75, -33.5)
+texture = ExtResource("5_tr8i1")
+
+[node name="BigTreeLeaves1" type="Sprite2D" parent="OverheadSprites" unique_id=2087546894]
+material = ExtResource("6_fade")
+texture_filter = 1
+position = Vector2(89, -108)
+scale = Vector2(4, 4)
+texture = ExtResource("4_hjjko")
+
+[node name="BigTreeLeaves2" type="Sprite2D" parent="OverheadSprites" unique_id=64935927]
+material = ExtResource("6_fade")
+texture_filter = 1
+position = Vector2(121, -76)
+scale = Vector2(4, 4)
+texture = ExtResource("5_tr8i1")
+
+[node name="BigTreeLeaves4" type="Sprite2D" parent="OverheadSprites" unique_id=297362136]
+material = ExtResource("6_fade")
+texture_filter = 1
+position = Vector2(-124, -124)
+scale = Vector2(4, 4)
+texture = ExtResource("5_tr8i1")
+
+[node name="BigTreeLeaves5" type="Sprite2D" parent="OverheadSprites" unique_id=376894373]
+material = ExtResource("6_fade")
+texture_filter = 1
+position = Vector2(134, 71)
+scale = Vector2(4, 4)
+texture = ExtResource("4_hjjko")
+
+[node name="BigTreeLeaves7" type="Sprite2D" parent="OverheadSprites" unique_id=773275835]
+material = ExtResource("6_fade")
+texture_filter = 1
+position = Vector2(-141, -75)
+scale = Vector2(4, 4)
+texture = ExtResource("3_ur0sw")
+
+[node name="BigTreeLeaves8" type="Sprite2D" parent="OverheadSprites" unique_id=508148706]
+material = ExtResource("6_fade")
+texture_filter = 1
+position = Vector2(-146, 21)
+scale = Vector2(4, 4)
+texture = ExtResource("5_tr8i1")
+
+[node name="BigTreeLeaves9" type="Sprite2D" parent="OverheadSprites" unique_id=257746876]
+material = ExtResource("6_fade")
+texture_filter = 1
+position = Vector2(-123, 97)
+scale = Vector2(4, 4)
+texture = ExtResource("4_hjjko")
+
+[node name="BigTreeLeaves11" type="Sprite2D" parent="OverheadSprites" unique_id=381914052]
+material = ExtResource("6_fade")
+texture_filter = 1
+position = Vector2(-118, 119)
+scale = Vector2(4, 4)
+texture = ExtResource("5_tr8i1")
+
+[node name="BigTreeLeaves11" type="Sprite2D" parent="OverheadSprites/BigTreeLeaves11" unique_id=1940569772]
+texture_filter = 1
+position = Vector2(26.25, -57)
+texture = ExtResource("5_tr8i1")
+
+[node name="BigTreeLeaves11" type="Sprite2D" parent="OverheadSprites/BigTreeLeaves11/BigTreeLeaves11" unique_id=952833838]
+texture_filter = 1
+position = Vector2(20.75, 22.25)
+texture = ExtResource("5_tr8i1")
+
+[node name="BigTreeLeaves11" type="Sprite2D" parent="OverheadSprites/BigTreeLeaves11/BigTreeLeaves11/BigTreeLeaves11" unique_id=584994829]
+texture_filter = 1
+position = Vector2(-41.5, -10.75)
+texture = ExtResource("5_tr8i1")
+
+[node name="BigTreeLeaves11" type="Sprite2D" parent="OverheadSprites/BigTreeLeaves11/BigTreeLeaves11/BigTreeLeaves11/BigTreeLeaves11" unique_id=1465992807]
+texture_filter = 1
+position = Vector2(21.5, 19)
+texture = ExtResource("5_tr8i1")
+
+[node name="BigTreeLeaves11" type="Sprite2D" parent="OverheadSprites/BigTreeLeaves11/BigTreeLeaves11/BigTreeLeaves11/BigTreeLeaves11/BigTreeLeaves11" unique_id=1240459744]
+texture_filter = 1
+position = Vector2(0.75, 24)
+texture = ExtResource("5_tr8i1")
+
+[node name="BigTreeLeaves10" type="Sprite2D" parent="OverheadSprites" unique_id=311735481]
+material = ExtResource("6_fade")
+texture_filter = 1
+position = Vector2(-10, 118)
+scale = Vector2(4, 4)
+texture = ExtResource("3_ur0sw")
+
+[node name="BigTreeLeaves6" type="Sprite2D" parent="OverheadSprites" unique_id=868196349]
+material = ExtResource("6_fade")
+texture_filter = 1
+position = Vector2(139, 113)
+scale = Vector2(4, 4)
+texture = ExtResource("5_tr8i1")
