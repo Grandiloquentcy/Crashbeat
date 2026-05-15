@@ -29,6 +29,8 @@ var active_combo: String = ""
 # currency
 var currency: int = 0;
 
+var collected_upgrades: Array = []
+
 # --- RARE UPGRADES ---
 var has_kings_chariot: bool = false
 var chariot_bash_damage: float = 40.0
@@ -47,6 +49,7 @@ func reset() -> void: # reset stats on death
 	currency = 0
 	max_health = 100.0
 	current_health = max_health
+	collected_upgrades = []
 	sword_damage_success = 10.0
 	sword_damage_failure = 5.0
 	spear_damage_success = 20.0
