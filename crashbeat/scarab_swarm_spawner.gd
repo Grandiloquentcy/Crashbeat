@@ -1,6 +1,5 @@
 extends Node2D
 
-# Place this in the level.
 # It spawns 5-7 scarabs around its position.
 
 @export var scarab_scene: PackedScene
@@ -49,7 +48,11 @@ func _spawn_swarm() -> void:
 
 	_has_spawned = true
 
+	# Wait until physics is done flushing before touching the tree.
+	await get_tree().physics_frame
+
 	var count := randi_range(min_count, max_count)
+	var parent := get_tree().current_scene
 
 	for i in count:
 		var scarab = scarab_scene.instantiate()
@@ -59,7 +62,7 @@ func _spawn_swarm() -> void:
 			randf_range(-spawn_radius, spawn_radius)
 		)
 
-		get_tree().current_scene.add_child(scarab)
+		parent.add_child(scarab)
 		scarab.global_position = global_position + offset
 
 		if spawn_stagger > 0.0:
