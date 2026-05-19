@@ -2,6 +2,64 @@ extends Node
 
 var ui_preload = preload("res://ui/upgrade_ui.tscn")
 
+var _upgrade_lookup: Dictionary = {
+	"upgrade_med_speed": {
+		"name": "Light Armor",
+		"desc": "Move speed increased by 25%, Health decreased by 10."
+	},
+	"upgrade_med_sword": {
+		"name": "Sharper Edge",
+		"desc": "Sword damage increased by 50%."
+	},
+	"upgrade_med_health": {
+		"name": "Iron Will",
+		"desc": "Max health increased by 25."
+	},
+	"upgrade_med_beat": {
+		"name": "War Drum",
+		"desc": "Beat hit window increased by 50%."
+	},
+	"upgrade_med_cd": {
+		"name": "Nimble Hands",
+		"desc": "Failed attack cooldowns decreased by 50%."
+	},
+	"upgrade_med_onbeat": {
+		"name": "Battle Hymn",
+		"desc": "On beat attack damage increased by 70%."
+	},
+	"upgrade_med_offbeat": {
+		"name": "Blood Tithe",
+		"desc": "Off beat damage increased by 100%."
+	},
+	"upgrade_med_spear": {
+		"name": "Executioner's Weight",
+		"desc": "Spear damage doubled, off beat cooldown also doubled."
+	},
+	"upgrade_med_charge": {
+		"name": "Shadow Step",
+		"desc": "Invincible dash window increased by 50%."
+	},
+	"upgrade_med_heavyarmor": {
+		"name": "Bastion",
+		"desc": "Max health increased by 75, movespeed decreased by 15%."
+	}, 
+	"upgrade_rare_chariot": {
+		"name": "The King's Chariot",
+		"desc": "Perfect dash into enemies to bash them, dealing huge damage and extending invincibility.",
+		"rarity": "rare"
+	},
+	"upgrade_rare_burning": {
+		"name": "Burning Blade",
+		"desc": "Hitting an enemy with any attack deals additional damage over time.",
+		"rarity": "rare"
+	},
+	"upgrade_rare_queens": {
+		"name": "The Queen's Gambit",
+		"desc": "Hits heal 1 HP. Missing a beat removes 6 HP.",
+		"rarity": "rare"
+	}
+}
+
 func show_upgrade_ui() -> void:
 	var player = get_tree().get_nodes_in_group("player")[0]
 	player.set_process_input(false)
@@ -65,5 +123,7 @@ func _apply_upgrade(id: String) -> void:
 			PlayerStats.has_burning_blade = true
 		"upgrade_rare_queens":
 			PlayerStats.has_queens_gambit = true
+	if _upgrade_lookup.has(id):
+		PlayerStats.collected_upgrades.append(_upgrade_lookup[id])
 	PlayerStats.stats_changed.emit()
 	print("Applied upgrade: ", id)
