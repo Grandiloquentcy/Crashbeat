@@ -8251,6 +8251,8 @@ texture_filter = 1
 scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_kpnp1")
 
+[node name="OverheadSprites" type="Node2D" parent="."]
+
 [node name="Connectors" type="Node2D" parent="." unique_id=1151535414]
 
 [node name="East" type="Node2D" parent="Connectors" unique_id=2075885824]

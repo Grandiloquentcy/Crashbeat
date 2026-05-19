@@ -12,6 +12,9 @@ const UNIQUE_SPACING_CELLS: int = 5
 const WALL_COL: int = 13
 const WALL_THICKNESS: int = 2
 const UPGRADE_TARGET_RATIO: float = 0.18
+const PATH_PRIMARY_WEIGHT: int = 8
+const PATH_SECONDARY_WEIGHT: int = 1
+const PATH_NOISE_CHANCE: float = 0.08
 
 const ROOM_SCENES_LVL1 = {
 	"start": preload("res://lvl1_scenes/lvl_1_start_room.tscn"),
@@ -34,7 +37,9 @@ const ROOM_SCENES_LVL1 = {
 	"mountain_cave": preload("res://lvl1_scenes/lvl_1_unique_mountain_cave.tscn"),
 	"ice_cliff": preload("res://lvl1_scenes/lvl_1_unique_ice_cliff.tscn"),
 	"ruined_town": preload("res://lvl1_scenes/lvl_1_unique_ruined_town.tscn"),
+	"ruined_castle": preload("res://lvl1_scenes/lvl_1_unique_ruined_castle.tscn"),
 	"empty": preload("res://lvl1_scenes/lvl_1_pt_1_room_empty.tscn"),
+	"mountain_wall": preload("res://lvl1_scenes/lvl_1_mountain_wall.tscn"),
 }
 
 const ROOM_SCENES_LVL2 = {
@@ -99,6 +104,8 @@ const ROOM_CONNECTORS = {
 	"mountain_cave":["N", "S", "E", "W"],
 	"ice_cliff":    ["W", "S", "E"],
 	"ruined_town":  ["W", "N", "E"],
+	"ruined_castle":["N", "E"],
+	"mountain_wall":[],
 	"oasis":         ["N", "E"],
 	"great_pyramid": ["N", "S", "W", "E"],
 	"desert_town":   ["S", "E", "W"],
@@ -142,7 +149,7 @@ func _get_room_scenes() -> Dictionary:
 func _unique_ids_for_level() -> Array:
 	if level == 2:
 		return ["oasis", "great_pyramid", "desert_town", "ruined_statue", "scorpion_den", "boss"]
-	return ["tent_camp", "mountain_cave", "ice_cliff", "ruined_town", "boss"]
+	return ["tent_camp", "mountain_cave", "ice_cliff", "ruined_town", "ruined_castle", "boss"]
 
 
 func _is_wall_col(x: int) -> bool:
@@ -272,18 +279,27 @@ func _try_place_unique(room_id: String, col_min: int, col_max: int, row_min: int
 
 func _weighted_dirs(dc: int, dr: int) -> Array:
 	var pool = []
-	if dc > 0:
-		pool.append_array(["E", "E", "E", "E", "E", "E"])
-	elif dc < 0:
-		pool.append_array(["W", "W", "W", "W", "W", "W"])
-	if dr > 0:
-		pool.append_array(["S", "S", "S", "S", "S"])
-	elif dr < 0:
-		pool.append_array(["N", "N", "N", "N", "N"])
-	# Minimal escape-hatch noise: one random orthogonal direction only when target is on same row/col
-	if dr == 0:
+	var abs_dc: int = abs(dc)
+	var abs_dr: int = abs(dr)
+	var horizontal_dominant: bool = abs_dc >= abs_dr
+	var h_dir: String = "E" if dc > 0 else "W"
+	var v_dir: String = "S" if dr > 0 else "N"
+	if horizontal_dominant and dc != 0:
+		for i in PATH_PRIMARY_WEIGHT:
+			pool.append(h_dir)
+		if dr != 0:
+			for i in PATH_SECONDARY_WEIGHT:
+				pool.append(v_dir)
+	elif not horizontal_dominant and dr != 0:
+		for i in PATH_PRIMARY_WEIGHT:
+			pool.append(v_dir)
+		if dc != 0:
+			for i in PATH_SECONDARY_WEIGHT:
+				pool.append(h_dir)
+	# Probabilistic escape-hatch: only sometimes inject a perpendicular hop when already on-axis
+	if dr == 0 and randf() < PATH_NOISE_CHANCE:
 		pool.append(["N", "S"][randi() % 2])
-	if dc == 0:
+	if dc == 0 and randf() < PATH_NOISE_CHANCE:
 		pool.append(["E", "W"][randi() % 2])
 	pool.shuffle()
 	return pool
@@ -650,10 +666,7 @@ func _fill_wall_col() -> void:
 	for c in range(WALL_COL, WALL_COL + WALL_THICKNESS):
 		for r in range(GRID_ROW_MIN, GRID_ROW_MAX + 1):
 			if not grid.has(Vector2i(c, r)):
-				var inst = _place_room("empty", c, r)
-				var visual = inst.get_node_or_null("Visual")
-				if visual:
-					visual.color = Color(1, 1, 1, 1)
+				_place_room("mountain_wall", c, r)
 
 
 func _upgrade_basic_rooms() -> void:
@@ -816,6 +829,7 @@ func generate() -> void:
 		_place_room("ice_cliff",     12, ice_cliff_row)
 		_place_room("mountain_cave", 12, 6)
 		_place_room("ruined_town",   11, ruined_town_row)
+		_place_room("ruined_castle", 1, 10)
 		_place_room("b", 11, ice_cliff_row + 2)
 		_place_room("b", 15, ice_cliff_row + 2)
 		_place_room("b", 11, 7)
@@ -864,6 +878,13 @@ func generate() -> void:
 			if tent_e != Vector2i(-1, -1) and ic_w != Vector2i(-1, -1):
 				_drunken_walk(tent_e, ic_w, "W", "E")
 
+		var rc_n = _anchor_cell("ruined_castle", "N")
+		if rc_n != Vector2i(-1, -1):
+			_drunken_walk(start_cell, rc_n, "", "S")
+		var rc_e = _anchor_cell("ruined_castle", "E")
+		if rc_e != Vector2i(-1, -1):
+			_drunken_walk(rc_e, boss_w, "W", "E")
+
 		var ic_e = _anchor_cell("ice_cliff", "E")
 		var rt_e = _anchor_cell("ruined_town", "E")
 		var walked_ic_boss: bool = ic_e == Vector2i(-1, -1) or _drunken_walk(ic_e, boss_w, "W", "E")
@@ -896,7 +917,6 @@ func generate() -> void:
 		# Scorpion Den 3x2 bottom right
 		if _room_fits(18, GRID_ROW_MAX - 1, 3, 2):
 			_place_room("scorpion_den", 18, GRID_ROW_MAX - 1)
-		_fill_wall_col()
 		Signals.Dungeon_Gen_Progress.emit(3, 7)
 		await get_tree().create_timer(0.12).timeout
 

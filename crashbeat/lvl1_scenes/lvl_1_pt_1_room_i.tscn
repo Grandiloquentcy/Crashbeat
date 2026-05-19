@@ -5716,84 +5716,84 @@ texture_filter = 1
 scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_kpnp1")
 
-[node name="OverheadSprites" type="Node2D" parent="."]
+[node name="OverheadSprites" type="Node2D" parent="." unique_id=827837790]
 z_index = 100
 z_as_relative = false
 
-[node name="BigTreeLeaves3" type="Sprite2D" parent="OverheadSprites"]
-material = ExtResource("6_fade")
+[node name="BigTreeLeaves3" type="Sprite2D" parent="OverheadSprites" unique_id=444654100]
 texture_filter = 1
-position = Vector2(-9, -165)
+material = ExtResource("6_fade")
+position = Vector2(-16, -164)
 scale = Vector2(4, 4)
 texture = ExtResource("3_ur0sw")
 
-[node name="BigTreeLeaves1" type="Sprite2D" parent="OverheadSprites"]
-material = ExtResource("6_fade")
+[node name="BigTreeLeaves1" type="Sprite2D" parent="OverheadSprites" unique_id=155461412]
 texture_filter = 1
+material = ExtResource("6_fade")
 position = Vector2(100, -152)
 scale = Vector2(4, 4)
 texture = ExtResource("4_hjjko")
 
-[node name="BigTreeLeaves2" type="Sprite2D" parent="OverheadSprites"]
-material = ExtResource("6_fade")
+[node name="BigTreeLeaves2" type="Sprite2D" parent="OverheadSprites" unique_id=129738463]
 texture_filter = 1
-position = Vector2(121, -76)
+material = ExtResource("6_fade")
+position = Vector2(129, -89)
 scale = Vector2(4, 4)
 texture = ExtResource("5_tr8i1")
 
-[node name="BigTreeLeaves4" type="Sprite2D" parent="OverheadSprites"]
-material = ExtResource("6_fade")
+[node name="BigTreeLeaves5" type="Sprite2D" parent="OverheadSprites" unique_id=418704280]
 texture_filter = 1
-position = Vector2(-124, -124)
-scale = Vector2(4, 4)
-texture = ExtResource("5_tr8i1")
-
-[node name="BigTreeLeaves5" type="Sprite2D" parent="OverheadSprites"]
 material = ExtResource("6_fade")
-texture_filter = 1
-position = Vector2(134, 71)
+position = Vector2(131, 14)
 scale = Vector2(4, 4)
 texture = ExtResource("4_hjjko")
 
-[node name="BigTreeLeaves7" type="Sprite2D" parent="OverheadSprites"]
-material = ExtResource("6_fade")
+[node name="BigTreeLeaves7" type="Sprite2D" parent="OverheadSprites" unique_id=223367271]
 texture_filter = 1
-position = Vector2(-141, -75)
+material = ExtResource("6_fade")
+position = Vector2(-137, -119)
 scale = Vector2(4, 4)
 texture = ExtResource("3_ur0sw")
 
-[node name="BigTreeLeaves8" type="Sprite2D" parent="OverheadSprites"]
-material = ExtResource("6_fade")
+[node name="BigTreeLeaves9" type="Sprite2D" parent="OverheadSprites" unique_id=149000748]
 texture_filter = 1
-position = Vector2(-146, 21)
-scale = Vector2(4, 4)
-texture = ExtResource("5_tr8i1")
-
-[node name="BigTreeLeaves9" type="Sprite2D" parent="OverheadSprites"]
 material = ExtResource("6_fade")
-texture_filter = 1
-position = Vector2(-123, 97)
+position = Vector2(-128, 87)
 scale = Vector2(4, 4)
 texture = ExtResource("4_hjjko")
 
-[node name="BigTreeLeaves11" type="Sprite2D" parent="OverheadSprites"]
-material = ExtResource("6_fade")
+[node name="BigTreeLeaves8" type="Sprite2D" parent="OverheadSprites" unique_id=2091384560]
 texture_filter = 1
-position = Vector2(-118, 119)
+material = ExtResource("6_fade")
+position = Vector2(-109, 122)
 scale = Vector2(4, 4)
 texture = ExtResource("5_tr8i1")
 
-[node name="BigTreeLeaves10" type="Sprite2D" parent="OverheadSprites"]
-material = ExtResource("6_fade")
+[node name="BigTreeLeaves11" type="Sprite2D" parent="OverheadSprites" unique_id=1455085747]
 texture_filter = 1
-position = Vector2(-10, 118)
+material = ExtResource("6_fade")
+position = Vector2(88, 123)
+scale = Vector2(4, 4)
+texture = ExtResource("5_tr8i1")
+
+[node name="BigTreeLeaves4" type="Sprite2D" parent="OverheadSprites" unique_id=915467835]
+texture_filter = 1
+material = ExtResource("6_fade")
+position = Vector2(-133, -71)
+scale = Vector2(4, 4)
+texture = ExtResource("5_tr8i1")
+
+[node name="BigTreeLeaves10" type="Sprite2D" parent="OverheadSprites" unique_id=1523923145]
+texture_filter = 1
+material = ExtResource("6_fade")
+position = Vector2(114, 102)
 scale = Vector2(4, 4)
 texture = ExtResource("3_ur0sw")
 
-[node name="BigTreeLeaves6" type="Sprite2D" parent="OverheadSprites"]
-material = ExtResource("6_fade")
+[node name="BigTreeLeaves6" type="Sprite2D" parent="OverheadSprites" unique_id=2147398452]
 texture_filter = 1
-position = Vector2(126, 121)
+material = ExtResource("6_fade")
+position = Vector2(127, 86)
 scale = Vector2(4, 4)
 texture = ExtResource("5_tr8i1")
 

@@ -109,6 +109,7 @@ func _physics_process(delta):
 	
 	_update_animation()
 	_update_ghost_visibility()
+	_update_overhead_shader_uniform()
 
 func _update_animation() -> void:
 	if is_dashing:
@@ -199,6 +200,9 @@ func _update_ghost_visibility() -> void:
 		_overhead_layer.to_local(global_position)
 	)
 	ghost_sprite.visible = _overhead_layer.get_cell_source_id(map_pos) != -1
+
+func _update_overhead_shader_uniform() -> void:
+	RenderingServer.global_shader_parameter_set("player_pos", global_position)
 
 func attack_success(attack_key: String):
 	if attack_key == "e" or attack_key == "r" or attack_key == "q":

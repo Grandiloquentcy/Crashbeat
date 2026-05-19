@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://n38ookv4urbv"]
+
+[ext_resource type="Script" uid="uid://cphqivuwpc6bs" path="res://ui/game_over.gd" id="1_govr"]
+[ext_resource type="Texture2D" uid="uid://d0xq7p68jidd3" path="res://art/game_over_black.png" id="2_govr"]
+[ext_resource type="FontFile" uid="uid://bgju722aokd3v" path="res://fonts/Asimovian-Regular.ttf" id="3_j1fe5"]
+
+[node name="GameOver" type="Node" unique_id=68383027]
+script = ExtResource("1_govr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=199451465]
+layer = 20
+
+[node name="GameOverImage" type="TextureRect" parent="CanvasLayer" unique_id=135406184]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_govr")
+
+[node name="ContinueText" type="RichTextLabel" parent="CanvasLayer" unique_id=1070074239]
+visible = false
+offset_left = 408.0
+offset_top = 460.0
+offset_right = 785.0
+offset_bottom = 545.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/normal_font = ExtResource("3_j1fe5")
+theme_override_font_sizes/normal_font_size = 27
+bbcode_enabled = true
+text = "[center]Press any key to return to main menu...[/center]"

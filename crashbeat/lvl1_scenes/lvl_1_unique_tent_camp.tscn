@@ -15660,6 +15660,8 @@ texture_filter = 1
 scale = Vector2(4, 4)
 tile_set = SubResource("TileSet_ux6vx")
 
+[node name="OverheadSprites" type="Node2D" parent="."]
+
 [node name="Connectors" type="Node2D" parent="." unique_id=2071173655]
 
 [node name="North" type="Node2D" parent="Connectors" unique_id=1417004541]

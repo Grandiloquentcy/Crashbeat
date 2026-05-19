@@ -111,3 +111,10 @@ pause={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+
+[shader_globals]
+
+player_pos={
+"type": "vec2",
+"value": Vector2(0, 0)
+}
