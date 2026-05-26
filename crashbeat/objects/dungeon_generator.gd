@@ -795,8 +795,20 @@ func _upgrade_room_connectors() -> void:
 		grid.erase(cell)
 		_place_room(new_room_id, cell.x, cell.y)
 
+var current_seed: int = 0 # store rng seed used for random room generation
+# enables us to restore the same room layout when we load in a save
+
+func generate_from_seed(restore_seed: int) -> void:
+	current_seed = restore_seed
+	seed(current_seed)
+	await generate_internal()
 
 func generate() -> void:
+	current_seed = randi() # generate random seed
+	seed(current_seed) # all randi calls from now on will be deterministic, based on generated seed
+	await generate_internal()
+	
+func generate_internal() -> void: 
 	Signals.Dungeon_Gen_Progress.emit(0, 7)
 	await get_tree().create_timer(0.12).timeout
 
@@ -965,5 +977,33 @@ func generate() -> void:
 	if players.size() > 0:
 		players[0].velocity = Vector2.ZERO
 		players[0].global_position = start_inst.global_position
+	_spawn_room_triggers() # spawn area2ds to detect player entrance
 	Signals.Dungeon_Gen_Progress.emit(7, 7)
 	await get_tree().create_timer(0.12).timeout
+	
+func _spawn_room_triggers() -> void: # spawn area2ds in each room after generation to detect when player enters them
+	# I generated this function with Claude Sonnet 4.6
+	for cell in grid:
+		var data = grid[cell] # only process root cells so multi-cell rooms don't get multiple triggers
+		if data["root_cell"] != cell:
+			continue
+		if data["room_id"] == "empty" or data["room_id"] == "mountain_wall":
+			continue
+
+		var inst = data["instance"]
+		var sz: Vector2i = inst.room_size_cells
+
+		var area = Area2D.new()
+		var shape = CollisionShape2D.new()
+		var rect = RectangleShape2D.new()
+		rect.size = Vector2(sz.x * CELL_SIZE, sz.y * CELL_SIZE)
+		shape.shape = rect
+		area.add_child(shape)
+		area.body_entered.connect(func(body):
+			if body.is_in_group("player"):
+				SaveManager.save(self) 
+		)
+		inst.add_child(area)
+		# Area2D position is relative to inst's global_position (which is the room center)
+		# so offset back to center of the room footprint
+		area.position = Vector2.ZERO

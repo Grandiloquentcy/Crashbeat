@@ -4043,7 +4043,7 @@ script = ExtResource("1_r2qrm")
 
 [node name="DungeonRooms" type="Node2D" parent="." unique_id=1234567900]
 
-[node name="DungeonGenerator" type="Node" parent="." unique_id=1234567901]
+[node name="DungeonGenerator" type="Node" parent="." unique_id=1234567901 groups=["dungeon_generator"]]
 script = ExtResource("31_dgen")
 
 [node name="DungeonTileMap" type="Node2D" parent="." unique_id=1883033849]
