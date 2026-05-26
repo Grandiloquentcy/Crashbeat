@@ -2381,10 +2381,15 @@ texture = ExtResource("3_uyg16")
 2:20/0 = 0
 3:20/0 = 0
 4:20/0 = 0
+4:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.261115, -8, 2.8737745, -8, 3.0719671, 8, -4.0629244, 8)
 5:20/0 = 0
+5:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.963828, -8, 8, -8, 8, 8, -4.0629244, 8)
 6:20/0 = 0
+6:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 7:20/0 = 0
+7:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 2.9728708, -8, 2.9728708, 8, -8, 8)
 8:20/0 = 0
+8:20/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 9:20/0 = 0
 10:20/0 = 0
 11:20/0 = 0
@@ -2458,10 +2463,15 @@ texture = ExtResource("3_uyg16")
 2:21/0 = 0
 3:21/0 = 0
 4:21/0 = 0
+4:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 5:21/0 = 0
+5:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.963828, -8, 8, -8, 8, 8, -4.0629244, 8)
 6:21/0 = 0
+6:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 7:21/0 = 0
+7:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 2.9728708, -8, 2.9728708, 8, -8, 8)
 8:21/0 = 0
+8:21/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 10:21/0 = 0
 11:21/0 = 0
 12:21/0 = 0
@@ -3914,6 +3924,7 @@ texture = ExtResource("3_uyg16")
 108:46/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_26qsx"]
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_cmlmj")
 
 [node name="RoomM" type="Node2D" unique_id=1776152775]
