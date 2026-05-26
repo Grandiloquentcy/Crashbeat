@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 # Scarab swarm enemy
-# Small still-image enemy that turns red, winds up, then charges the player.
-# Contact damage is handled through normal CharacterBody2D collisions.
+# Small animated enemy that turns red, winds up, then charges the player.
+# Contact damage is only dealt during the dash (CHARGING state).
 
 # health
 var max_health: float = 15.0
@@ -18,17 +18,21 @@ var charge_speed: float = 240.0
 var detection_range: float = 250.0
 
 # charge behavior
-var windup_duration: float = 1
+var windup_duration: float = 1.0
 var charge_duration: float = 1.5
 var charge_timer: float = 0.0
 var windup_timer: float = 0.0
 var charge_dir: Vector2 = Vector2.ZERO
-var post_charge_pause: float = 1
+var post_charge_pause: float = 1.0
 
-# contact damage
+# contact damage — only applied during CHARGING state
 var contact_damage: float = 15.0
 var contact_damage_cooldown: float = 0.0
-var contact_damage_rate: float = 1
+var contact_damage_rate: float = 1.0
+
+# sprite orientation: angle added so the sprite's "forward" points along +X
+# your sprite's art faces up, so forward is -Y, which is +PI/2 in atan2 terms
+const SPRITE_FORWARD_OFFSET: float = PI / 2.0
 
 # states
 enum State {IDLE, WANDERING, WINDUP, CHARGING, RECOVERING}
@@ -37,7 +41,7 @@ var state = State.IDLE
 var player: Node2D = null
 var recovery_timer: float = 0.0
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D  # was Sprite2D
 @onready var detection: Area2D = $DetectionArea
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var CURRENCY_SCENE = preload("res://objects/currency.tscn")
@@ -50,6 +54,7 @@ func _ready() -> void:
 	detection.body_exited.connect(_on_player_exited)
 
 	state = State.WANDERING
+	sprite.play("default")
 
 func _physics_process(delta: float) -> void:
 	if _is_dying:
@@ -57,7 +62,7 @@ func _physics_process(delta: float) -> void:
 
 	contact_damage_cooldown = maxf(contact_damage_cooldown - delta, 0.0)
 
-	# always rotate toward the player when they exist, except mid-charge where the angle is locked
+	# always rotate toward the player when they exist, except mid-windup/charge where the angle is locked
 	if player != null and state != State.WINDUP and state != State.CHARGING:
 		_face_player()
 
@@ -80,7 +85,7 @@ func _face_player() -> void:
 	if player == null:
 		return
 	var dir = player.global_position - global_position
-	rotation = atan2(dir.y, dir.x) + PI / 2.0
+	rotation = atan2(dir.y, dir.x) + SPRITE_FORWARD_OFFSET
 
 func _do_wander() -> void:
 	if player == null:
@@ -107,16 +112,25 @@ func _start_windup() -> void:
 	velocity = Vector2.ZERO
 	windup_timer = windup_duration
 
+	# lock facing now so the scarab visibly commits to a direction during windup
+	if player != null:
+		var dir = player.global_position - global_position
+		rotation = atan2(dir.y, dir.x) + SPRITE_FORWARD_OFFSET
+
+	sprite.play("charge")
+
 func _do_windup(delta: float) -> void:
 	velocity = Vector2.ZERO
 	windup_timer -= delta
 
-	# tint from white toward red as windup builds, just like the ballista charge
+	# tint from white toward red as windup builds
 	var progress = clamp(1.0 - (windup_timer / windup_duration), 0.0, 1.0)
-	sprite.modulate = Color(1.0, 1.0 - 0.8 * progress, 1.0 - 0.8 * progress)
+	if _hit_tween != null and _hit_tween.is_valid():
+		_hit_tween.kill()
+	sprite.self_modulate = Color(1.0, 1.0 - 0.8 * progress, 1.0 - 0.8 * progress)
 
 	if windup_timer <= 0.0:
-		sprite.modulate = Color(1.0, 1.0, 1.0, 1.0)
+		sprite.self_modulate = Color(1.0, 1.0, 1.0, 1.0)
 		_start_charge()
 
 func _start_charge() -> void:
@@ -126,9 +140,10 @@ func _start_charge() -> void:
 
 	charge_timer = 0.0
 	charge_dir = (player.global_position - global_position).normalized()
-	# lock rotation to charge direction so it visually commits
-	rotation = atan2(charge_dir.y, charge_dir.x)
+	# lock rotation to charge direction using the same offset as everywhere else
+	rotation = atan2(charge_dir.y, charge_dir.x) + SPRITE_FORWARD_OFFSET
 	state = State.CHARGING
+	sprite.play("dash")
 
 func _do_charge(delta: float) -> void:
 	charge_timer += delta
@@ -141,6 +156,9 @@ func _start_recovery() -> void:
 	state = State.RECOVERING
 	velocity = Vector2.ZERO
 	recovery_timer = post_charge_pause
+	# return to default the moment the dash ends
+	sprite.play("default")
+	sprite.self_modulate = Color(1.0, 1.0, 1.0, 1.0)
 
 func _do_recovery(delta: float) -> void:
 	velocity = Vector2.ZERO
@@ -150,6 +168,10 @@ func _do_recovery(delta: float) -> void:
 		state = State.WANDERING
 
 func _check_contact_damage() -> void:
+	# contact damage is only dealt during the dash
+	if state != State.CHARGING:
+		return
+
 	if contact_damage_cooldown > 0.0:
 		return
 
@@ -163,9 +185,7 @@ func _check_contact_damage() -> void:
 			if body.has_method("take_damage"):
 				body.take_damage(contact_damage)
 
-			if state == State.CHARGING:
-				_start_recovery()
-
+			_start_recovery()
 			return
 
 func _on_player_entered(body: Node2D) -> void:
@@ -202,7 +222,11 @@ func take_damage(amount: float) -> void:
 		_die()
 
 func _flash_hit() -> void:
-	if _hit_tween != null:
+	# don't override the windup tint — the buildup is the more important visual signal
+	if state == State.WINDUP:
+		return
+
+	if _hit_tween != null and _hit_tween.is_valid():
 		_hit_tween.kill()
 
 	_hit_tween = create_tween()
@@ -229,6 +253,3 @@ func _spawn_currency() -> void:
 		get_parent().add_child(currency)
 		currency.global_position = global_position
 		currency.global_position += Vector2(randf_range(-8.0, 8.0), randf_range(-8.0, 8.0))
-
-func apply_knockback(force: Vector2) -> void:
-	velocity += force
