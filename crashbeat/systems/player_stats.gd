@@ -45,6 +45,9 @@ var has_queens_gambit: bool = false
 var queens_gambit_heal_amount: float = 1.0
 var queens_gambit_penalty_amount: float = 6.0
 
+# boss rng info
+var boss_index: int = 0
+
 func reset() -> void: # reset stats on death
 	currency = 0
 	max_health = 100.0

@@ -100,6 +100,7 @@ func _on_quit_button_pressed() -> void:
 	var dungeon_gen = get_tree().get_first_node_in_group("dungeon_generator")
 	SaveManager.save(dungeon_gen)
 	get_tree().paused = false
+	CutsceneManager.reset() # ensures if a cutscene is active, it is reset/freed from scene before displaying main menu
 	get_tree().change_scene_to_file("res://screens/main_menu.tscn")
 
 func _on_settings_closed():

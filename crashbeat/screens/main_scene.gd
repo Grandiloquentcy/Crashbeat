@@ -40,6 +40,8 @@ func _ready():
 		players = get_tree().get_nodes_in_group("player")
 		if players.size() > 0:
 			players[0].global_position = Vector2(data["pos_x"], data["pos_y"])
+		# reset cutscene manager so boss cutscene plays again on reload
+		CutsceneManager.reset()
 
 func attack_success(attack_key: String): # if user does attack on beat
 	var feedback_txt_inst = feedback_text.instantiate() # create instance of feedback text for user screen
@@ -104,4 +106,4 @@ func transition_to_lvl_2() -> void:
 		n.queue_free()
 	await get_tree().process_frame
 	await _dungeon_gen.generate()
-	SaveManager.save(_dungeon_gen)
+	SaveManager.save(_dungeon_gen)		

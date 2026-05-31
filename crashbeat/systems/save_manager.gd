@@ -21,6 +21,9 @@ func save(dungeon_generator: Node) -> void:
 		config.set_value("player", "pos_x", pos.x)
 		config.set_value("player", "pos_y", pos.y)
 		
+	# save chosen boss for final room
+	config.set_value("dungeon", "boss_index", PlayerStats.boss_index)
+		
 	config.save(SAVE_PATH)
 	
 func load_save() -> Dictionary:
@@ -37,6 +40,7 @@ func load_save() -> Dictionary:
 		"level": config.get_value("dungeon", "level", 1),
 		"pos_x": config.get_value("player", "pos_x", 0.0),
 		"pos_y": config.get_value("player", "pos_y", 0.0),
+		"boss_index": config.get_value("dungeon", "boss_index", -1), # -1 will mean no boss was saved
 	}
 		
 func delete_save() -> void:
