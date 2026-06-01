@@ -22,7 +22,7 @@ var sword_cooldown: float = 0.5
 var spear_cooldown: float = 1.5
 var sword_cooldown_max: float = 7.0
 var spear_cooldown_max: float = 8.0
-var sword_size_scale: float = 1.0  # multiplier applied to weapon_slash scale
+var sword_size_scale: float = 1.0
 
 var combo_mode: bool = false
 var active_combo: String = ""
@@ -46,55 +46,84 @@ var queens_gambit_penalty_amount: float = 6.0
 
 # --- POOL 2 UPGRADES ---
 
-# Eye of Ra — on-beat bonus damage multiplier + burn chance
 var eye_of_ra_active: bool = false
-var eye_of_ra_damage_bonus: float = 0.30      # additive % added to on-beat multiplier
-var eye_of_ra_burn_chance: float = 0.25        # 25% chance to apply burn on on-beat hit
+var eye_of_ra_damage_bonus: float = 0.30
+var eye_of_ra_burn_chance: float = 0.25
 
-# Scarab Shell — flat incoming damage reduction
 var scarab_shell_active: bool = false
-var flat_damage_reduction: float = 0.0         # subtracted from every hit before applying
+var flat_damage_reduction: float = 0.0
 
-# Sand Veil — dash i-frame window and speed bonuses (applied directly to dash_duration / dash_speed)
-# No separate flag needed; values are baked into dash_duration and dash_speed on pickup.
-
-# Nile's Blessing — max health increase (applied on pickup, heals to full in _apply_upgrade)
-
-# Ankh Stride — move speed and dash speed (applied directly on pickup)
-
-# Mummy's Wraps — move speed penalty, health bonus, and flat reduction (stacks with Scarab Shell)
-
-# Pharaoh's Dance — beat window and move speed (beat window stored in GameSettings.HIT_WINDOW)
-
-# The Hunger — off-beat damage multiplier, max hp loss
 var the_hunger_active: bool = false
-var hunger_offbeat_multiplier: float = 1.0     # starts at 1×; set to 3.0 on pickup (200% more = ×3)
+var hunger_offbeat_multiplier: float = 1.0
 
-# Obsidian Khopesh — sword size scale handled via sword_size_scale; damage baked in on pickup
-
-# Rite of Passage — combo damage multiplier
 var rite_of_passage_active: bool = false
-var combo_damage_multiplier: float = 1.0       # applied to all combo_X_damage values when spawning
+var combo_damage_multiplier: float = 1.0
 
-# Jackal's Edge — on-beat flat damage multiplier
 var jackals_edge_active: bool = false
-var jackals_edge_multiplier: float = 1.0       # starts at 1×; set to 1.80 on pickup (+80%)
+var jackals_edge_multiplier: float = 1.0
 
 # --- POOL 2 RARE UPGRADES ---
 
-# Osiris Reborn — one-time revive
 var has_osiris_reborn: bool = false
-var osiris_revive_available: bool = false       # set true on pickup, consumed on trigger
+var osiris_revive_available: bool = false
 var osiris_revive_hp_percent: float = 0.50
 
-# Musical Prowess — style bonus multiplier
 var has_musical_prowess: bool = false
-var style_bonus_multiplier: float = 1.0        # StyleMeter reads this; set to 1.25 on pickup
+var style_bonus_multiplier: float = 1.0
 
-# Curse of Apophis — venom stacking (stack tracking lives on the player node, but the flag lives here)
 var has_curse_of_apophis: bool = false
-var apophis_venom_burst_damage: float = 150.0  # fixed burst when 5 stacks detonate
+var apophis_venom_burst_damage: float = 150.0
 var apophis_stacks_required: int = 5
+
+# --- POOL 3 UPGRADES ---
+
+# Neural Spike — spear damage ×2, move speed -5% (baked on pickup)
+
+# Ghost Protocol — dash i-frames +20%, move speed +15%, dodge style bonus ×2
+# dash_duration and move_speed baked on pickup; StyleMeter reads dodge_bonus_multiplier
+var ghost_protocol_active: bool = false
+
+# Overclock — combo attacks ×2 (baked into combo_X_damage on pickup)
+
+# Splice Armor — max health +125, move speed -15%, dash speed -20% (baked on pickup)
+
+# Black Ice Blade — sword ×2, off-beat sword zeroed. Flag prevents any further
+# multipliers from re-enabling sword_damage_failure.
+var black_ice_blade_active: bool = false
+
+# Eye Augmentation — combo +25% (baked on pickup), long distance style bonus ×5
+# StyleMeter reads long_distance_bonus_multiplier
+var eye_augmentation_active: bool = false
+
+# Data Siphon — heal 5hp when player lands the killing blow during combo mode
+var data_siphon_active: bool = false
+var data_siphon_heal_amount: float = 5.0
+
+# Leg Implants — max health -50, move speed +35%, dash speed +25% (baked on pickup)
+
+# Mental Fortification — rank damage multipliers all ×1.25
+# StyleMeter reads rank_damage_mult_bonus and applies it on top of base values
+var mental_fortification_active: bool = false
+var rank_damage_mult_bonus: float = 1.0  # starts at 1.0 (no effect); set to 1.25 on pickup
+
+# Cyber Plating — max health +50, move speed +10% (baked on pickup)
+
+# --- POOL 3 RARE UPGRADES ---
+
+# Flatline — HP set to 1, global damage ×3, combo damage ×4 (×3 base × additional ×1.333)
+# global_damage_multiplier is applied in player.gd on top of all other multipliers
+var has_flatline: bool = false
+var flatline_global_damage_multiplier: float = 1.0   # set to 3.0 on pickup
+var flatline_combo_extra_multiplier: float = 1.0     # set to 1.333 on pickup (3 × 1.333 ≈ 4)
+
+# Virtual Reality — style score cannot drop below 500
+var has_virtual_reality: bool = false
+var virtual_reality_score_floor: float = 500.0
+
+# Locked In — no style loss; all style gains ×0.20; thresholds ×1.50
+var has_locked_in: bool = false
+var locked_in_gain_multiplier: float = 1.0    # set to 0.20 on pickup
+var locked_in_threshold_scale: float = 1.0    # set to 1.50 on pickup
 
 signal stats_changed
 
@@ -145,4 +174,20 @@ func reset() -> void:
 	has_musical_prowess = false
 	style_bonus_multiplier = 1.0
 	has_curse_of_apophis = false
+	# pool 3
+	ghost_protocol_active = false
+	black_ice_blade_active = false
+	eye_augmentation_active = false
+	data_siphon_active = false
+	data_siphon_heal_amount = 5.0
+	mental_fortification_active = false
+	rank_damage_mult_bonus = 1.0
+	# pool 3 rares
+	has_flatline = false
+	flatline_global_damage_multiplier = 1.0
+	flatline_combo_extra_multiplier = 1.0
+	has_virtual_reality = false
+	has_locked_in = false
+	locked_in_gain_multiplier = 1.0
+	locked_in_threshold_scale = 1.0
 	stats_changed.emit()

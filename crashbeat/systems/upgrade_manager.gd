@@ -37,22 +37,29 @@ var _pool_2_common: Array = [
 	{"id": "upgrade_eg_jackal",     "name": "Jackal's Edge",     "desc": "On-beat attacks deal 80% more damage."},
 ]
 var _pool_2_rare: Array = [
-	{"id": "upgrade_eg_osiris",   "name": "Osiris Reborn",    "desc": "Upon death, revive once at 50% health. Max health reduced by 25.", "rarity": "rare"},
-	{"id": "upgrade_eg_prowess",  "name": "Musical Prowess",  "desc": "Style bonus multiplier increased by 25%.",                         "rarity": "rare"},
-	{"id": "upgrade_eg_apophis",  "name": "Curse of Apophis", "desc": "On-beat hits stack venom on enemies. At 5 stacks, deal 150 burst damage. Missing a beat resets all stacks on all enemies.", "rarity": "rare"},
+	{"id": "upgrade_eg_osiris",  "name": "Osiris Reborn",    "desc": "Upon death, revive once at 50% health. Max health reduced by 25.",                                                                "rarity": "rare"},
+	{"id": "upgrade_eg_prowess", "name": "Musical Prowess",  "desc": "Style bonus multiplier increased by 25%.",                                                                                        "rarity": "rare"},
+	{"id": "upgrade_eg_apophis", "name": "Curse of Apophis", "desc": "On-beat hits stack venom on enemies. At 5 stacks, deal 150 burst damage. Missing a beat resets all stacks on all enemies.",      "rarity": "rare"},
 ]
 var _pool_2_rare_chance: float = 0.2
 
-# ── POOL 3 — Cyberpunk (placeholders) ────────────────────────────────────────
+# ── POOL 3 — Cyberpunk ────────────────────────────────────────────────────────
 var _pool_3_common: Array = [
-	{"id": "upgrade_cy_01", "name": "Neural Spike",      "desc": "[Placeholder — Pool 3]"},
-	{"id": "upgrade_cy_02", "name": "Subdermal Plating", "desc": "[Placeholder — Pool 3]"},
-	{"id": "upgrade_cy_03", "name": "Overclock",         "desc": "[Placeholder — Pool 3]"},
-	{"id": "upgrade_cy_04", "name": "Ghost Protocol",    "desc": "[Placeholder — Pool 3]"},
-	{"id": "upgrade_cy_05", "name": "Reflex Loop",       "desc": "[Placeholder — Pool 3]"},
+	{"id": "upgrade_cy_neural",    "name": "Neural Spike",        "desc": "Spear damage doubled. Move speed reduced by 5%."},
+	{"id": "upgrade_cy_ghost",     "name": "Ghost Protocol",      "desc": "Dash invincibility window increased by 20%. Move speed increased by 15%. Dodge style bonus doubled."},
+	{"id": "upgrade_cy_overclock", "name": "Overclock",           "desc": "Combo attacks deal double damage."},
+	{"id": "upgrade_cy_splice",    "name": "Splice Armor",        "desc": "Max health increased by 125. Move speed reduced by 15%. Dash speed reduced by 20%."},
+	{"id": "upgrade_cy_blackice",  "name": "Black Ice Blade",     "desc": "Sword damage doubled. Off-beat attacks no longer deal sword damage."},
+	{"id": "upgrade_cy_eyeaug",    "name": "Eye Augmentation",    "desc": "Combo attacks deal 25% more damage. Long distance style bonus is 5x more effective."},
+	{"id": "upgrade_cy_siphon",    "name": "Data Siphon",         "desc": "Killing an enemy while in a combo heals 5 HP."},
+	{"id": "upgrade_cy_legs",      "name": "Leg Implants",        "desc": "Max health reduced by 50. Move speed increased by 35%. Dash speed increased by 25%."},
+	{"id": "upgrade_cy_mental",    "name": "Mental Fortification","desc": "All style rank damage bonuses are 25% more effective."},
+	{"id": "upgrade_cy_cyberplate","name": "Cyber Plating",       "desc": "Max health increased by 50. Move speed increased by 10%."},
 ]
 var _pool_3_rare: Array = [
-	{"id": "upgrade_cy_rare_01", "name": "The Grid", "desc": "[Rare Placeholder — Pool 3]", "rarity": "rare"},
+	{"id": "upgrade_cy_flatline", "name": "Flatline",        "desc": "HP is set to 1. All attacks deal 3x damage. Combos deal 4x damage. All style bonuses are worth double.",   "rarity": "rare"},
+	{"id": "upgrade_cy_vr",       "name": "Virtual Reality", "desc": "Your style rank cannot drop below Bright. You can never fall below 500 style score.",                       "rarity": "rare"},
+	{"id": "upgrade_cy_locked",   "name": "Locked In",       "desc": "You can no longer lose style. All style gains are 80% less effective. Style thresholds are 50% higher.",    "rarity": "rare"},
 ]
 var _pool_3_rare_chance: float = 0.2
 
@@ -134,81 +141,142 @@ func _apply_upgrade(id: String) -> void:
 			PlayerStats.has_queens_gambit = true
 
 		# ── Pool 2 — Egypt ────────────────────────────────────────────────────
-
 		"upgrade_eg_eyeofra":
-			# Flags handled in player.gd attack_success; burn reuses burning blade system
 			PlayerStats.eye_of_ra_active = true
-
 		"upgrade_eg_scarab":
-			# Stacks additively with Mummy's Wraps reduction
 			PlayerStats.scarab_shell_active = true
 			PlayerStats.flat_damage_reduction += 3.0
-
 		"upgrade_eg_sandveil":
 			PlayerStats.dash_duration *= 1.5
 			PlayerStats.dash_speed *= 1.25
-
 		"upgrade_eg_nile":
 			PlayerStats.max_health += 45.0
-			PlayerStats.current_health = PlayerStats.max_health   # heal to full
-
+			PlayerStats.current_health = PlayerStats.max_health
 		"upgrade_eg_ankh":
 			PlayerStats.move_speed *= 1.20
 			PlayerStats.dash_speed *= 1.25
-
 		"upgrade_eg_mummy":
 			PlayerStats.move_speed *= 0.85
 			PlayerStats.max_health += 50.0
 			PlayerStats.current_health = minf(PlayerStats.current_health + 50.0, PlayerStats.max_health)
 			PlayerStats.flat_damage_reduction += 1.0
-
 		"upgrade_eg_dance":
 			GameSettings.HIT_WINDOW *= 1.25
 			PlayerStats.move_speed *= 1.10
-
 		"upgrade_eg_hunger":
 			PlayerStats.the_hunger_active = true
-			PlayerStats.hunger_offbeat_multiplier = 3.0           # ×3 total (200% more = original + 200%)
+			PlayerStats.hunger_offbeat_multiplier = 3.0
 			PlayerStats.max_health -= 15.0
 			PlayerStats.current_health = minf(PlayerStats.current_health, PlayerStats.max_health)
-
 		"upgrade_eg_khopesh":
 			PlayerStats.sword_size_scale *= 1.25
 			PlayerStats.sword_damage_success *= 1.35
 			PlayerStats.sword_damage_failure *= 1.35
-
 		"upgrade_eg_rite":
 			PlayerStats.rite_of_passage_active = true
 			PlayerStats.combo_damage_multiplier *= 1.70
-			# Bake multiplier into combo damage values so no per-spawn overhead
 			PlayerStats.combo_e_damage *= PlayerStats.combo_damage_multiplier
 			PlayerStats.combo_r_damage *= PlayerStats.combo_damage_multiplier
 			PlayerStats.combo_q_damage *= PlayerStats.combo_damage_multiplier
-
 		"upgrade_eg_jackal":
 			PlayerStats.jackals_edge_active = true
-			PlayerStats.jackals_edge_multiplier = 1.80            # +80%
-
-		# ── Pool 2 Rares ──────────────────────────────────────────────────────
-
+			PlayerStats.jackals_edge_multiplier = 1.80
 		"upgrade_eg_osiris":
 			PlayerStats.has_osiris_reborn = true
 			PlayerStats.osiris_revive_available = true
 			PlayerStats.max_health -= 25.0
 			PlayerStats.current_health = minf(PlayerStats.current_health, PlayerStats.max_health)
-
 		"upgrade_eg_prowess":
 			PlayerStats.has_musical_prowess = true
 			PlayerStats.style_bonus_multiplier *= 1.25
-
 		"upgrade_eg_apophis":
 			PlayerStats.has_curse_of_apophis = true
 
-		# ── Pool 3 (TODO) ─────────────────────────────────────────────────────
-		"upgrade_cy_01", "upgrade_cy_02", "upgrade_cy_03", "upgrade_cy_04", "upgrade_cy_05":
-			pass
-		"upgrade_cy_rare_01":
-			pass
+		# ── Pool 3 — Cyberpunk ────────────────────────────────────────────────
+
+		"upgrade_cy_neural":
+			PlayerStats.spear_damage_success *= 2.0
+			PlayerStats.spear_damage_failure *= 2.0
+			PlayerStats.move_speed *= 0.95
+
+		"upgrade_cy_ghost":
+			PlayerStats.ghost_protocol_active = true
+			PlayerStats.dash_duration *= 1.20
+			PlayerStats.move_speed *= 1.15
+			# StyleMeter.award_dodge() reads ghost_protocol_active and doubles the bonus.
+
+		"upgrade_cy_overclock":
+			# Bake ×2 directly into combo damage values, consistent with Rite of Passage.
+			PlayerStats.combo_e_damage *= 2.0
+			PlayerStats.combo_r_damage *= 2.0
+			PlayerStats.combo_q_damage *= 2.0
+
+		"upgrade_cy_splice":
+			PlayerStats.max_health += 125.0
+			PlayerStats.current_health = minf(PlayerStats.current_health + 125.0, PlayerStats.max_health)
+			PlayerStats.move_speed *= 0.85
+			PlayerStats.dash_speed *= 0.80
+
+		"upgrade_cy_blackice":
+			PlayerStats.black_ice_blade_active = true
+			PlayerStats.sword_damage_success *= 2.0
+			# Zero out off-beat sword damage. The flag prevents other upgrades from
+			# restoring it after this point (enforced in player.gd spawn_slash).
+			PlayerStats.sword_damage_failure = 0.0
+
+		"upgrade_cy_eyeaug":
+			PlayerStats.eye_augmentation_active = true
+			# Bake the +25% combo bonus into combo damage values.
+			PlayerStats.combo_e_damage *= 1.25
+			PlayerStats.combo_r_damage *= 1.25
+			PlayerStats.combo_q_damage *= 1.25
+			# StyleMeter.award_long_distance() reads eye_augmentation_active for the ×5.
+
+		"upgrade_cy_siphon":
+			PlayerStats.data_siphon_active = true
+			# player.gd connects StyleMeter.combo_kill in _ready() and heals on it.
+
+		"upgrade_cy_legs":
+			PlayerStats.max_health -= 50.0
+			PlayerStats.current_health = minf(PlayerStats.current_health, PlayerStats.max_health)
+			PlayerStats.move_speed *= 1.35
+			PlayerStats.dash_speed *= 1.25
+
+		"upgrade_cy_mental":
+			PlayerStats.mental_fortification_active = true
+			PlayerStats.rank_damage_mult_bonus *= 1.25
+			# StyleMeter.get_damage_multiplier() multiplies by rank_damage_mult_bonus.
+
+		"upgrade_cy_cyberplate":
+			PlayerStats.max_health += 50.0
+			PlayerStats.current_health = minf(PlayerStats.current_health + 50.0, PlayerStats.max_health)
+			PlayerStats.move_speed *= 1.10
+
+		# ── Pool 3 Rares ──────────────────────────────────────────────────────
+
+		"upgrade_cy_flatline":
+			PlayerStats.has_flatline = true
+			# Force HP to 1, clamp current health
+			PlayerStats.current_health = 1.0
+			PlayerStats.flatline_global_damage_multiplier = 3.0
+			# Combo damage should be ×4 total. Base ×3 comes from flatline_global_damage_multiplier.
+			# So combos need an extra ×(4/3) on top. We bake it into the combo values directly
+			# to avoid a separate multiplier path — cleanest with the existing spawn architecture.
+			PlayerStats.combo_e_damage *= (4.0 / 3.0)
+			PlayerStats.combo_r_damage *= (4.0 / 3.0)
+			PlayerStats.combo_q_damage *= (4.0 / 3.0)
+			# StyleMeter._award_bonus() doubles all bonus points when has_flatline is true.
+
+		"upgrade_cy_vr":
+			PlayerStats.has_virtual_reality = true
+			# StyleMeter._drop_ranks() and _set_score() enforce the 500 floor.
+
+		"upgrade_cy_locked":
+			PlayerStats.has_locked_in = true
+			PlayerStats.locked_in_gain_multiplier = 0.20
+			PlayerStats.locked_in_threshold_scale = 1.50
+			# StyleMeter: decay disabled, penalties disabled, _add_score multiplies by 0.20,
+			# _calculate_rank uses _get_threshold() which scales by 1.50.
 
 	if _upgrade_lookup.has(id):
 		PlayerStats.collected_upgrades.append(_upgrade_lookup[id])
