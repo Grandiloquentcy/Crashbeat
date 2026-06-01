@@ -31,8 +31,10 @@ func _ready():
 	await get_tree().process_frame
 	await get_tree().process_frame
 	
+	# load in save data as needed
 	var data = SaveManager.load_save()
 	if data.is_empty():
+		PlayerStats.reset() # fresh run, meaning we should clear leftover upgrades if they exist
 		await _dungeon_gen.generate()
 	else:
 		_dungeon_gen.set_level(data["level"])
