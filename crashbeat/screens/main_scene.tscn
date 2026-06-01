@@ -30,7 +30,7 @@
 [ext_resource type="Script" uid="uid://b26j3q574pejd" path="res://objects/dungeon_generator.gd" id="31_dgen"]
 [ext_resource type="PackedScene" uid="uid://bgf0qdr14skx3" path="res://objects/enemies/ra.tscn" id="31_g3us1"]
 [ext_resource type="PackedScene" uid="uid://bqrd86wm773en" path="res://objects/enemies/tomb.tscn" id="31_hcoxo"]
-[ext_resource type="PackedScene" uid="uid://b70v2ps81u1a5" path="res://objects/upgrade_item2.tscn" id="32_g3us1"]
+[ext_resource type="PackedScene" path="res://objects/upgrade_item2.tscn" id="32_g3us1"]
 [ext_resource type="PackedScene" path="res://ui/loading_screen.tscn" id="32_lscr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wajwy"]

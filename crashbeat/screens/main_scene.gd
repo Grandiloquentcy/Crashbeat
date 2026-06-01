@@ -25,7 +25,7 @@ func _ready():
 	Signals.Boss_Defeated.connect(_on_boss_defeated)
 	add_to_group("main_scene")
 	AudioConductor.play_music(preload("res://music/Ancient Tomb - Block Tales OST.mp3"), 110.0) # load main game music
-	AudioConductor.set_boss_music(preload("res://music/Boss Music 1.mp3"), 140.0) # preload first boss music for later
+	AudioConductor.set_boss_music(preload("res://music/Boss Music 2.ogg"), 130.0) # preload first boss music for later
 	#await get_tree().create_timer(60.0/230.0-60.0/900.0).timeout
 	AudioConductor.metronome_enabled = true
 	await get_tree().process_frame
