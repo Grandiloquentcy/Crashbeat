@@ -13,7 +13,7 @@ const RANK_NAMES: Array[String] = [
 	"craSSShbeat",
 ]
 
-# Score thresholds to ENTER each rank (index matches Rank enum)
+# Base score thresholds — Locked In scales these at runtime via _get_threshold()
 const RANK_THRESHOLDS: Array[float] = [
 	0.0,     # Dull
 	250.0,   # Casual
@@ -24,7 +24,8 @@ const RANK_THRESHOLDS: Array[float] = [
 	6000.0,  # craSSShbeat
 ]
 
-# Damage multiplier per rank
+# Base damage multipliers per rank — Mental Fortification scales these at runtime
+# via get_damage_multiplier(); the const array is never mutated.
 const RANK_DAMAGE_MULT: Array[float] = [
 	1.0,   # Dull
 	1.10,  # Casual
@@ -41,7 +42,7 @@ const SCORE_OFF_BEAT_HIT: float = 0.0
 const SCORE_COMBO_FINISH: float = 750.0
 const SCORE_COMBO_STEP: float = 100.0
 
-# --- BONUS POINT VALUES (tune these freely) ---
+# --- Bonus point values ---
 const BONUS_KILL: float = 100.0
 const BONUS_OVERKILL: float = 350.0
 const BONUS_LONG_DISTANCE: float = 300.0
@@ -54,7 +55,7 @@ const BONUS_MULTIKILL_3: float = 500.0
 const BONUS_MULTIKILL_4: float = 1000.0
 const BONUS_MULTIKILL_5_PLUS: float = 1750.0
 
-# --- BONUS TUNING THRESHOLDS ---
+# --- Bonus tuning thresholds ---
 const OVERKILL_EXCESS_THRESHOLD: float = 50.0
 const LONG_DISTANCE_THRESHOLD: float = 200.0
 const MULTIKILL_WINDOW: float = 1
@@ -67,7 +68,7 @@ const PENALTY_MISS_COMBO: int = 2
 const PENALTY_TAKE_DAMAGE: int = 1
 
 # --- Debug ---
-const DEBUG_PRINTS: bool = true  # set to false to silence all style debug output
+const DEBUG_PRINTS: bool = true
 
 # --- State ---
 var score: float = 0.0
@@ -81,12 +82,15 @@ signal style_changed(score: float, rank: int, rank_name: String)
 signal rank_increased(new_rank: int, rank_name: String)
 signal rank_decreased(new_rank: int, rank_name: String)
 signal bonus_triggered(bonus_name: String, points: float)
+# Emitted when an enemy is killed while the player is in combo mode.
+# player.gd connects this for Data Siphon healing.
+signal combo_kill()
 
 
 func _ready() -> void:
 	Signals.Enemy_Killed.connect(_on_enemy_killed)
 	Signals.Player_Dodged.connect(_on_player_dodged)
-	_dprint("StyleMeter ready. Listening for Enemy_Killed and Player_Dodged.")
+	_dprint("StyleMeter ready.")
 
 
 func _process(delta: float) -> void:
@@ -94,12 +98,23 @@ func _process(delta: float) -> void:
 		_multikill_timer -= delta
 		if _multikill_timer <= 0.0:
 			_resolve_multikill()
-	
+
 	if _grace_timer > 0.0:
 		_grace_timer -= delta
 		return
+
+	# Locked In: no decay at all
+	if PlayerStats.has_locked_in:
+		return
+
 	if score > 0.0:
 		_set_score(score - DECAY_PER_SECOND * delta)
+
+
+# --- Runtime threshold helper ---
+# Returns the effective threshold for rank i, scaled by Locked In if active.
+func _get_threshold(rank_index: int) -> float:
+	return RANK_THRESHOLDS[rank_index] * PlayerStats.locked_in_threshold_scale
 
 
 # --- Public API: small per-hit gains ---
@@ -126,10 +141,14 @@ func award_overkill() -> void:
 	_award_bonus("OVERKILL", BONUS_OVERKILL)
 
 func award_long_distance() -> void:
-	_award_bonus("LONG DISTANCE", BONUS_LONG_DISTANCE)
+	# Eye Augmentation: long distance bonus ×5
+	var mult: float = 5.0 if PlayerStats.eye_augmentation_active else 1.0
+	_award_bonus("LONG DISTANCE", BONUS_LONG_DISTANCE * mult)
 
 func award_dodge() -> void:
-	_award_bonus("DODGE", BONUS_DODGE)
+	# Ghost Protocol: dodge bonus ×2
+	var mult: float = 2.0 if PlayerStats.ghost_protocol_active else 1.0
+	_award_bonus("DODGE", BONUS_DODGE * mult)
 
 func award_truck() -> void:
 	_award_bonus("TRUCK", BONUS_TRUCK)
@@ -144,14 +163,21 @@ func award_ultimate() -> void:
 # --- Penalties ---
 
 func on_attack_missed() -> void:
+	# Locked In: no style loss
+	if PlayerStats.has_locked_in:
+		return
 	_dprint("[STYLE] PENALTY: Attack missed — dropping %d rank(s)" % PENALTY_MISS_ATTACK)
 	_drop_ranks(PENALTY_MISS_ATTACK)
 
 func on_combo_broken() -> void:
+	if PlayerStats.has_locked_in:
+		return
 	_dprint("[STYLE] PENALTY: Combo broken — dropping %d rank(s)" % PENALTY_MISS_COMBO)
 	_drop_ranks(PENALTY_MISS_COMBO)
 
 func on_player_damaged() -> void:
+	if PlayerStats.has_locked_in:
+		return
 	_dprint("[STYLE] PENALTY: Player damaged — dropping %d rank(s)" % PENALTY_TAKE_DAMAGE)
 	_drop_ranks(PENALTY_TAKE_DAMAGE)
 
@@ -159,7 +185,11 @@ func on_player_damaged() -> void:
 # --- Helpers ---
 
 func get_damage_multiplier() -> float:
-	return RANK_DAMAGE_MULT[current_rank]
+	# Mental Fortification scales every rank's damage multiplier by rank_damage_mult_bonus.
+	# style_bonus_multiplier (Musical Prowess) is applied on top of that.
+	return RANK_DAMAGE_MULT[current_rank] \
+		* PlayerStats.rank_damage_mult_bonus \
+		* PlayerStats.style_bonus_multiplier
 
 func get_rank_name() -> String:
 	return RANK_NAMES[current_rank]
@@ -177,22 +207,26 @@ func _on_enemy_killed(enemy: Node, damage_overkill: float, attacker_position: Ve
 	var enemy_name: String = "<freed>"
 	if is_instance_valid(enemy):
 		enemy_name = enemy.name
-	_dprint("[STYLE] Enemy_Killed received: enemy=%s overkill=%.1f source=%s" % [enemy_name, damage_overkill, kill_source])
-	
+	_dprint("[STYLE] Enemy_Killed: enemy=%s overkill=%.1f source=%s" % [enemy_name, damage_overkill, kill_source])
+
 	award_kill()
-	
+
 	if damage_overkill >= OVERKILL_EXCESS_THRESHOLD:
 		award_overkill()
-	
+
 	if enemy != null and enemy is Node2D:
 		var dist: float = (enemy as Node2D).global_position.distance_to(attacker_position)
 		_dprint("[STYLE] Kill distance: %.1f px (threshold %.1f)" % [dist, LONG_DISTANCE_THRESHOLD])
 		if dist >= LONG_DISTANCE_THRESHOLD:
 			award_long_distance()
-	
+
 	if kill_source == "chariot_bash":
 		award_truck()
-	
+
+	# Data Siphon: notify player to heal when killing in combo mode
+	if PlayerStats.combo_mode:
+		combo_kill.emit()
+
 	_multikill_count += 1
 	_multikill_timer = MULTIKILL_WINDOW
 	_dprint("[STYLE] Multi-kill chain: %d (timer reset)" % _multikill_count)
@@ -219,6 +253,9 @@ func _resolve_multikill() -> void:
 # --- Internal ---
 
 func _award_bonus(bonus_name: String, points: float) -> void:
+	# Flatline: all style bonuses ×2
+	if PlayerStats.has_flatline:
+		points *= 2.0
 	_dprint("[STYLE] BONUS: %s (+%.0f)" % [bonus_name, points])
 	_add_score(points)
 	bonus_triggered.emit(bonus_name, points)
@@ -226,6 +263,8 @@ func _award_bonus(bonus_name: String, points: float) -> void:
 func _add_score(amount: float) -> void:
 	if amount <= 0.0:
 		return
+	# Locked In: gains are only 20% as effective
+	amount *= PlayerStats.locked_in_gain_multiplier
 	_grace_timer = DECAY_GRACE_PERIOD
 	_set_score(score + amount)
 
@@ -233,12 +272,23 @@ func _drop_ranks(rank_count: int) -> void:
 	if rank_count <= 0:
 		return
 	var target_rank: int = max(current_rank - rank_count, Rank.DULL)
-	_set_score(RANK_THRESHOLDS[target_rank])
+	var target_score: float = _get_threshold(target_rank)
+
+	# Virtual Reality: score cannot drop below 500
+	if PlayerStats.has_virtual_reality:
+		target_score = maxf(target_score, PlayerStats.virtual_reality_score_floor)
+
+	_set_score(target_score)
 
 func _set_score(new_score: float) -> void:
-	var max_score: float = RANK_THRESHOLDS[Rank.CRASSHBEAT] + 500.0
-	score = clampf(new_score, 0.0, max_score)
-	
+	# Virtual Reality floor applied during any score change, not just penalties
+	var floor_score: float = 0.0
+	if PlayerStats.has_virtual_reality:
+		floor_score = PlayerStats.virtual_reality_score_floor
+
+	var max_score: float = _get_threshold(Rank.CRASSHBEAT) + 500.0
+	score = clampf(new_score, floor_score, max_score)
+
 	var new_rank: int = _calculate_rank(score)
 	if new_rank != current_rank:
 		var old_rank: int = current_rank
@@ -249,13 +299,14 @@ func _set_score(new_score: float) -> void:
 		else:
 			_dprint("[STYLE] RANK DOWN: %s -> %s" % [RANK_NAMES[old_rank], RANK_NAMES[new_rank]])
 			rank_decreased.emit(new_rank, RANK_NAMES[new_rank])
-	
+
 	style_changed.emit(score, current_rank, RANK_NAMES[current_rank])
 
 func _calculate_rank(s: float) -> int:
+	# Uses scaled thresholds so Locked In's ×1.5 is respected during rank calculation
 	var r: int = Rank.DULL
 	for i in range(RANK_THRESHOLDS.size()):
-		if s >= RANK_THRESHOLDS[i]:
+		if s >= _get_threshold(i):
 			r = i
 		else:
 			break

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ckv0frndwlb80"]
+
+[ext_resource type="Script" uid="uid://xnfm48wbgjk7" path="res://objects/upgrade_item3.gd" id="1_rbxks"]
+[ext_resource type="Texture2D" uid="uid://doaleju57af1c" path="res://art/12.png" id="2_vee41"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ug0y8"]
+radius = 91.00549
+
+[node name="UpgradeItem" type="Area2D" unique_id=1736094596]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_rbxks")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=363447406]
+position = Vector2(1.9073486e-06, 1.9073486e-06)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_vee41")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2063047611]
+shape = SubResource("CircleShape2D_ug0y8")
+
+[node name="InteractLabel" type="Label" parent="." unique_id=1836870236]
+offset_right = 40.0
+offset_bottom = 23.0

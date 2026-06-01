@@ -36,11 +36,10 @@ var dash_timer: float = 0.0
 var dash_cooldown_timer: float = 0.0
 var dash_direction: Vector2 = Vector2.ZERO
 
-# ── Apophis venom tracking ────────────────────────────────────────────────────
-# Maps enemy Node -> stack count. Cleared on off-beat miss.
+# Apophis venom stacks: enemy Node -> stack count
 var _apophis_stacks: Dictionary = {}
 
-@onready var weapon_slash  = preload("res://objects/weapon_slash.tscn")
+@onready var weapon_slash    = preload("res://objects/weapon_slash.tscn")
 @onready var boomerang_scene = preload("res://objects/boomerang.tscn")
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var ghost_sprite: Sprite2D   = %GhostSprite
@@ -52,6 +51,9 @@ func _ready():
 	Signals.Attack_Failure.connect(attack_failure)
 	Signals.Combo_Initiated.connect(on_combo_init)
 	$HitBox.area_entered.connect(_on_hitbox_area_entered)
+
+	# Data Siphon: heal when StyleMeter reports a kill during combo mode
+	StyleMeter.combo_kill.connect(_on_combo_kill)
 
 	max_health = PlayerStats.max_health
 	current_health = PlayerStats.current_health
@@ -130,8 +132,7 @@ func _update_animation() -> void:
 func _check_chariot_collisions() -> void:
 	var space = get_world_2d().direct_space_state
 	var query = PhysicsShapeQueryParameters2D.new()
-	var shape  = $CollisionShape2D.shape
-	query.shape          = shape
+	query.shape          = $CollisionShape2D.shape
 	query.transform      = $CollisionShape2D.global_transform
 	query.collision_mask = 2
 	query.exclude        = [self]
@@ -142,9 +143,8 @@ func _check_chariot_collisions() -> void:
 			_attempt_bash(body)
 
 func _attempt_bash(enemy: Node2D):
-	if not bashed_enemies.has(enemy):
-		if is_invincible:
-			_do_chariot_bash(enemy)
+	if not bashed_enemies.has(enemy) and is_invincible:
+		_do_chariot_bash(enemy)
 
 func _do_chariot_bash(enemy: Node2D) -> void:
 	bashed_enemies.append(enemy)
@@ -189,7 +189,7 @@ func _stop_invincibility() -> void:
 	is_invincible = false
 	sprite.modulate = Color(1.0, 1.0, 1.0)
 
-# ── Burn helper (shared by Burning Blade and Eye of Ra) ───────────────────────
+# ── Burn helper ───────────────────────────────────────────────────────────────
 
 func _try_apply_burn(enemy: Node2D) -> void:
 	if enemy.has_method("apply_burn"):
@@ -200,9 +200,7 @@ func _try_apply_burn(enemy: Node2D) -> void:
 func _apophis_add_stack(enemy: Node2D) -> void:
 	if not is_instance_valid(enemy):
 		return
-	if not _apophis_stacks.has(enemy):
-		_apophis_stacks[enemy] = 0
-	_apophis_stacks[enemy] += 1
+	_apophis_stacks[enemy] = _apophis_stacks.get(enemy, 0) + 1
 	if _apophis_stacks[enemy] >= PlayerStats.apophis_stacks_required:
 		_apophis_burst(enemy)
 
@@ -213,6 +211,18 @@ func _apophis_burst(enemy: Node2D) -> void:
 
 func _apophis_reset_all_stacks() -> void:
 	_apophis_stacks.clear()
+
+# ── Data Siphon ───────────────────────────────────────────────────────────────
+
+func _on_combo_kill() -> void:
+	if PlayerStats.data_siphon_active:
+		heal(PlayerStats.data_siphon_heal_amount)
+
+# ── Damage multiplier helper ──────────────────────────────────────────────────
+# Returns the full multiplier to apply to any outgoing damage value.
+# Flatline's global ×3 is applied here so it covers every attack type.
+func _get_global_damage_mult() -> float:
+	return StyleMeter.get_damage_multiplier() * PlayerStats.flatline_global_damage_multiplier
 
 # ── Attack success ────────────────────────────────────────────────────────────
 
@@ -226,11 +236,9 @@ func attack_success(attack_key: String):
 			if not can_attack: return
 			if sword_cooldown > PlayerStats.sword_cooldown:
 				sword_cooldown -= 0.5
-			# Eye of Ra: boost on-beat sword damage and maybe burn
 			var sword_dmg = PlayerStats.sword_damage_success
 			if PlayerStats.eye_of_ra_active:
 				sword_dmg *= (1.0 + PlayerStats.eye_of_ra_damage_bonus)
-			# Jackal's Edge: further multiply on-beat damage
 			if PlayerStats.jackals_edge_active:
 				sword_dmg *= PlayerStats.jackals_edge_multiplier
 			spawn_slash(sword_dmg, true)
@@ -241,7 +249,6 @@ func attack_success(attack_key: String):
 			if not can_attack: return
 			if spear_cooldown > PlayerStats.spear_cooldown:
 				spear_cooldown -= 0.5
-			# Jackal's Edge applies to spear too (on-beat)
 			var spear_dmg = PlayerStats.spear_damage_success
 			if PlayerStats.jackals_edge_active:
 				spear_dmg *= PlayerStats.jackals_edge_multiplier
@@ -255,7 +262,6 @@ func attack_failure(attack_key: String):
 	if PlayerStats.has_queens_gambit:
 		_apply_queens_penalty()
 
-	# Apophis: any off-beat miss wipes all stacks
 	if PlayerStats.has_curse_of_apophis:
 		if attack_key == "left_click" or attack_key == "right_click":
 			_apophis_reset_all_stacks()
@@ -271,7 +277,13 @@ func attack_failure(attack_key: String):
 		else:
 			if not can_attack: return
 			sword_cooldown = min(sword_cooldown + 0.5, PlayerStats.sword_cooldown_max)
-			# The Hunger does not apply to off-beat sword (only to failure hits as configured)
+			# Black Ice Blade: off-beat sword deals zero damage — skip spawning entirely
+			if PlayerStats.black_ice_blade_active:
+				can_attack = false
+				await get_tree().create_timer(AudioConductor.beat_interval * 0.5).timeout
+				Signals.Reset_Already_Pressed.emit()
+				can_attack = true
+				return
 			var sword_fail_dmg = PlayerStats.sword_damage_failure
 			if PlayerStats.the_hunger_active:
 				sword_fail_dmg *= PlayerStats.hunger_offbeat_multiplier
@@ -334,23 +346,15 @@ func _on_combo_timeout():
 
 # ── Spawn helpers ─────────────────────────────────────────────────────────────
 
-# Called by weapon_slash after a hit lands, so we can apply per-hit effects.
-# weapon_slash.gd should call: attacker.on_hit_landed(enemy, on_beat) if attacker has method.
+# Called by weapon_slash after a hit lands on an enemy.
 func on_hit_landed(enemy: Node2D, on_beat: bool) -> void:
-	# Burning Blade — always on any hit
 	if PlayerStats.has_burning_blade:
 		_try_apply_burn(enemy)
-
-	# Eye of Ra — burn chance on on-beat hits only
 	if PlayerStats.eye_of_ra_active and on_beat:
 		if randf() <= PlayerStats.eye_of_ra_burn_chance:
 			_try_apply_burn(enemy)
-
-	# Curse of Apophis — stack venom on on-beat hits only
 	if PlayerStats.has_curse_of_apophis and on_beat:
 		_apophis_add_stack(enemy)
-
-	# Queen's Gambit heal on any hit
 	if PlayerStats.has_queens_gambit:
 		heal(PlayerStats.queens_gambit_heal_amount)
 
@@ -359,9 +363,9 @@ func spawn_slash(damage: float, on_beat: bool):
 	can_attack = false
 	var slash = weapon_slash.instantiate()
 	slash.slash_type = "short"
-	slash.damage = damage * StyleMeter.get_damage_multiplier()
+	slash.damage = damage * _get_global_damage_mult()
 	slash.on_beat = on_beat
-	slash.scale *= PlayerStats.sword_size_scale   # Obsidian Khopesh size
+	slash.scale *= PlayerStats.sword_size_scale
 	add_child(slash)
 	slash.position = Vector2(0, 0)
 	await get_tree().create_timer(AudioConductor.beat_interval * 0.5).timeout
@@ -373,7 +377,7 @@ func spawn_spear(damage: float, on_beat: bool):
 	can_attack = false
 	var spear = weapon_slash.instantiate()
 	spear.slash_type = "long"
-	spear.damage = damage * StyleMeter.get_damage_multiplier()
+	spear.damage = damage * _get_global_damage_mult()
 	spear.on_beat = on_beat
 	add_child(spear)
 	spear.position = Vector2(0, 0)
@@ -384,14 +388,14 @@ func spawn_spear(damage: float, on_beat: bool):
 func spawn_e_combo(damage: float):
 	var e_combo = weapon_slash.instantiate()
 	e_combo.slash_type = "e_combo"
-	e_combo.damage = damage * StyleMeter.get_damage_multiplier()
+	e_combo.damage = damage * _get_global_damage_mult()
 	e_combo.on_beat = true
 	add_child(e_combo)
 	e_combo.position = Vector2(0, 0)
 
 func spawn_r_combo(damage: float):
 	var boomerang = boomerang_scene.instantiate()
-	boomerang.damage = damage * StyleMeter.get_damage_multiplier()
+	boomerang.damage = damage * _get_global_damage_mult()
 	boomerang.on_beat = true
 	get_parent().add_child(boomerang)
 	boomerang.global_position = global_position
@@ -399,7 +403,7 @@ func spawn_r_combo(damage: float):
 func spawn_q_combo(damage: float):
 	var q_combo = weapon_slash.instantiate()
 	q_combo.slash_type = "big_upslash"
-	q_combo.damage = damage * StyleMeter.get_damage_multiplier()
+	q_combo.damage = damage * _get_global_damage_mult()
 	q_combo.on_beat = true
 	add_child(q_combo)
 	q_combo.position = Vector2(0, 0)
@@ -478,12 +482,11 @@ func _reset_combo_state(is_ultimate: bool = false):
 	Signals.Combo_Ended.emit()
 
 func combo_attack(combo_key: String):
-	var damage: float = PlayerStats.combo_e_damage if combo_on_beat else PlayerStats.combo_e_damage * 0.3
 	if combo_key == "e":   spawn_e_combo(PlayerStats.combo_e_damage)
 	elif combo_key == "r": spawn_r_combo(PlayerStats.combo_r_damage)
 	elif combo_key == "q": spawn_q_combo(PlayerStats.combo_q_damage)
 
-# ── Take damage / death (Osiris Reborn hook lives here) ───────────────────────
+# ── Take damage / death ───────────────────────────────────────────────────────
 
 func take_damage(amount: float) -> void:
 	if is_dead: return
@@ -491,7 +494,6 @@ func take_damage(amount: float) -> void:
 		Signals.Player_Dodged.emit()
 		return
 
-	# Flat damage reduction (Scarab Shell + Mummy's Wraps stack additively)
 	amount = maxf(amount - PlayerStats.flat_damage_reduction, 0.0)
 
 	current_health -= amount
@@ -501,13 +503,11 @@ func take_damage(amount: float) -> void:
 	StyleMeter.on_player_damaged()
 
 	if current_health <= 0:
-		# Osiris Reborn — intercept death once
 		if PlayerStats.has_osiris_reborn and PlayerStats.osiris_revive_available:
 			PlayerStats.osiris_revive_available = false
 			current_health = PlayerStats.max_health * PlayerStats.osiris_revive_hp_percent
 			PlayerStats.current_health = current_health
 			Signals.Player_Damaged.emit(current_health, max_health)
-			# Brief invincibility so the player isn't immediately killed again
 			extra_invincibility_timer = 1.5
 			_start_invincibility()
 			return
