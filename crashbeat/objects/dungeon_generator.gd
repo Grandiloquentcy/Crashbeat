@@ -17,70 +17,70 @@ const PATH_PRIMARY_WEIGHT: int = 8
 const PATH_SECONDARY_WEIGHT: int = 1
 const PATH_NOISE_CHANCE: float = 0.08
 
-const ROOM_SCENES_LVL1 = {
-	"start": preload("res://lvl1_scenes/lvl_1_start_room.tscn"),
-	"boss": preload("res://lvl1_scenes/lvl_1_pt_1_boss_room.tscn"),
-	"a": preload("res://lvl1_scenes/lvl_1_pt_1_room_a.tscn"),
-	"b": preload("res://lvl1_scenes/lvl_1_pt_1_room_b.tscn"),
-	"c": preload("res://lvl1_scenes/lvl_1_pt_1_room_c.tscn"),
-	"d": preload("res://lvl1_scenes/lvl_1_pt_1_room_d.tscn"),
-	"e": preload("res://lvl1_scenes/lvl_1_pt_1_room_e.tscn"),
-	"f": preload("res://lvl1_scenes/lvl_1_pt_1_room_f.tscn"),
-	"g": preload("res://lvl1_scenes/lvl_1_pt_1_room_g.tscn"),
-	"h": preload("res://lvl1_scenes/lvl_1_pt_1_room_h.tscn"),
-	"i": preload("res://lvl1_scenes/lvl_1_pt_1_room_i.tscn"),
-	"j": preload("res://lvl1_scenes/lvl_1_pt_1_room_j.tscn"),
-	"k": preload("res://lvl1_scenes/lvl_1_pt_1_room_k.tscn"),
-	"l": preload("res://lvl1_scenes/lvl_1_pt_1_room_l.tscn"),
-	"m": preload("res://lvl1_scenes/lvl_1_pt_1_room_m.tscn"),
-	"n": preload("res://lvl1_scenes/lvl_1_pt_1_room_n.tscn"),
-	"empty": preload("res://lvl1_scenes/lvl_1_pt_1_room_empty.tscn"),
-	"mountain_wall": preload("res://lvl1_scenes/lvl_1_mountain_wall.tscn"),
+const ROOM_PATHS_LVL1 = {
+	"start": "res://lvl1_scenes/lvl_1_start_room.tscn",
+	"boss": "res://lvl1_scenes/lvl_1_pt_1_boss_room.tscn",
+	"a": "res://lvl1_scenes/lvl_1_pt_1_room_a.tscn",
+	"b": "res://lvl1_scenes/lvl_1_pt_1_room_b.tscn",
+	"c": "res://lvl1_scenes/lvl_1_pt_1_room_c.tscn",
+	"d": "res://lvl1_scenes/lvl_1_pt_1_room_d.tscn",
+	"e": "res://lvl1_scenes/lvl_1_pt_1_room_e.tscn",
+	"f": "res://lvl1_scenes/lvl_1_pt_1_room_f.tscn",
+	"g": "res://lvl1_scenes/lvl_1_pt_1_room_g.tscn",
+	"h": "res://lvl1_scenes/lvl_1_pt_1_room_h.tscn",
+	"i": "res://lvl1_scenes/lvl_1_pt_1_room_i.tscn",
+	"j": "res://lvl1_scenes/lvl_1_pt_1_room_j.tscn",
+	"k": "res://lvl1_scenes/lvl_1_pt_1_room_k.tscn",
+	"l": "res://lvl1_scenes/lvl_1_pt_1_room_l.tscn",
+	"m": "res://lvl1_scenes/lvl_1_pt_1_room_m.tscn",
+	"n": "res://lvl1_scenes/lvl_1_pt_1_room_n.tscn",
+	"empty": "res://lvl1_scenes/lvl_1_pt_1_room_empty.tscn",
+	"mountain_wall": "res://lvl1_scenes/lvl_1_mountain_wall.tscn",
 }
 
-const ROOM_SCENES_LVL2 = {
-	"start": preload("res://lvl2_scenes/lvl_2_start_room.tscn"),
-	"boss":  preload("res://lvl2_scenes/lvl_2_pt_1_boss_room.tscn"),
-	"a": preload("res://lvl2_scenes/lvl_2_pt_1_room_a.tscn"),
-	"b": preload("res://lvl2_scenes/lvl_2_pt_1_room_b.tscn"),
-	"c": preload("res://lvl2_scenes/lvl_2_pt_1_room_c.tscn"),
-	"d": preload("res://lvl2_scenes/lvl_2_pt_1_room_d.tscn"),
-	"e": preload("res://lvl2_scenes/lvl_2_pt_1_room_e.tscn"),
-	"f": preload("res://lvl2_scenes/lvl_2_pt_1_room_f.tscn"),
-	"g": preload("res://lvl2_scenes/lvl_2_pt_1_room_g.tscn"),
-	"h": preload("res://lvl2_scenes/lvl_2_pt_1_room_h.tscn"),
-	"i": preload("res://lvl2_scenes/lvl_2_pt_1_room_i.tscn"),
-	"j": preload("res://lvl2_scenes/lvl_2_pt_1_room_j.tscn"),
-	"k": preload("res://lvl2_scenes/lvl_2_pt_1_room_k.tscn"),
-	"l": preload("res://lvl2_scenes/lvl_2_pt_1_room_l.tscn"),
-	"m": preload("res://lvl2_scenes/lvl_2_pt_1_room_m.tscn"),
-	"n": preload("res://lvl2_scenes/lvl_2_pt_1_room_n.tscn"),
-	"oasis":         preload("res://lvl2_scenes/lvl_2_unique_oasis.tscn"),
-	"great_pyramid": preload("res://lvl2_scenes/lvl_2_unique_great_pyramid.tscn"),
-	"desert_town":   preload("res://lvl2_scenes/lvl_2_unique_desert_town.tscn"),
-	"ruined_statue": preload("res://lvl2_scenes/lvl_2_unique_ruined_statue.tscn"),
-	"scorpion_den":  preload("res://lvl2_scenes/lvl_2_unique_scorpion_den.tscn"),
-	"empty": preload("res://lvl2_scenes/lvl_2_pt_1_room_empty.tscn"),
+const ROOM_PATHS_LVL2 = {
+	"start": "res://lvl2_scenes/lvl_2_start_room.tscn",
+	"boss":  "res://lvl2_scenes/lvl_2_pt_1_boss_room.tscn",
+	"a": "res://lvl2_scenes/lvl_2_pt_1_room_a.tscn",
+	"b": "res://lvl2_scenes/lvl_2_pt_1_room_b.tscn",
+	"c": "res://lvl2_scenes/lvl_2_pt_1_room_c.tscn",
+	"d": "res://lvl2_scenes/lvl_2_pt_1_room_d.tscn",
+	"e": "res://lvl2_scenes/lvl_2_pt_1_room_e.tscn",
+	"f": "res://lvl2_scenes/lvl_2_pt_1_room_f.tscn",
+	"g": "res://lvl2_scenes/lvl_2_pt_1_room_g.tscn",
+	"h": "res://lvl2_scenes/lvl_2_pt_1_room_h.tscn",
+	"i": "res://lvl2_scenes/lvl_2_pt_1_room_i.tscn",
+	"j": "res://lvl2_scenes/lvl_2_pt_1_room_j.tscn",
+	"k": "res://lvl2_scenes/lvl_2_pt_1_room_k.tscn",
+	"l": "res://lvl2_scenes/lvl_2_pt_1_room_l.tscn",
+	"m": "res://lvl2_scenes/lvl_2_pt_1_room_m.tscn",
+	"n": "res://lvl2_scenes/lvl_2_pt_1_room_n.tscn",
+	"oasis":         "res://lvl2_scenes/lvl_2_unique_oasis.tscn",
+	"great_pyramid": "res://lvl2_scenes/lvl_2_unique_great_pyramid.tscn",
+	"desert_town":   "res://lvl2_scenes/lvl_2_unique_desert_town.tscn",
+	"ruined_statue": "res://lvl2_scenes/lvl_2_unique_ruined_statue.tscn",
+	"scorpion_den":  "res://lvl2_scenes/lvl_2_unique_scorpion_den.tscn",
+	"empty": "res://lvl2_scenes/lvl_2_pt_1_room_empty.tscn",
 }
 
-const ROOM_SCENES_LVL3 = {
-	"start": preload("res://lvl3_scenes/lvl_3_start_room.tscn"),
-	"boss": preload("res://lvl3_scenes/lvl_3_pt_1_boss_room.tscn"),
-	"a": preload("res://lvl3_scenes/lvl_3_pt_1_room_a.tscn"),
-	"b": preload("res://lvl3_scenes/lvl_3_pt_1_room_b.tscn"),
-	"c": preload("res://lvl3_scenes/lvl_3_pt_1_room_c.tscn"),
-	"d": preload("res://lvl3_scenes/lvl_3_pt_1_room_d.tscn"),
-	"e": preload("res://lvl3_scenes/lvl_3_pt_1_room_e.tscn"),
-	"f": preload("res://lvl3_scenes/lvl_3_pt_1_room_f.tscn"),
-	"g": preload("res://lvl3_scenes/lvl_3_pt_1_room_g.tscn"),
-	"h": preload("res://lvl3_scenes/lvl_3_pt_1_room_h.tscn"),
-	"i": preload("res://lvl3_scenes/lvl_3_pt_1_room_i.tscn"),
-	"j": preload("res://lvl3_scenes/lvl_3_pt_1_room_j.tscn"),
-	"k": preload("res://lvl3_scenes/lvl_3_pt_1_room_k.tscn"),
-	"l": preload("res://lvl3_scenes/lvl_3_pt_1_room_l.tscn"),
-	"m": preload("res://lvl3_scenes/lvl_3_pt_1_room_m.tscn"),
-	"n": preload("res://lvl3_scenes/lvl_3_pt_1_room_n.tscn"),
-	"empty": preload("res://lvl3_scenes/lvl_3_pt_1_room_empty.tscn"),
+const ROOM_PATHS_LVL3 = {
+	"start": "res://lvl3_scenes/lvl_3_start_room.tscn",
+	"boss": "res://lvl3_scenes/lvl_3_pt_1_boss_room.tscn",
+	"a": "res://lvl3_scenes/lvl_3_pt_1_room_a.tscn",
+	"b": "res://lvl3_scenes/lvl_3_pt_1_room_b.tscn",
+	"c": "res://lvl3_scenes/lvl_3_pt_1_room_c.tscn",
+	"d": "res://lvl3_scenes/lvl_3_pt_1_room_d.tscn",
+	"e": "res://lvl3_scenes/lvl_3_pt_1_room_e.tscn",
+	"f": "res://lvl3_scenes/lvl_3_pt_1_room_f.tscn",
+	"g": "res://lvl3_scenes/lvl_3_pt_1_room_g.tscn",
+	"h": "res://lvl3_scenes/lvl_3_pt_1_room_h.tscn",
+	"i": "res://lvl3_scenes/lvl_3_pt_1_room_i.tscn",
+	"j": "res://lvl3_scenes/lvl_3_pt_1_room_j.tscn",
+	"k": "res://lvl3_scenes/lvl_3_pt_1_room_k.tscn",
+	"l": "res://lvl3_scenes/lvl_3_pt_1_room_l.tscn",
+	"m": "res://lvl3_scenes/lvl_3_pt_1_room_m.tscn",
+	"n": "res://lvl3_scenes/lvl_3_pt_1_room_n.tscn",
+	"empty": "res://lvl3_scenes/lvl_3_pt_1_room_empty.tscn",
 }
 
 # Maps sorted connector string -> list of room IDs with exactly those connectors
@@ -153,16 +153,29 @@ var col_limit: int = MAX_COLS
 # Effective bottom-edge row limit; set per-level in generate() (lvl 1 is one row taller).
 var row_max_limit: int = GRID_ROW_MAX
 
+# Cache of room_path -> loaded PackedScene. Rooms are loaded lazily the first time
+# they're placed, so only the current level's rooms (and only the types actually used
+# in this layout) ever load -- the other two levels are never touched.
+var _scene_cache: Dictionary = {}
+
 func set_level(n: int) -> void:
 	level = n
 
 
-func _get_room_scenes() -> Dictionary:
+func _get_room_paths() -> Dictionary:
 	if level == 2:
-		return ROOM_SCENES_LVL2
+		return ROOM_PATHS_LVL2
 	elif level == 3:
-		return ROOM_SCENES_LVL3
-	return ROOM_SCENES_LVL1
+		return ROOM_PATHS_LVL3
+	return ROOM_PATHS_LVL1
+
+
+# Lazily load (and cache) the PackedScene for a room id in the current level.
+func _get_room_scene(room_id: String) -> PackedScene:
+	var path: String = _get_room_paths()[room_id]
+	if not _scene_cache.has(path):
+		_scene_cache[path] = load(path)
+	return _scene_cache[path]
 
 
 func _unique_ids_for_level() -> Array:
@@ -188,7 +201,7 @@ func _room_fits(col: int, row: int, w: int, h: int) -> bool:
 
 
 func _place_room(room_id: String, col: int, row: int) -> Node2D:
-	var scene = _get_room_scenes()[room_id]
+	var scene = _get_room_scene(room_id)
 	var inst = scene.instantiate()
 	rooms_container.add_child(inst)
 	var sz: Vector2i = inst.room_size_cells
@@ -241,7 +254,7 @@ func _add_required(cell: Vector2i, dir: String) -> void:
 
 
 func _try_place_unique(room_id: String, col_min: int, col_max: int, row_min: int, row_max: int) -> bool:
-	var scene = _get_room_scenes()[room_id]
+	var scene = _get_room_scene(room_id)
 	var tmp = scene.instantiate()
 	var sz: Vector2i = tmp.room_size_cells
 	tmp.free()
@@ -818,8 +831,20 @@ func _upgrade_room_connectors() -> void:
 		_place_room(new_room_id, cell.x, cell.y)
 
 var current_seed: int = 0 # store rng seed used for random room generation
-# enables us to restore the same room layout when we load in a save
+var start_room_position: Vector2 = Vector2.ZERO # world position of the start room center; player always spawns here
 
+
+# Always place the player at the start room of the current level. The start room
+# is placed deterministically at (0, MAIN_ROW) for whatever level is active, and
+# its center is guaranteed walkable floor, so this is a safe spawn on both a fresh
+# run (generate) and a loaded save (generate_from_seed).
+func _move_player_to_start() -> void:
+	for p in get_tree().get_nodes_in_group("player"):
+		p.velocity = Vector2.ZERO
+		p.global_position = start_room_position
+
+
+# enables us to restore the same room layout when we load in a save
 func generate_from_seed(restore_seed: int) -> void:
 	current_seed = restore_seed
 	seed(current_seed)
@@ -876,48 +901,54 @@ func generate() -> void:
 	seed(current_seed) # all randi calls from now on will be deterministic, based on generated seed
 	await generate_internal()
 	
-func generate_internal() -> void: 
+func generate_internal() -> void:
 	Signals.Dungeon_Gen_Progress.emit(0, 7)
-	await get_tree().create_timer(0.12).timeout
+	await get_tree().process_frame
 
-	# Clear previous run
-	for child in rooms_container.get_children():
-		child.queue_free()
-	grid.clear()
-	required_connectors.clear()
-	Signals.Dungeon_Gen_Progress.emit(1, 7)
-	await get_tree().create_timer(0.12).timeout
-
-	# Phase 1: Place start room
-	var start_inst = _place_room("start", 0, MAIN_ROW)
-	Signals.Dungeon_Gen_Progress.emit(2, 7)
-	await get_tree().create_timer(0.12).timeout
-
-	# Phase 2: Place boss
-	col_limit = LVL1_COL_LIMIT
-	row_max_limit = GRID_ROW_MAX + 1
-	var boss_col = randi_range(BOSS_COL_MIN, BOSS_COL_MAX)
-	while not _room_fits(boss_col, MAIN_ROW, 2, 2) and boss_col < col_limit - 2:
-		boss_col += 1
-	_place_room("boss", boss_col, MAIN_ROW)
-	Signals.Dungeon_Gen_Progress.emit(3, 7)
-	await get_tree().create_timer(0.12).timeout
-
-	# Phase 3: Two non-intersecting paths from start to boss.
-	# Both walks are mandatory (regenerate if either fails). The second walk
-	# avoids the first's cells (the walker skips occupied grid cells), so the
-	# two paths share only the start and boss endpoints.
+	# Phases 1-3: Build the start->boss skeleton (start room, boss room, and the two
+	# mandatory non-intersecting paths between them). If either walk fails, retry the
+	# whole skeleton in-place -- no recursion and no re-seeding, so a given seed still
+	# reproduces the same final layout. Capped so a pathological seed can't hang the loader.
+	const MAX_SKELETON_ATTEMPTS := 25
 	var start_cell = Vector2i(0, MAIN_ROW)
-	var boss_w = _anchor_cell("boss", "W")
+	var boss_w: Vector2i = Vector2i.ZERO
+	var skeleton_ok := false
+	for attempt in MAX_SKELETON_ATTEMPTS:
+		# Clear any previous attempt
+		for child in rooms_container.get_children():
+			child.queue_free()
+		grid.clear()
+		required_connectors.clear()
 
-	var walked_p1 = _drunken_walk(start_cell, boss_w, "", "E")
-	var walked_p2 = _drunken_walk(start_cell, boss_w, "", "E")
-	if not walked_p1 or not walked_p2:
-		await generate()
-		return
+		# Phase 1: Place start room
+		var start_inst = _place_room("start", 0, MAIN_ROW)
+		start_room_position = start_inst.global_position
+		# Move the player into the start room immediately so they aren't left sitting
+		# on the main-scene map while the rest of the dungeon generates.
+		_move_player_to_start()
+
+		# Phase 2: Place boss
+		col_limit = LVL1_COL_LIMIT
+		row_max_limit = GRID_ROW_MAX + 1
+		var boss_col = randi_range(BOSS_COL_MIN, BOSS_COL_MAX)
+		while not _room_fits(boss_col, MAIN_ROW, 2, 2) and boss_col < col_limit - 2:
+			boss_col += 1
+		_place_room("boss", boss_col, MAIN_ROW)
+		boss_w = _anchor_cell("boss", "W")
+
+		# Phase 3: Two non-intersecting paths from start to boss. The second walk avoids
+		# the first's cells, so the two paths share only the start/boss endpoints.
+		var walked_p1 = _drunken_walk(start_cell, boss_w, "", "E")
+		var walked_p2 = _drunken_walk(start_cell, boss_w, "", "E")
+		if walked_p1 and walked_p2:
+			skeleton_ok = true
+			break
+
+	if not skeleton_ok:
+		push_warning("Dungeon generation: skeleton failed after %d attempts; proceeding with last attempt" % MAX_SKELETON_ATTEMPTS)
 
 	Signals.Dungeon_Gen_Progress.emit(4, 7)
-	await get_tree().create_timer(0.12).timeout
+	await get_tree().process_frame
 
 	# Phase 4: Add branching paths
 	var path_cells: Array = []
@@ -934,7 +965,7 @@ func generate_internal() -> void:
 		var branch_len = randi_range(2, 5)
 		_drunken_branch(branch_start, branch_len)
 	Signals.Dungeon_Gen_Progress.emit(5, 7)
-	await get_tree().create_timer(0.12).timeout
+	await get_tree().process_frame
 
 	# Phase 4.4: Upgrade rooms whose connector requirements grew during walks/branches
 	# (places f/g/h/i at T-junctions where branches emanate from existing path cells)
@@ -952,19 +983,16 @@ func generate_internal() -> void:
 	_upgrade_room_connectors()
 	_validate_and_patch_connectivity()
 	Signals.Dungeon_Gen_Progress.emit(6, 7)
-	await get_tree().create_timer(0.12).timeout
+	await get_tree().process_frame
 
 	var bbox: Vector4i = _fill_bounding_box()
 	_add_perimeter_walls(bbox)
 
-	# Phase 6: Move player to start
-	var players = get_tree().get_nodes_in_group("player")
-	if players.size() > 0:
-		players[0].velocity = Vector2.ZERO
-		players[0].global_position = start_inst.global_position
+	# Phase 6: Move player to start (final placement after the full layout exists)
+	_move_player_to_start()
 	_spawn_room_triggers() # spawn area2ds to detect player entrance
 	Signals.Dungeon_Gen_Progress.emit(7, 7)
-	await get_tree().create_timer(0.12).timeout
+	await get_tree().process_frame
 	
 func _spawn_room_triggers() -> void: # spawn area2ds in each room after generation to detect when player enters them
 	# I generated this function with Claude Sonnet 4.6

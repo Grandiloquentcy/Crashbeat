@@ -39,9 +39,10 @@ func _ready():
 	else:
 		_dungeon_gen.set_level(data["level"])
 		await _dungeon_gen.generate_from_seed(data["seed"])
-		players = get_tree().get_nodes_in_group("player")
-		if players.size() > 0:
-			players[0].global_position = Vector2(data["pos_x"], data["pos_y"])
+		# Note: we intentionally do NOT restore the saved player position here.
+		# The generator already places the player in the start room, and the saved
+		# seed no longer reproduces the same layout, so the old coordinates can land
+		# the player on an empty filler cell. Spawning at the start room is safe.
 		# reset cutscene manager so boss cutscene plays again on reload
 		CutsceneManager.reset()
 
