@@ -67,13 +67,13 @@ All enemies are `CharacterBody2D`, in group `"enemies"`, use `NavigationAgent2D`
 - `main_scene.gd` references the CanvasLayer and anchor with `%CanvasLayer` / `%FeedbackTextAnchor`
 - New HUD elements should be added as children of `CanvasLayer`
 
-## Workflow — REQUIRED for Build Tasks
+## Workflow — REQUIRED for Big Build Tasks
 
-Any task that involves creating files, modifying scenes/scripts, or adding features **must** automatically run the `/pipeline` command. Do not write any code before doing this.
+Big build tasks **must** run the `/pipeline` command before writing any code.
 
-**What counts as a build task:** adding a feature, creating a new scene/script, modifying existing scripts, wiring up nodes, implementing anything described in Current State as "not yet implemented" or "in progress."
+**What counts as a big build task (run pipeline):** adding a feature, creating a new scene/script, multi-file work, wiring up nodes across systems, implementing anything described in Current State as "not yet implemented" or "in progress."
 
-**What does NOT need the pipeline:** answering questions, explaining code, fixing a single typo, renaming a variable.
+**What does NOT need the pipeline (just edit directly):** answering questions, explaining code, small edits, tweaks (one-line fixes, geometry adjustments, color changes, condition flips, renames), or fixing a single typo. Use judgment — if the diff is obvious and the context is fresh, edit directly and explain.
 
 The pipeline steps are:
 1. **Context** — Explore agent gathers all relevant files and constraints

@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_droom"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l3empty"]
+size = Vector2(320, 320)
+
+[node name="EmptyRoom" type="Node2D"]
+script = ExtResource("1_droom")
+room_size_cells = Vector2i(1, 1)
+
+[node name="Visual" type="ColorRect" parent="."]
+position = Vector2(-160, -160)
+size = Vector2(320, 320)
+color = Color(0.45, 0.45, 0.45, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_l3empty")

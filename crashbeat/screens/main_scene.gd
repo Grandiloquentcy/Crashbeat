@@ -61,7 +61,7 @@ func _input(event):
 		pause_menu.open_menu()
 
 func _on_boss_defeated(_boss: Node, boss_position: Vector2) -> void:
-	if _dungeon_gen.level != 1:
+	if _dungeon_gen.level >= 3:
 		return
 	# Guard against multiple portals
 	for c in get_children():
@@ -69,15 +69,15 @@ func _on_boss_defeated(_boss: Node, boss_position: Vector2) -> void:
 			return
 	var portal = PORTAL_SCENE.instantiate()
 	add_child(portal)
-	# Position portal at the middle of the boss room's right edge.
-	# Boss room is 2x2; its global_position is the visual center.
+	portal.setup(_dungeon_gen.level + 1)
+	# Position portal at the middle of the boss room.
 	var portal_pos = boss_position
 	for cell in _dungeon_gen.grid:
 		var data = _dungeon_gen.grid[cell]
 		if data["room_id"] == "boss":
 			var inst = data["instance"]
 			var sz: Vector2i = inst.room_size_cells
-			portal_pos = inst.global_position + Vector2(sz.x * 160.0, 0)
+			portal_pos = inst.global_position + Vector2((sz.x - 1) * 160.0, (sz.y - 1) * 160.0)
 			break
 	portal.global_position = portal_pos
 
@@ -91,6 +91,15 @@ func transition_to_lvl_2() -> void:
 	add_child(ls)
 	_dungeon_gen.set_level(2)
 	# Clear any lingering lvl 1 enemies
+	for n in get_tree().get_nodes_in_group("enemies"):
+		n.queue_free()
+	await get_tree().process_frame
+	await _dungeon_gen.generate()
+
+func transition_to_lvl_3() -> void:
+	var ls = LOADING_SCREEN_SCENE.instantiate()
+	add_child(ls)
+	_dungeon_gen.set_level(3)
 	for n in get_tree().get_nodes_in_group("enemies"):
 		n.queue_free()
 	await get_tree().process_frame
