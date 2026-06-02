@@ -30,6 +30,7 @@
 [ext_resource type="Script" uid="uid://b26j3q574pejd" path="res://objects/dungeon_generator.gd" id="31_dgen"]
 [ext_resource type="PackedScene" uid="uid://bgf0qdr14skx3" path="res://objects/enemies/ra.tscn" id="31_g3us1"]
 [ext_resource type="PackedScene" uid="uid://bqrd86wm773en" path="res://objects/enemies/tomb.tscn" id="31_hcoxo"]
+[ext_resource type="PackedScene" path="res://objects/upgrade_item2.tscn" id="32_g3us1"]
 [ext_resource type="PackedScene" path="res://ui/loading_screen.tscn" id="32_lscr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wajwy"]
@@ -4043,7 +4044,7 @@ script = ExtResource("1_r2qrm")
 
 [node name="DungeonRooms" type="Node2D" parent="." unique_id=1234567900]
 
-[node name="DungeonGenerator" type="Node" parent="." unique_id=1234567901]
+[node name="DungeonGenerator" type="Node" parent="." unique_id=1234567901 groups=["dungeon_generator"]]
 script = ExtResource("31_dgen")
 
 [node name="DungeonTileMap" type="Node2D" parent="." unique_id=1883033849]
@@ -4226,3 +4227,9 @@ position = Vector2(484, -771)
 
 [node name="Ra" parent="." unique_id=402354102 instance=ExtResource("31_g3us1")]
 position = Vector2(3003, -1340)
+
+[node name="UpgradeItem" parent="." unique_id=1228240215 instance=ExtResource("32_g3us1")]
+position = Vector2(180, -369)
+
+[node name="UpgradeItem3" parent="." unique_id=1635510094 instance=ExtResource("22_csi2k")]
+position = Vector2(362, -365)

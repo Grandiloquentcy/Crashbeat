@@ -28,6 +28,20 @@ var health_bar_width : float = 700.0  # match the width set in the Inspector
 const COLOR_NORMAL : Color = Color(0.85, 0.15, 0.15, 1.0)
 const COLOR_INVULN : Color = Color(0.15, 0.35, 0.85, 1.0)
 
+var _active_tween: Tween = null
+# create custom timer instead of using Godot's built in one, so cutscene is easily cancellable
+var _hold_timer: SceneTreeTimer = null
+# bool to let us cancel the cutscene
+var _cancelled: bool = false
+
+func cancel() -> void:
+	_cancelled = true
+	if is_instance_valid(_active_tween):
+		_active_tween.kill()
+	if _hold_timer != null:
+		_hold_timer.time_left = 0.0 # end timer (and therefore animation) immediately
+	queue_free()
+
 func _ready() -> void:
 	bar_top.visible = false
 	bar_bottom.visible = false
@@ -45,6 +59,7 @@ func _ready() -> void:
 	card_visible    = Vector2(get_viewport().get_visible_rect().size.x - card.size.x - 40, card.position.y)
 
 func play(display_name: String, portrait: Texture2D = null) -> void:
+	_cancelled = false
 	# set boss name on the card
 	boss_name.text = display_name
 
@@ -56,8 +71,16 @@ func play(display_name: String, portrait: Texture2D = null) -> void:
 
 	visible = true
 	await _slide_in()
-	await get_tree().create_timer(hold_duration).timeout
+	if _cancelled:
+		return
+	_hold_timer = get_tree().create_timer(hold_duration)
+	await _hold_timer.timeout
+	_hold_timer = null
+	if _cancelled:
+		return
 	await _slide_out()
+	if _cancelled: 
+		return
 
 	# hide just the cutscene elements, not the whole canvas layer
 	bar_top.visible = false
@@ -92,15 +115,19 @@ func _slide_in() -> void:
 	bar_top.visible = true
 	bar_bottom.visible = true
 	card.visible = true
-	var tween = create_tween().set_parallel(true)
-	tween.tween_property(bar_top,    "position", bar_top_visible, slide_duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
-	tween.tween_property(bar_bottom, "position", bar_bot_visible, slide_duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
-	tween.tween_property(card,       "position", card_visible,    slide_duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
-	await tween.finished
+	_active_tween = create_tween().set_parallel(true)
+	_active_tween.tween_property(bar_top,    "position", bar_top_visible, slide_duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
+	_active_tween.tween_property(bar_bottom, "position", bar_bot_visible, slide_duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
+	_active_tween.tween_property(card,       "position", card_visible,    slide_duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
+	await _active_tween.finished
+	if _cancelled:
+		return
 
 func _slide_out() -> void:
-	var tween = create_tween().set_parallel(true)
-	tween.tween_property(bar_top,    "position", bar_top_hidden, slide_duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
-	tween.tween_property(bar_bottom, "position", bar_bot_hidden, slide_duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
-	tween.tween_property(card,       "position", card_hidden,    slide_duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
-	await tween.finished
+	_active_tween = create_tween().set_parallel(true)
+	_active_tween.tween_property(bar_top,    "position", bar_top_hidden, slide_duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
+	_active_tween.tween_property(bar_bottom, "position", bar_bot_hidden, slide_duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
+	_active_tween.tween_property(card,       "position", card_hidden,    slide_duration).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
+	await _active_tween.finished
+	if _cancelled:
+		return

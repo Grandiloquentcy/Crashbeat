@@ -160,8 +160,70 @@ color = Color(0, 0, 0, 0.8117647)
 [node name="SettingsMenu" parent="CanvasLayer" unique_id=1795086199 instance=ExtResource("4_5mnfb")]
 visible = false
 
+[node name="SlotBackdrop" type="ColorRect" parent="CanvasLayer" unique_id=1957371428]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 0, 0.8117647)
+
+[node name="SlotMenu" type="VBoxContainer" parent="CanvasLayer" unique_id=61358023]
+custom_minimum_size = Vector2(400, 300)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -38.5
+offset_right = 20.0
+offset_bottom = 38.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Slot0" type="HBoxContainer" parent="CanvasLayer/SlotMenu" unique_id=784816566]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SlotMenu/Slot0" unique_id=262120511]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="CanvasLayer/SlotMenu/Slot0" unique_id=1563378317]
+layout_mode = 2
+
+[node name="DeleteButton" type="Button" parent="CanvasLayer/SlotMenu/Slot0" unique_id=414158316]
+layout_mode = 2
+
+[node name="Slot1" type="HBoxContainer" parent="CanvasLayer/SlotMenu" unique_id=144089717]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SlotMenu/Slot1" unique_id=67817006]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="CanvasLayer/SlotMenu/Slot1" unique_id=219844337]
+layout_mode = 2
+
+[node name="DeleteButton" type="Button" parent="CanvasLayer/SlotMenu/Slot1" unique_id=2073095282]
+layout_mode = 2
+
+[node name="Slot2" type="HBoxContainer" parent="CanvasLayer/SlotMenu" unique_id=1655422080]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/SlotMenu/Slot2" unique_id=1846771480]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="CanvasLayer/SlotMenu/Slot2" unique_id=66056906]
+layout_mode = 2
+
+[node name="DeleteButton" type="Button" parent="CanvasLayer/SlotMenu/Slot2" unique_id=1635847743]
+layout_mode = 2
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2135554533]
 
 [connection signal="pressed" from="CanvasLayer/ButtonContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/ButtonContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="gui_input" from="CanvasLayer/SlotBackdrop" to="." method="_on_slot_backdrop_pressed"]

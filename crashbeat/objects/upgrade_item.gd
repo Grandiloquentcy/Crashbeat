@@ -1,7 +1,8 @@
 extends Area2D
 
-var player_nearby: bool = false
+@export var pool_id: int = 1  # set this per shop node in the editor (1, 2, or 3)
 
+var player_nearby: bool = false
 @onready var label: Label = $InteractLabel
 
 func _ready() -> void:
@@ -12,7 +13,7 @@ func _ready() -> void:
 
 func _input(event) -> void:
 	if player_nearby and event.is_action_pressed("interact"):
-		UpgradeManager.show_upgrade_ui()
+		UpgradeManager.show_upgrade_ui(pool_id)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):

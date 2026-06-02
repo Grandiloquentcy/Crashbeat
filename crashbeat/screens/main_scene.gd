@@ -25,12 +25,25 @@ func _ready():
 	Signals.Boss_Defeated.connect(_on_boss_defeated)
 	add_to_group("main_scene")
 	AudioConductor.play_music(preload("res://music/Ancient Tomb - Block Tales OST.mp3"), 110.0) # load main game music
-	AudioConductor.set_boss_music(preload("res://music/Boss Music 1.mp3"), 140.0) # preload first boss music for later
+	AudioConductor.set_boss_music(preload("res://music/Boss Music 2.ogg"), 130.0) # preload first boss music for later
 	#await get_tree().create_timer(60.0/230.0-60.0/900.0).timeout
 	AudioConductor.metronome_enabled = true
 	await get_tree().process_frame
 	await get_tree().process_frame
-	await _dungeon_gen.generate()
+	
+	# load in save data as needed
+	var data = SaveManager.load_save()
+	if data.is_empty():
+		PlayerStats.reset() # fresh run, meaning we should clear leftover upgrades if they exist
+		await _dungeon_gen.generate()
+	else:
+		_dungeon_gen.set_level(data["level"])
+		await _dungeon_gen.generate_from_seed(data["seed"])
+		players = get_tree().get_nodes_in_group("player")
+		if players.size() > 0:
+			players[0].global_position = Vector2(data["pos_x"], data["pos_y"])
+		# reset cutscene manager so boss cutscene plays again on reload
+		CutsceneManager.reset()
 
 func attack_success(attack_key: String): # if user does attack on beat
 	var feedback_txt_inst = feedback_text.instantiate() # create instance of feedback text for user screen
@@ -95,6 +108,7 @@ func transition_to_lvl_2() -> void:
 		n.queue_free()
 	await get_tree().process_frame
 	await _dungeon_gen.generate()
+	SaveManager.save(_dungeon_gen)
 
 func transition_to_lvl_3() -> void:
 	var ls = LOADING_SCREEN_SCENE.instantiate()
@@ -104,3 +118,4 @@ func transition_to_lvl_3() -> void:
 		n.queue_free()
 	await get_tree().process_frame
 	await _dungeon_gen.generate()
+	SaveManager.save(_dungeon_gen)

@@ -25,6 +25,7 @@ UpgradeManager="*uid://bo16glqpbvrk4"
 PlayerStats="*uid://bia70flywqkjw"
 StyleMeter="*res://systems/style_meter.gd"
 SaveManager="*uid://cxpotk1gk5ba"
+CurrentSlot="*uid://c3ag245cxytsf"
 
 [display]
 
