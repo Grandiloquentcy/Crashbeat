@@ -24,6 +24,9 @@ func trigger_boss_cutscene(boss: Node) -> void:
 	# disable player input and physics during cutscene
 	_player.set_process_input(false)
 	_player.set_physics_process(false)
+	# disable boss during cutscene
+	boss.set_physics_process(false)
+	boss.set_process(false)
 
 	# detach camera from player so we can move it freely
 	var original_position = _camera.global_position
@@ -73,6 +76,10 @@ func trigger_boss_cutscene(boss: Node) -> void:
 	
 	_cutscene_active = false
 	
+	# re-enable boss
+	boss.set_physics_process(true)
+	boss.set_process(true)
+	
 	# start the boss fight after cutscene finishes
 	boss.start_fighting()
 	
@@ -80,6 +87,12 @@ func _is_scene_valid() -> bool:
 	return is_instance_valid(_player) and is_instance_valid(_camera) 
 	
 func _cleanup() -> void: # cleans up ui elements in case player saves and quits out during it
+	# unfreeze boss for next time if was frozen
+	var bosses = get_tree().get_nodes_in_group("enemies")
+	for b in bosses:
+		if b.has_method("start_fighting"):
+			b.set_physics_process(true)
+			b.set_process(true)
 	# remove ui elements if they were spawned
 	if is_instance_valid(ui_instance):
 		ui_instance.get_parent().remove_child(ui_instance)

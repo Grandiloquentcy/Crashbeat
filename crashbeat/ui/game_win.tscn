@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dgl4uvphgsekx"]
+
+[ext_resource type="Script" uid="uid://b1qsibpg01g7t" path="res://ui/game_win.gd" id="1_jjnhf"]
+[ext_resource type="Texture2D" uid="uid://c75c4mgiiqrjw" path="res://art/GameWin.png" id="2_jjnhf"]
+[ext_resource type="FontFile" uid="uid://bgju722aokd3v" path="res://fonts/Asimovian-Regular.ttf" id="3_14c4l"]
+
+[node name="GameWin" type="Node" unique_id=68383027]
+script = ExtResource("1_jjnhf")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=199451465]
+layer = 20
+
+[node name="GameWinImage" type="TextureRect" parent="CanvasLayer" unique_id=135406184]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_jjnhf")
+expand_mode = 3
+
+[node name="ContinueText" type="RichTextLabel" parent="CanvasLayer" unique_id=1070074239]
+visible = false
+offset_left = 408.0
+offset_top = 484.0
+offset_right = 785.0
+offset_bottom = 569.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_14c4l")
+theme_override_font_sizes/normal_font_size = 27
+bbcode_enabled = true
+text = "[center]Press any key to return to main menu...[/center]"

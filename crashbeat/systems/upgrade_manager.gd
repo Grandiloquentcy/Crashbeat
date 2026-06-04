@@ -281,4 +281,3 @@ func _apply_upgrade(id: String) -> void:
 	if _upgrade_lookup.has(id):
 		PlayerStats.collected_upgrades.append(_upgrade_lookup[id])
 	PlayerStats.stats_changed.emit()
-	print("Applied upgrade: ", id)

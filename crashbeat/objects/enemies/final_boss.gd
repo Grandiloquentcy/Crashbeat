@@ -101,6 +101,7 @@ const TRUCK_SCENE: PackedScene = preload("res://objects/enemies/truck.tscn")
 const MISSILE_TRUCK_SCENE: PackedScene = preload("res://objects/enemies/missile_truck.tscn")
 const HYBRID_SCENE: PackedScene = preload("res://objects/enemies/hybrid.tscn")
 const CURRENCY_SCENE: PackedScene = preload("res://objects/currency.tscn")
+const YOU_WIN_SCENE: PackedScene = preload("res://ui/game_win.tscn")
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var detection: Area2D = get_node_or_null("DetectionArea")
@@ -532,10 +533,14 @@ func _die() -> void:
 	if is_instance_valid(sprite):
 		var tween = create_tween()
 		tween.tween_property(sprite, "modulate:a", 0.0, 0.6)
-		tween.tween_callback(queue_free)
+		tween.tween_callback(_show_you_win)
 	else:
-		queue_free()
+		_show_you_win()
 
+func _show_you_win() -> void: # display you win screen
+	var you_win = YOU_WIN_SCENE.instantiate()
+	get_tree().root.add_child(you_win)
+	queue_free()
 
 func _spawn_currency() -> void:
 	var parent = get_parent()

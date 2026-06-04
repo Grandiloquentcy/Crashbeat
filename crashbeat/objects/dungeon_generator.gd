@@ -1076,6 +1076,7 @@ func generate_internal() -> void:
 	_spawn_room_triggers() # spawn area2ds to detect player entrance
 	_spawn_health_vials() # spawn health vials
 	_place_pre_boss_upgrade_item(boss_w) # drop a shop/upgrade item in the room before the boss
+	_place_extra_upgrade_item()
 	Signals.Dungeon_Gen_Progress.emit(7, 7)
 	await get_tree().process_frame
 
@@ -1090,6 +1091,29 @@ func _place_pre_boss_upgrade_item(boss_w: Vector2i) -> void:
 	var path: String = UPGRADE_ITEM_PATHS.get(level, UPGRADE_ITEM_PATHS[1])
 	var item = load(path).instantiate()
 	grid[boss_w]["instance"].add_child(item)
+	item.position = Vector2.ZERO
+
+# spawn another upgrade item in a random room (besides "special" ones)
+func _place_extra_upgrade_item() -> void:
+	var excluded = ["start", "boss", "empty", "mountain_wall"]
+	var eligible_roots: Array = []
+
+	for cell in grid:
+		var data = grid[cell]
+		if data["root_cell"] != cell:
+			continue
+		if data["room_id"] in excluded:
+			continue
+		eligible_roots.append(cell)
+
+	eligible_roots.shuffle()
+	if eligible_roots.is_empty():
+		return
+
+	var root_cell: Vector2i = eligible_roots[0]
+	var path: String = UPGRADE_ITEM_PATHS.get(level, UPGRADE_ITEM_PATHS[1])
+	var item = load(path).instantiate()
+	grid[root_cell]["instance"].add_child(item)
 	item.position = Vector2.ZERO
 
 # Build a NavigationPolygon from the placed-room rectangles and assign it to nav_region.
