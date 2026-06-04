@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 # Boss identity.
-var boss_name: String = "RA, THE SUN MAW"
-var boss_portrait: Texture2D = preload("res://art/ra_portrait.jpg")
+var boss_name: String = "David Martin from 2077"
+var boss_portrait: Texture2D = preload("res://art/uncanny.png")
 
 # --------------------
 # health
@@ -103,17 +103,25 @@ const HYBRID_SCENE: PackedScene = preload("res://objects/enemies/hybrid.tscn")
 const CURRENCY_SCENE: PackedScene = preload("res://objects/currency.tscn")
 
 @onready var sprite: Sprite2D = $Sprite2D
-@onready var detection: Area2D = $DetectionArea
+@onready var detection: Area2D = get_node_or_null("DetectionArea")
 
 
 func _ready() -> void:
 	add_to_group("enemies")
 	global_position = fixed_position
 
-	var shape = detection.get_child(0).shape
-	shape.radius = 1200.0
+	# Safely configure detection area and connect trigger signal
+	if detection:
+		var collision_shape = detection.get_node_or_null("CollisionShape2D")
+		if collision_shape and collision_shape.shape is CircleShape2D:
+			collision_shape.shape.radius = 1200.0
+		else:
+			push_warning("FinalBoss: DetectionArea is missing a CollisionShape2D with a CircleShape2D!")
+			
+		detection.body_entered.connect(_on_player_entered)
+	else:
+		push_error("FinalBoss: 'DetectionArea' node not found in scene tree!")
 
-	detection.body_entered.connect(_on_player_entered)
 	Signals.Player_Died.connect(_on_player_died)
 
 
@@ -125,7 +133,6 @@ func _physics_process(delta: float) -> void:
 		global_position = fixed_position
 
 	_update_phase()
-
 	_beam_phase_process(delta)
 
 	if state == State.IDLE:
@@ -176,6 +183,9 @@ func _pick_attack() -> void:
 		"sniper":
 			await _attack_sniper()
 
+	if _is_dying: 
+		return
+
 	_start_cooldown()
 
 
@@ -185,10 +195,10 @@ func _start_cooldown() -> void:
 
 
 # --------------------
-# beam attack, based on RA beam but stationary and recolored pink/cyan
+# beam attack
 # --------------------
 func _attack_beam() -> void:
-	if player == null:
+	if player == null or not is_instance_valid(player):
 		return
 
 	var count: int = beam_count
@@ -196,7 +206,7 @@ func _attack_beam() -> void:
 		count += beam_count_phase_two_bonus
 
 	for i: int in range(count):
-		if _is_dying:
+		if _is_dying or not is_inside_tree():
 			return
 
 		var lock_pos: Vector2 = player.global_position
@@ -206,15 +216,18 @@ func _attack_beam() -> void:
 		_beam_phase_timer = beam_charge_duration
 		_beam_damage_timer = 0.0
 
-		sprite.modulate = Color(1.5, 0.6, 1.2)
+		if sprite: sprite.modulate = Color(1.5, 0.6, 1.2)
 		queue_redraw()
 
 		while _beam_charging or _beam_active:
+			if _is_dying or not is_inside_tree():
+				return
 			await get_tree().process_frame
 
 		await get_tree().create_timer(0.15).timeout
 
-	sprite.modulate = Color.WHITE
+	if sprite and not _is_dying: 
+		sprite.modulate = Color.WHITE
 
 
 func _beam_phase_process(delta: float) -> void:
@@ -287,7 +300,7 @@ func _draw() -> void:
 # missiles
 # --------------------
 func _attack_missiles() -> void:
-	if player == null:
+	if player == null or not is_instance_valid(player):
 		return
 
 	var count: int = missile_volley_count
@@ -295,7 +308,7 @@ func _attack_missiles() -> void:
 		count += missile_volley_count_phase_two_bonus
 
 	for i: int in range(count):
-		if _is_dying:
+		if _is_dying or not is_inside_tree():
 			return
 
 		var missile: Node2D = MISSILE_SCENE.instantiate() as Node2D
@@ -309,17 +322,14 @@ func _attack_missiles() -> void:
 		get_tree().current_scene.add_child(missile)
 		missile.global_position = spawn_pos
 
-		if _object_has_property(missile, &"direction"):
-			missile.set("direction", dir)
-
-		if _object_has_property(missile, &"target_position"):
-			missile.set("target_position", target_pos)
-
-		if _object_has_property(missile, &"speed"):
-			missile.set("speed", missile_speed + randf_range(-missile_spawn_speed_random, missile_spawn_speed_random))
-
-		if _object_has_property(missile, &"damage"):
-			missile.set("damage", 24.0)
+		if "direction" in missile:
+			missile.direction = dir
+		if "target_position" in missile:
+			missile.target_position = target_pos
+		if "speed" in missile:
+			missile.speed = missile_speed + randf_range(-missile_spawn_speed_random, missile_spawn_speed_random)
+		if "damage" in missile:
+			missile.damage = 24.0
 
 		await get_tree().create_timer(missile_volley_delay).timeout
 
@@ -339,7 +349,7 @@ func _attack_summon() -> void:
 	]
 
 	for i: int in range(count):
-		if _is_dying:
+		if _is_dying or not is_inside_tree():
 			return
 
 		var scene: PackedScene = spawn_pool[randi() % spawn_pool.size()]
@@ -370,7 +380,7 @@ func _attack_bullets() -> void:
 	var tick_interval: float = spray_duration / float(ticks)
 
 	for t: int in range(ticks):
-		if _is_dying:
+		if _is_dying or not is_inside_tree():
 			return
 
 		for i: int in range(per_tick):
@@ -383,10 +393,11 @@ func _attack_bullets() -> void:
 
 			get_tree().current_scene.add_child(bullet)
 			bullet.global_position = global_position
-			bullet.direction = dir
-
-			if _object_has_property(bullet, &"speed"):
-				bullet.set("speed", spray_bullet_speed)
+			
+			if "direction" in bullet:
+				bullet.direction = dir
+			if "speed" in bullet:
+				bullet.speed = spray_bullet_speed
 
 		await get_tree().create_timer(tick_interval).timeout
 
@@ -395,7 +406,7 @@ func _attack_bullets() -> void:
 # sniper minigun
 # --------------------
 func _attack_sniper() -> void:
-	if player == null:
+	if player == null or not is_instance_valid(player):
 		return
 
 	var count: int = sniper_burst_count
@@ -403,10 +414,7 @@ func _attack_sniper() -> void:
 		count += sniper_burst_count_phase_two_bonus
 
 	for i: int in range(count):
-		if _is_dying:
-			return
-
-		if not is_instance_valid(player):
+		if _is_dying or not is_inside_tree() or not is_instance_valid(player):
 			return
 
 		var dir: Vector2 = global_position.direction_to(player.global_position)
@@ -420,14 +428,12 @@ func _attack_sniper() -> void:
 		get_tree().current_scene.add_child(bullet)
 		bullet.global_position = global_position
 
-		if _object_has_property(bullet, &"direction"):
-			bullet.set("direction", dir)
-
-		if _object_has_property(bullet, &"speed"):
-			bullet.set("speed", sniper_bullet_speed)
-
-		if _object_has_property(bullet, &"damage"):
-			bullet.set("damage", sniper_bullet_damage)
+		if "direction" in bullet:
+			bullet.direction = dir
+		if "speed" in bullet:
+			bullet.speed = sniper_bullet_speed
+		if "damage" in bullet:
+			bullet.damage = sniper_bullet_damage
 
 		await get_tree().create_timer(sniper_burst_interval).timeout
 
@@ -452,18 +458,10 @@ func start_fighting() -> void:
 # helpers
 # --------------------
 func _face_player() -> void:
-	if player == null:
+	if player == null or not is_instance_valid(player):
 		return
-	sprite.flip_h = player.global_position.x < global_position.x
-
-
-func _object_has_property(object: Object, property_name: StringName) -> bool:
-	for property: Dictionary in object.get_property_list():
-		var property_name_value: Variant = property.get("name", "")
-		var found_name: StringName = StringName(str(property_name_value))
-		if found_name == property_name:
-			return true
-	return false
+	if sprite:
+		sprite.flip_h = player.global_position.x < global_position.x
 
 
 # --------------------
@@ -491,7 +489,9 @@ func take_damage(amount: float) -> void:
 
 
 func _flash_hit() -> void:
-	if _hit_tween != null:
+	if not is_instance_valid(sprite): return
+	
+	if _hit_tween != null and _hit_tween.is_valid():
 		_hit_tween.kill()
 
 	_hit_tween = create_tween()
@@ -502,7 +502,14 @@ func _flash_hit() -> void:
 func _die() -> void:
 	if _is_dying:
 		return
+		
 	_is_dying = true
+	
+	_beam_active = false
+	_beam_charging = false
+	if _hit_tween and _hit_tween.is_valid():
+		_hit_tween.kill()
+	
 	Signals.Boss_Defeated.emit(self, global_position)
 	Signals.Boss_Fight_Ended.emit()
 	collision_layer = 0
@@ -510,23 +517,33 @@ func _die() -> void:
 
 	call_deferred("_spawn_currency")
 
-	if ui != null:
+	if ui != null and is_instance_valid(ui):
 		ui.hide_healthbar()
-	var tween = create_tween()
-	tween.tween_property(sprite, "modulate:a", 0.0, 0.6)
-	tween.tween_callback(queue_free)
+		
+	if is_instance_valid(sprite):
+		var tween = create_tween()
+		tween.tween_property(sprite, "modulate:a", 0.0, 0.6)
+		tween.tween_callback(queue_free)
+	else:
+		queue_free()
+
 
 func _spawn_currency() -> void:
+	var parent = get_parent()
+	if not is_instance_valid(parent): return
+	
 	for i in currency_dropped:
 		var currency = CURRENCY_SCENE.instantiate()
-		get_parent().add_child(currency)
+		parent.add_child(currency)
 		currency.global_position = global_position
 		currency.global_position += Vector2(randf_range(-12, 12), randf_range(-12, 12))
+
 
 func apply_knockback(force: Vector2) -> void:
 	velocity += force * 0
 
+
 func _on_player_died() -> void:
-	if ui != null:
+	if ui != null and is_instance_valid(ui):
 		ui.queue_free()
 		ui = null

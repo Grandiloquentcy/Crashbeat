@@ -19,14 +19,14 @@ extends CharacterBody2D
 @export var melee_windup_duration: float = 0.35
 @export var melee_attack_duration: float = 0.16
 @export var melee_cooldown_duration: float = 0.55
-@export var melee_slash_spawn_distance: float = 28.0
+@export var melee_slash_spawn_distance: float = -20.0 # Aligned with template offset
 
 @export_group("Scenes")
-@export var enemy_slash_scene: PackedScene
 @export var currency_dropped: int = 10
 
 const SNIPER_BULLET: PackedScene = preload("res://objects/sniper_bullet.tscn")
 const CURRENCY_SCENE: PackedScene = preload("res://objects/currency.tscn")
+@onready var enemy_slash_scene: PackedScene = preload("res://objects/enemy_slash.tscn")
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
@@ -336,35 +336,33 @@ func _fire_sniper_bullet() -> void:
 # ---- melee attack ----
 
 func _spawn_enemy_slash() -> void:
-	if enemy_slash_scene == null:
-		push_warning("enemy_slash_scene is not assigned.")
+	if enemy_slash_scene == null or player == null or _is_dying:
 		return
 
+	var dir: Vector2 = attack_direction.normalized()
 	var slash: Node2D = enemy_slash_scene.instantiate() as Node2D
 
 	if slash == null:
 		push_warning("enemy_slash_scene must inherit from Node2D.")
 		return
 
-	if attack_direction.length() <= 0.01:
-		attack_direction = Vector2.RIGHT
-
-	var direction: Vector2 = attack_direction.normalized()
-	var slash_position: Vector2 = global_position + direction * melee_slash_spawn_distance
+	slash.damage = melee_damage
+	slash.override_direction = dir
 
 	get_parent().add_child(slash)
 
-	slash.global_position = slash_position
-	slash.rotation = direction.angle()
-
-	if _object_has_property(slash, &"damage"):
-		slash.set("damage", melee_damage)
+	slash.position = Vector2.ZERO
+	slash.global_position = global_position + dir * melee_slash_spawn_distance
+	slash.rotation = dir.angle()
 
 	if _object_has_property(slash, &"direction"):
-		slash.set("direction", direction)
+		slash.set("direction", dir)
 
 	if _object_has_property(slash, &"owner_enemy"):
 		slash.set("owner_enemy", self)
+
+	# Absolute scale down technique from template
+	slash.scale = Vector2(0.5, 0.5) / scale
 
 
 # ---- helpers ----

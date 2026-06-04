@@ -20,7 +20,7 @@ extends CharacterBody2D
 @export var attack_move_arrive_distance: float = 12.0
 
 @export_group("Drone spawn")
-@export var stationary_drone_scene: PackedScene
+@export var stationary_drone_scene: PackedScene = preload("res://objects/enemies/stationary_drone.tscn")
 @export var drone_spawn_distance: float = 38.0
 @export var drone_spawn_random_offset: float = 18.0
 
@@ -47,6 +47,9 @@ var locked_shot_direction: Vector2 = Vector2.RIGHT
 
 var has_fired_this_attack: bool = false
 var has_spawned_drone_this_attack: bool = false
+
+# Tracks total shots fired across attacks to trigger a drone every 3 shots
+var shots_fired_count: int = 0
 
 var _is_dying: bool = false
 var _hit_tween: Tween = null
@@ -122,13 +125,11 @@ func _do_chase() -> void:
 func _do_attack_windup(delta: float) -> void:
 	state_timer -= delta
 
-	# During windup, it already starts moving around randomly instead of chasing.
 	sprite.play("walk")
 	_move_randomly_around_current_area()
 
 	var progress: float = clampf(1.0 - state_timer / attack_windup_duration, 0.0, 1.0)
 
-	# White to red.
 	sprite.modulate = Color(1.0, 1.0 - 0.85 * progress, 1.0 - 0.85 * progress)
 
 	if state_timer <= 0.0:
@@ -141,15 +142,17 @@ func _do_attack(delta: float) -> void:
 	sprite.modulate = Color.WHITE
 	sprite.play("walk")
 
-	# Keep moving randomly. This movement ignores the player's current position.
 	_move_randomly_around_current_area()
 
 	if not has_fired_this_attack:
 		_fire_sniper_bullet()
+		shots_fired_count += 1 # Track total shots fired
 		has_fired_this_attack = true
 
 	if not has_spawned_drone_this_attack:
-		_spawn_stationary_drone()
+		# Check if this third-shot threshold has been hit
+		if shots_fired_count > 0 and shots_fired_count % 3 == 0:
+			_spawn_stationary_drone()
 		has_spawned_drone_this_attack = true
 
 	if state_timer <= 0.0:
@@ -162,7 +165,6 @@ func _do_cooldown(delta: float) -> void:
 	sprite.modulate = Color.WHITE
 	sprite.play("walk")
 
-	# Continue moving randomly during cooldown instead of immediately chasing.
 	_move_randomly_around_current_area()
 
 	if state_timer <= 0.0:

@@ -214,38 +214,41 @@ func _follow_navigation_path() -> void:
 # ---- missile attack ----
 
 func _fire_missile() -> void:
-	if player == null:
+	if player == null or not is_instance_valid(player):
 		return
 
-	var direction: Vector2 = global_position.direction_to(player.global_position)
-
-	if direction.length() <= 0.01:
-		direction = Vector2.RIGHT
-
-	attack_direction = direction
-
-	var missile: Node2D = MISSILE_SCENE.instantiate() as Node2D
-
-	if missile == null:
-		push_warning("missile.tscn must inherit from Node2D or Area2D.")
-		return
-
-	var spawn_position: Vector2 = global_position + direction * missile_spawn_distance
-
+	# Recalculate target position and incorporate random inaccuracies
 	var random_offset: Vector2 = Vector2(
 		randf_range(-missile_target_random_offset, missile_target_random_offset),
 		randf_range(-missile_target_random_offset, missile_target_random_offset)
 	)
-
 	var target_position: Vector2 = player.global_position + random_offset
+
+	# Determine clean direction straight towards the calculated target point
+	var direction_to_target: Vector2 = global_position.direction_to(target_position)
+	if direction_to_target.length() <= 0.01:
+		direction_to_target = Vector2.RIGHT
+
+	attack_direction = direction_to_target
+
+	var missile: Node2D = MISSILE_SCENE.instantiate() as Node2D
+	if missile == null:
+		push_warning("missile.tscn must inherit from Node2D or Area2D.")
+		return
+
+	# Offset the spawn position outward along the aiming line
+	var spawn_position: Vector2 = global_position + direction_to_target * missile_spawn_distance
 
 	get_tree().root.add_child(missile)
 
 	missile.global_position = spawn_position
-	missile.rotation = direction.angle()
+	missile.rotation = direction_to_target.angle()
 
 	if _object_has_property(missile, &"target_position"):
 		missile.set("target_position", target_position)
+
+	if _object_has_property(missile, &"direction"):
+		missile.set("direction", direction_to_target)
 
 	if _object_has_property(missile, &"damage"):
 		missile.set("damage", missile_damage)

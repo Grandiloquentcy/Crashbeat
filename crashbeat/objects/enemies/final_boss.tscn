@@ -3,23 +3,24 @@
 [ext_resource type="Script" uid="uid://d2j0ul8ey2lg3" path="res://objects/enemies/final_boss.gd" id="1_bxbqj"]
 [ext_resource type="Texture2D" uid="uid://pe3h7f7sww4" path="res://art/e5443e11120f13274bed3648e275debd.jpg" id="2_md06y"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_bxbqj"]
-radius = 901.0749
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a57ke"]
 size = Vector2(716, 691)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_bxbqj"]
+radius = 2460.6145
+
 [node name="FinalBoss" type="CharacterBody2D" unique_id=1401598191]
+scale = Vector2(0.2, 0.2)
 script = ExtResource("1_bxbqj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=229902613]
 texture = ExtResource("2_md06y")
 
-[node name="DetectionArea" type="Area2D" parent="." unique_id=943427605]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1071966405]
-shape = SubResource("CircleShape2D_bxbqj")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1641112819]
 position = Vector2(-1, 0.5)
 shape = SubResource("RectangleShape2D_a57ke")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=659847429]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=933773239]
+shape = SubResource("CircleShape2D_bxbqj")

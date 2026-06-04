@@ -3,7 +3,7 @@ extends CharacterBody2D
 # ---- stats ----
 @export_group("Stats")
 @export var max_health: float = 80.0
-@export var speed: float = 130.0
+@export var speed: float = 0
 @export var bullet_damage: float = 15.0
 
 @export var windup_duration: float = 0.75
@@ -11,9 +11,9 @@ extends CharacterBody2D
 @export var cooldown_duration: float = 0.4
 
 @export var bullet_count: int = 12
-@export var move_radius_min: float = 80.0
-@export var move_radius_max: float = 180.0
-@export var move_arrive_distance: float = 12.0
+@export var move_radius_min: float = 0
+@export var move_radius_max: float = 0
+@export var move_arrive_distance: float = 0
 
 @export_group("Scenes")
 @export var currency_dropped: int = 4

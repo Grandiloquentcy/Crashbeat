@@ -6,23 +6,24 @@ extends CharacterBody2D
 @export var speed: float = 115.0
 @export var slash_damage: float = 20.0
 
+@export_group("Attack")
 @export var attack_range: float = 42.0
 @export var attack_windup_duration: float = 0.55
 @export var attack_duration: float = 0.18
 
 @export var teleport_windup_duration: float = 0.18
-@export var teleport_distance_min: float = 90.0
-@export var teleport_distance_max: float = 150.0
+@export var teleport_distance_min: float = 15.0
+@export var teleport_distance_max: float = 20.0
 
-@export var slash_spawn_distance: float = 28.0
+@export var slash_spawn_distance: float = -20.0 # Aligned with template offset
 
 @export_group("Scenes")
-@export var enemy_slash_scene: PackedScene
 @export var currency_dropped: int = 12
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var CURRENCY_SCENE: PackedScene = preload("res://objects/currency.tscn")
+@onready var enemy_slash_scene: PackedScene = preload("res://objects/enemy_slash.tscn")
 
 # ---- state ----
 enum State { CHASE, ATTACK_WINDUP, ATTACK, TELEPORT_WINDUP }
@@ -185,31 +186,34 @@ func _enter_teleport_windup() -> void:
 # ---- attack ----
 
 func _spawn_enemy_slash() -> void:
-	if enemy_slash_scene == null:
-		push_warning("enemy_slash_scene is not assigned.")
+	if enemy_slash_scene == null or player == null or _is_dying:
 		return
 
+	var dir: Vector2 = attack_direction.normalized()
 	var slash: Node2D = enemy_slash_scene.instantiate() as Node2D
 
 	if slash == null:
 		push_warning("enemy_slash_scene must inherit from Node2D.")
 		return
 
-	var slash_position: Vector2 = global_position + attack_direction.normalized() * slash_spawn_distance
+	slash.damage = slash_damage
+	slash.override_direction = dir
 
+	# Matches pattern: instantiated to parent scene tree node
 	get_parent().add_child(slash)
 
-	slash.global_position = slash_position
-	slash.rotation = attack_direction.angle()
-
-	if _object_has_property(slash, &"damage"):
-		slash.set("damage", slash_damage)
+	slash.position = Vector2.ZERO
+	slash.global_position = global_position + dir * slash_spawn_distance
+	slash.rotation = dir.angle()
 
 	if _object_has_property(slash, &"direction"):
-		slash.set("direction", attack_direction)
+		slash.set("direction", dir)
 
 	if _object_has_property(slash, &"owner_enemy"):
 		slash.set("owner_enemy", self)
+
+	# Absolute scale down technique from template
+	slash.scale = Vector2(0.5, 0.5) / scale
 
 
 # ---- teleport ----
