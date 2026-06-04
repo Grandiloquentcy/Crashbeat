@@ -17,12 +17,12 @@ var ui: Node = null
 @export var segment_spacing: float = 35.0
 @export var segment_radius: float = 24.0
 
-var move_speed: float = 160.0
-var charge_speed: float = 650.0
+var move_speed: float = 30.0
+var charge_speed: float = 50.0
 var steer_speed: float = 3.0
 
-var head_contact_damage: float = 40.0
-var body_contact_damage: float = 15.0
+var head_contact_damage: float = 5.0
+var body_contact_damage: float = 2.0
 
 # --- state ---
 enum State { IDLE, CIRCLING, CHARGING, ULTIMATE }
@@ -36,7 +36,7 @@ var _circle_angle: float = 0.0
 var _charge_direction: Vector2 = Vector2.ZERO
 var _charges_since_ult: int = 0
 var _ult_tick_timer: float = 0.0
-var _ult_duration: float = 4.0
+var _ult_duration: float = 1.5
 var _slither_time: float = 0.0
 
 # --- segment arrays ---
@@ -180,7 +180,7 @@ func _process_circling(delta: float) -> void:
 
 func _start_charge() -> void:
 	state = State.CHARGING
-	state_timer = 1.2
+	state_timer = 0.5
 
 	_charge_direction = global_position.direction_to(player.global_position)
 	rotation = _charge_direction.angle()
@@ -220,7 +220,7 @@ func _process_ultimate(delta: float) -> void:
 		var s_bullet = SNIPER_BULLET.instantiate()
 		s_bullet.global_position = global_position
 		s_bullet.direction = global_position.direction_to(player.global_position)
-		s_bullet.speed = 600.0
+		s_bullet.speed = 300.0
 		get_tree().current_scene.add_child(s_bullet)
 
 		for i in segment_count:
@@ -229,7 +229,7 @@ func _process_ultimate(delta: float) -> void:
 				bullet.global_position = _segment_nodes[i].global_position
 				var random_angle = randf() * TAU
 				bullet.direction = Vector2(cos(random_angle), sin(random_angle))
-				bullet.speed = 180.0
+				bullet.speed = 120.0
 				get_tree().current_scene.add_child(bullet)
 
 	if state_timer <= 0.0:

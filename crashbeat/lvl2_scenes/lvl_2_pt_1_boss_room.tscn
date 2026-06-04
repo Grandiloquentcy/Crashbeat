@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_droom"]
 [ext_resource type="Texture2D" uid="uid://cki6jqqyrtw1d" path="res://art/The Roguelike 1-15-17 Alpha.png" id="2_y3yex"]
-[ext_resource type="PackedScene" uid="uid://se1ucw18cf1d" path="res://objects/med_boss_spawner.tscn" id="3_1xjy6"]
+[ext_resource type="PackedScene" uid="uid://b7hpqp1vom1ue" path="res://objects/egypt_boss_spawner.tscn" id="3_1xjy6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1xjy6"]
 texture = ExtResource("2_y3yex")
@@ -5123,5 +5123,4 @@ tile_set = SubResource("TileSet_3raob")
 [node name="West" type="Node2D" parent="Connectors" unique_id=339150253]
 position = Vector2(-320, 0)
 
-[node name="EgyptBossSpawner" parent="." unique_id=1680956664 instance=ExtResource("3_1xjy6")]
-position = Vector2(-1, 2)
+[node name="EgyptBossSpawner2" parent="." unique_id=1680956664 instance=ExtResource("3_1xjy6")]
