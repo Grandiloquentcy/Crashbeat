@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_droom"]
 [ext_resource type="Texture2D" uid="uid://7gfmmdj3quca" path="res://art/lvl1pt1_tilemap.png" id="2_3sj3p"]
 [ext_resource type="Texture2D" uid="uid://cki6jqqyrtw1d" path="res://art/The Roguelike 1-15-17 Alpha.png" id="3_s5psr"]
+[ext_resource type="PackedScene" uid="uid://bjw7nojs2oamb" path="res://lvl2_scenes/lvl2_door_wall_we.tscn" id="100_dwwe"]
+[ext_resource type="PackedScene" uid="uid://tes37is22wn7" path="res://lvl2_scenes/lvl2_door_wall_ns.tscn" id="101_dwns"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p46d7"]
 texture = ExtResource("2_3sj3p")
@@ -8275,6 +8277,32 @@ tile_set = SubResource("TileSet_nk7m1")
 texture_filter = 1
 scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_nk7m1")
+
+[node name="DoorWalls" type="Node2D" parent="." unique_id=858288457]
+
+[node name="DoorNorth" parent="DoorWalls" unique_id=1378981734 instance=ExtResource("101_dwns")]
+position = Vector2(-154, -315)
+
+[node name="DoorNorth2" parent="DoorWalls" unique_id=1287525137 instance=ExtResource("101_dwns")]
+position = Vector2(159, -318)
+
+[node name="DoorSouth2" parent="DoorWalls" unique_id=1333618529 instance=ExtResource("101_dwns")]
+position = Vector2(165, 307)
+
+[node name="DoorSouth" parent="DoorWalls" unique_id=1793904620 instance=ExtResource("101_dwns")]
+position = Vector2(-156, 306)
+
+[node name="DoorEast" parent="DoorWalls" unique_id=1659071413 instance=ExtResource("100_dwwe")]
+position = Vector2(314, -164)
+
+[node name="DoorWest2" parent="DoorWalls" unique_id=297284122 instance=ExtResource("100_dwwe")]
+position = Vector2(-317, 155)
+
+[node name="DoorEast2" parent="DoorWalls" unique_id=343996825 instance=ExtResource("100_dwwe")]
+position = Vector2(310, 157)
+
+[node name="DoorWest" parent="DoorWalls" unique_id=78493744 instance=ExtResource("100_dwwe")]
+position = Vector2(-314, -170)
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=864752910]
 texture_filter = 1

@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://cvb8wa5370p3o" path="res://art/leaves/bigTreeLeaves1.png" id="4_hjjko"]
 [ext_resource type="Texture2D" uid="uid://dn8cg2eh644qf" path="res://art/leaves/bigTreeLeaves2.png" id="5_tr8i1"]
 [ext_resource type="Material" path="res://shaders/overhead_fade_material.tres" id="6_fade"]
+[ext_resource type="PackedScene" path="res://lvl1_scenes/lvl1_door_wall_we.tscn" id="100_dwwe"]
+[ext_resource type="PackedScene" path="res://lvl1_scenes/lvl1_door_wall_ns.tscn" id="101_dwns"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c3v5s"]
 texture = ExtResource("2_1kxe2")
@@ -5696,7 +5698,7 @@ texture = ExtResource("2_1kxe2")
 physics_layer_0/collision_layer = 1
 sources/3 = SubResource("TileSetAtlasSource_c3v5s")
 
-[node name="lvl1_pt1_roomG" type="Node2D" unique_id=464274503]
+[node name="lvl1_pt1_roomG2" type="Node2D" unique_id=464274503]
 script = ExtResource("1_ypbwy")
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=755536395]
@@ -5709,6 +5711,17 @@ tile_set = SubResource("TileSet_kpnp1")
 texture_filter = 1
 scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_kpnp1")
+
+[node name="DoorWalls" type="Node2D" parent="." unique_id=479593789]
+
+[node name="DoorNorth" parent="DoorWalls" unique_id=825592321 instance=ExtResource("101_dwns")]
+position = Vector2(0, -160)
+
+[node name="DoorEast" parent="DoorWalls" unique_id=1419514108 instance=ExtResource("100_dwwe")]
+position = Vector2(160, 0)
+
+[node name="DoorWest" parent="DoorWalls" unique_id=833013807 instance=ExtResource("100_dwwe")]
+position = Vector2(-160, 0)
 
 [node name="Walls1" type="TileMapLayer" parent="." unique_id=1365963567]
 texture_filter = 1
