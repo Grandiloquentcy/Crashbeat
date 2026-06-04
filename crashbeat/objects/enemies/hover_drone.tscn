@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cxquu7ed0npkq"]
+
+[ext_resource type="Script" uid="uid://c5ijmngivmkgj" path="res://objects/enemies/hover_drone.gd" id="1_g28kn"]
+[ext_resource type="Texture2D" uid="uid://josublt4xb11" path="res://art/hoverdroneidle.png" id="2_yftom"]
+[ext_resource type="Texture2D" uid="uid://cg4kfaua6kqit" path="res://art/hoverdronewalk.png" id="3_7lexb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hmxic"]
+atlas = ExtResource("2_yftom")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6hsqp"]
+atlas = ExtResource("2_yftom")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vvjw"]
+atlas = ExtResource("2_yftom")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ngj4"]
+atlas = ExtResource("2_yftom")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6l43"]
+atlas = ExtResource("3_7lexb")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7f2wy"]
+atlas = ExtResource("3_7lexb")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38hrc"]
+atlas = ExtResource("3_7lexb")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nrsb"]
+atlas = ExtResource("3_7lexb")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0cf3t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hmxic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6hsqp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vvjw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ngj4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k6l43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7f2wy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38hrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nrsb")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nhkjl"]
+
+[node name="HoverDrone" type="CharacterBody2D" unique_id=466387981]
+script = ExtResource("1_g28kn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=209590401]
+sprite_frames = SubResource("SpriteFrames_0cf3t")
+animation = &"walk"
+frame_progress = 0.9099984
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1086990839]
+shape = SubResource("CircleShape2D_nhkjl")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=603667704]

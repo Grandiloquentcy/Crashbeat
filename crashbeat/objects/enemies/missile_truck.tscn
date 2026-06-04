@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://iulobgxl05lq"]
+
+[ext_resource type="Texture2D" uid="uid://c7mmjm0tukwfm" path="res://art/missiletruckattack.png" id="1_eho73"]
+[ext_resource type="Script" uid="uid://b3gmpv7g7d0fm" path="res://objects/enemies/missile_truck.gd" id="1_n8twr"]
+[ext_resource type="Texture2D" uid="uid://mjf5vs8ewrut" path="res://art/missiletruckidle.png" id="2_n8twr"]
+[ext_resource type="Texture2D" uid="uid://dhu5xyisq664p" path="res://art/missiletruckwalk.png" id="3_sx7u5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1itdi"]
+atlas = ExtResource("1_eho73")
+region = Rect2(0, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v52qm"]
+atlas = ExtResource("1_eho73")
+region = Rect2(72, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxjlr"]
+atlas = ExtResource("1_eho73")
+region = Rect2(144, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14ddm"]
+atlas = ExtResource("1_eho73")
+region = Rect2(216, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdrdi"]
+atlas = ExtResource("1_eho73")
+region = Rect2(288, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iv5nu"]
+atlas = ExtResource("1_eho73")
+region = Rect2(360, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slmrd"]
+atlas = ExtResource("1_eho73")
+region = Rect2(432, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_708vb"]
+atlas = ExtResource("1_eho73")
+region = Rect2(504, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ys2yr"]
+atlas = ExtResource("2_n8twr")
+region = Rect2(0, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_035af"]
+atlas = ExtResource("2_n8twr")
+region = Rect2(72, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4mgu"]
+atlas = ExtResource("2_n8twr")
+region = Rect2(144, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rf8ni"]
+atlas = ExtResource("2_n8twr")
+region = Rect2(216, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atvun"]
+atlas = ExtResource("3_sx7u5")
+region = Rect2(0, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xheaf"]
+atlas = ExtResource("3_sx7u5")
+region = Rect2(72, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ck6u"]
+atlas = ExtResource("3_sx7u5")
+region = Rect2(144, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ojur4"]
+atlas = ExtResource("3_sx7u5")
+region = Rect2(216, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gxas"]
+atlas = ExtResource("3_sx7u5")
+region = Rect2(288, 0, 72, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2syby"]
+atlas = ExtResource("3_sx7u5")
+region = Rect2(360, 0, 72, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7p7ni"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1itdi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v52qm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxjlr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14ddm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdrdi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iv5nu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slmrd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_708vb")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ys2yr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_035af")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4mgu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rf8ni")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atvun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xheaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ck6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ojur4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3gxas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2syby")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lgf7x"]
+radius = 24.020824
+
+[node name="MissileTruck" type="CharacterBody2D" unique_id=1649751144]
+script = ExtResource("1_n8twr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=652262618]
+position = Vector2(0, -13)
+sprite_frames = SubResource("SpriteFrames_7p7ni")
+animation = &"attack"
+frame = 1
+frame_progress = 0.40095347
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=440033913]
+shape = SubResource("CircleShape2D_lgf7x")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1330995609]
