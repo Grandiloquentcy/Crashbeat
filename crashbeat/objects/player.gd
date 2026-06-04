@@ -489,7 +489,6 @@ func combo_attack(combo_key: String):
 # ── Take damage / death ───────────────────────────────────────────────────────
 
 func take_damage(amount: float) -> void:
-	return
 	if is_dead: return
 	if is_invincible:
 		Signals.Player_Dodged.emit()

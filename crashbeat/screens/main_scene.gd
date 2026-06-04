@@ -3,6 +3,7 @@ extends Node2D
 const GameOverScene = preload("res://ui/game_over.tscn")
 const PORTAL_SCENE = preload("res://objects/portal.tscn")
 const LOADING_SCREEN_SCENE = preload("res://ui/loading_screen.tscn")
+const DEV_CONSOLE_SCENE = preload("res://ui/dev_console.gd")
 
 @onready var feedback_text = preload("res://objects/feedback_text.tscn")
 @onready var canvas_layer = %CanvasLayer
@@ -43,6 +44,8 @@ func _ready():
 			players[0].velocity = Vector2.ZERO
 		# reset cutscene manager so boss cutscene plays again on reload
 		CutsceneManager.reset()
+	var dev_console = DEV_CONSOLE_SCENE.new() # will disable itself if DEV_MODE_ENABLED is set to false in ui/dev_console.gd script
+	add_child(dev_console)
 
 func attack_success(attack_key: String): # if user does attack on beat
 	var feedback_txt_inst = feedback_text.instantiate() # create instance of feedback text for user screen
