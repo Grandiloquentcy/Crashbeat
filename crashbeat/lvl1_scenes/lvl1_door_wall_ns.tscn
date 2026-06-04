@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" uid="uid://7gfmmdj3quca" path="res://art/lvl1pt1_tilemap.png" id="tex"]
+
+[sub_resource type="TileSetAtlasSource" id="atlas"]
+texture = ExtResource("tex")
+6:20/0 = 0
+
+[sub_resource type="TileSet" id="ts"]
+sources/0 = SubResource("atlas")
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(128, 32)
+
+[node name="DoorWallNS" type="Node2D"]
+
+[node name="Tiles" type="TileMapLayer" parent="."]
+texture_filter = 1
+position = Vector2(0, -16)
+scale = Vector2(2, 2)
+tile_set = SubResource("ts")
+tile_map_data = PackedByteArray("AAD+/wAAAAAGABQAAAD//wAAAAAGABQAAAAAAAAAAAAGABQAAAABAAAAAAAGABQAAAA=")
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+shape = SubResource("shape")

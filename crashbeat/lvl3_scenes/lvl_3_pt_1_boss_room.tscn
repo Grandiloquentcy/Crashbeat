@@ -2,8 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://7gfmmdj3quca" path="res://art/lvl1pt1_tilemap.png" id="1_vhy47"]
 [ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="2_droom"]
-[ext_resource type="PackedScene" path="res://objects/med_boss_spawner.tscn" id="3_emeh2"]
+[ext_resource type="PackedScene" uid="uid://0yrnjkff32wg" path="res://objects/enemies/final_boss.tscn" id="3_emeh2"]
 [ext_resource type="Texture2D" uid="uid://cki6jqqyrtw1d" path="res://art/The Roguelike 1-15-17 Alpha.png" id="4_413g1"]
+[ext_resource type="PackedScene" uid="uid://b6m6k75krce01" path="res://lvl3_scenes/lvl3_door_wall_we.tscn" id="100_dwwe"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ypb11"]
 texture = ExtResource("1_vhy47")
@@ -8275,7 +8276,7 @@ room_size_cells = Vector2i(2, 2)
 [node name="West" type="Node2D" parent="Connectors" unique_id=91270424]
 position = Vector2(-320, 0)
 
-[node name="MedBossSpawner" parent="." unique_id=1680956664 instance=ExtResource("3_emeh2")]
+[node name="FinalBoss" parent="." unique_id=1680956664 instance=ExtResource("3_emeh2")]
 position = Vector2(-64, -4)
 
 [node name="Ground" type="TileMapLayer" parent="." unique_id=1253076948]
@@ -8289,6 +8290,14 @@ texture_filter = 1
 scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AAAHAAgAAwBkABcAAAAIAAgAAwBkABcAAAAIAAcAAwBkABcAAAAGAAgAAwBlABcAAAAFAPf/AwBnAA0AAAAGAPf/AwBoAA0AAAAGAPj/AwBnAA0AAAAHAPj/AwBoAA0AAAAHAPn/AwBnAA0AAAAGAPn/AwBnAA0AAAAFAPj/AwBnAA0AAAAEAPj/AwBoAA0AAAAEAPf/AwBnAA0AAAAFAPn/AwBoAA0AAAAHAPr/AwBoAA0AAAAIAPn/AwBoAA0AAAD3//j/AwBiAAcAAAD4//j/AwBiAAcAAAD4//f/AwBiAAcAAAD5//f/AwBiAAcAAAD6//f/AwBiAAcAAAD6//j/AwBiAAcAAAD3//n/AwBiAAcAAAD4//n/AwBiAAcAAAD5//n/AwBiAAcAAAD5//j/AwBiAAcAAAD3//r/AwBiAAcAAAAHAP7/AwBiAAQAAAAHAP3/AwBiAAQAAAAGAP3/AwBiAAQAAAAHAPz/AwBiAAQAAAAIAPz/AwBiAAQAAAD4/wYAAwBiAAQAAAD5/wcAAwBiAAQAAAD7/wcAAwBiAAQAAAAFAAcAAwBiAAQAAAAGAAYAAwBiAAQAAAD4//z/AwBiAAcAAAD6//z/AwBiAAcAAAD6//r/AwBjAAcAAAD8//n/AwBjAAcAAAAEAP//AwBjAAcAAAAEAAMAAwBjAAcAAAD8/wMAAwBjAAcAAAD7/wMAAwBjAAcAAAAFAAYAAwBnACYAAAA=")
 tile_set = SubResource("TileSet_nkhl0")
+
+[node name="DoorWalls" type="Node2D" parent="." unique_id=759151649]
+
+[node name="DoorWest2" parent="DoorWalls" unique_id=881159377 instance=ExtResource("100_dwwe")]
+position = Vector2(-318, -159)
+
+[node name="DoorWest" parent="DoorWalls" unique_id=2111007624 instance=ExtResource("100_dwwe")]
+position = Vector2(-315, 160)
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=2057731866]
 texture_filter = 1

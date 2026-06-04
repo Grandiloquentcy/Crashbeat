@@ -20,7 +20,8 @@ const PATH_NOISE_CHANCE: float = 0.08
 const ENEMY_PATHS_LVL1 := ["res://objects/enemies/lowknight.tscn", "res://objects/enemies/medknight.tscn", "res://objects/enemies/highknight.tscn", "res://objects/enemies/ballista.tscn", "res://objects/enemies/catapult.tscn"]
 # Egypt-themed roaming set. snake/ra/scribe/tomb/scarab_swarm_spawner intentionally excluded (boss/special/stationary) — add here to opt in.
 const ENEMY_PATHS_LVL2 := ["res://objects/enemies/jackal.tscn", "res://objects/enemies/scarab.tscn", "res://objects/enemies/statue.tscn"]
-const ENEMY_PATHS_LVL3 := ["res://objects/enemies/lowknight.tscn", "res://objects/enemies/medknight.tscn", "res://objects/enemies/highknight.tscn"]
+# Futuristic roaming set (added in "level 3 enemies" commit). Knights replaced by these.
+const ENEMY_PATHS_LVL3 := ["res://objects/enemies/cyborg.tscn", "res://objects/enemies/hybrid.tscn", "res://objects/enemies/hover_drone.tscn", "res://objects/enemies/stationary_drone.tscn", "res://objects/enemies/truck.tscn", "res://objects/enemies/missile_truck.tscn"]
 const BASIC_ROOM_ENEMY_CHANCE := 0.30
 const ENEMY_JITTER_1X1 := 85.0
 const ENEMY_JITTER_MULTI := 60.0
@@ -28,6 +29,14 @@ const ENEMY_JITTER_MULTI := 60.0
 const HEALTH_VIAL_SCENE = preload("res://objects/health_vial.tscn")
 const MIN_VIALS_PER_LEVEL: int = 1
 const MAX_VIALS_PER_LEVEL: int = 3
+
+# Upgrade (shop) item dropped into the center of the room right before the boss.
+# One variant per level (matches what the standalone shop scenes used: pool item + cost).
+const UPGRADE_ITEM_PATHS := {
+	1: "res://objects/upgrade_item.tscn",
+	2: "res://objects/upgrade_item2.tscn",
+	3: "res://objects/upgrade_item3.tscn",
+}
 
 const ROOM_PATHS_LVL1 = {
 	"start": "res://lvl1_scenes/lvl_1_start_room.tscn",
@@ -1066,9 +1075,23 @@ func generate_internal() -> void:
 	await _build_navmesh() # bake a navmesh from placed rooms so enemy pathfinding works
 	_spawn_room_triggers() # spawn area2ds to detect player entrance
 	_spawn_health_vials() # spawn health vials
+	_place_pre_boss_upgrade_item(boss_w) # drop a shop/upgrade item in the room before the boss
 	Signals.Dungeon_Gen_Progress.emit(7, 7)
 	await get_tree().process_frame
-	
+
+# Spawn a single upgrade (shop) item at the center of the room immediately before the
+# boss. boss_w is the boss's west-anchor cell; the room occupying it is always on the
+# critical path (both mandatory walks terminate there), so the player passes through it
+# right before the boss fight. The item is parented to the room, whose local origin is
+# its visual center, so local (0,0) drops it dead-center.
+func _place_pre_boss_upgrade_item(boss_w: Vector2i) -> void:
+	if not grid.has(boss_w):
+		return
+	var path: String = UPGRADE_ITEM_PATHS.get(level, UPGRADE_ITEM_PATHS[1])
+	var item = load(path).instantiate()
+	grid[boss_w]["instance"].add_child(item)
+	item.position = Vector2.ZERO
+
 # Build a NavigationPolygon from the placed-room rectangles and assign it to nav_region.
 # Each room rect is expanded outward by a margin so adjacent rooms overlap and the baker
 # unions them into one connected mesh. World points are converted to region-local with
@@ -1118,12 +1141,33 @@ func _spawn_room_triggers() -> void: # spawn area2ds in each room after generati
 		var room_enemies: Array = []
 		if data["room_id"] != "start" and data["room_id"] != "boss":
 			room_enemies = _spawn_room_enemies(inst, sz, cell)
+
+		# Door-walls baked into the room scene under a "DoorWalls" node. Hand them
+		# to a lock that seals on entry and opens when the room is cleared (or, for
+		# the boss room, when the boss fight ends).
+		var lock: RoomLock = null
+		var door_walls_node = inst.get_node_or_null("DoorWalls")
+		if door_walls_node != null and door_walls_node.get_child_count() > 0:
+			var door_walls: Array = door_walls_node.get_children()
+			lock = RoomLock.new()
+			inst.add_child(lock)
+			if data["room_id"] == "boss":
+				lock.setup_boss(door_walls)
+			else:
+				lock.setup(room_enemies, door_walls)
+
 		var activated := [false]
 
 		var area = Area2D.new()
 		var shape = CollisionShape2D.new()
 		var rect = RectangleShape2D.new()
-		rect.size = Vector2(sz.x * CELL_SIZE, sz.y * CELL_SIZE)
+		# Inset from the room edges so the lock fires once the player is past the
+		# doorways, letting the doors close behind them rather than on top of them.
+		var lock_margin := 80.0
+		rect.size = Vector2(
+			max(sz.x * CELL_SIZE - 2.0 * lock_margin, CELL_SIZE * 0.5),
+			max(sz.y * CELL_SIZE - 2.0 * lock_margin, CELL_SIZE * 0.5)
+		)
 		shape.shape = rect
 		area.add_child(shape)
 		area.body_entered.connect(func(body):
@@ -1133,6 +1177,8 @@ func _spawn_room_triggers() -> void: # spawn area2ds in each room after generati
 			if activated[0]:
 				return
 			activated[0] = true
+			if lock != null:
+				lock.lock()
 			for e in room_enemies:
 				if is_instance_valid(e):
 					e.set_physics_process(true)

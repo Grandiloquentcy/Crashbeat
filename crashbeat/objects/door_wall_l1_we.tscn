@@ -1,0 +1,28 @@
+[gd_scene format=4 uid="uid://bqqjmfk1466sg"]
+
+[ext_resource type="Texture2D" uid="uid://7gfmmdj3quca" path="res://art/lvl1pt1_tilemap.png" id="tex"]
+
+[sub_resource type="TileSetAtlasSource" id="atlas"]
+texture = ExtResource("tex")
+6:20/0 = 0
+
+[sub_resource type="TileSet" id="ts"]
+sources/0 = SubResource("atlas")
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(64, 128)
+
+[node name="DoorWallWE" type="Node2D" unique_id=512244901]
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=199521275]
+texture_filter = 1
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAD///7/AAAGABQAAAD/////AAAGABQAAAD//wAAAAAGABQAAAD//wEAAAAGABQAAAAAAP7/AAAGABQAAAAAAP//AAAGABQAAAAAAAAAAAAGABQAAAAAAAEAAAAGABQAAAA=")
+tile_set = SubResource("ts")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=1457055446]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=2119178048]
+shape = SubResource("shape")
