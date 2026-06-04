@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c5o6skb3xwwk8"]
 
-[ext_resource type="Script" uid="uid://djo2sg3ixwoa2" path="res://objects/enemies/scarab_swarm_spawner.gd" id="1_fo3ev"]
+[ext_resource type="Script" path="res://objects/enemies/scarab_swarm_spawner.gd" id="1_fo3ev"]
 [ext_resource type="PackedScene" uid="uid://cqsplsfh2oa6y" path="res://objects/enemies/scarab.tscn" id="2_uif81"]
 
 [node name="ScarabSwarmSpawner" type="Node2D" unique_id=2064573557]
