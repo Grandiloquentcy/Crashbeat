@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dx4g11bx40a2y"]
+
+[ext_resource type="Script" uid="uid://ddtqbg65877ts" path="res://objects/enemies/truck.gd" id="1_28t0f"]
+[ext_resource type="Texture2D" uid="uid://c1e48sr2iib6h" path="res://art/truckidle.png" id="1_q7bvs"]
+[ext_resource type="Texture2D" uid="uid://bnldixuu2sb38" path="res://art/truckwalk.png" id="2_28t0f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_608w7"]
+atlas = ExtResource("1_q7bvs")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otlfl"]
+atlas = ExtResource("1_q7bvs")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivq1n"]
+atlas = ExtResource("1_q7bvs")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iidls"]
+atlas = ExtResource("1_q7bvs")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43xix"]
+atlas = ExtResource("2_28t0f")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gsgl"]
+atlas = ExtResource("2_28t0f")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rsh7"]
+atlas = ExtResource("2_28t0f")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxvvd"]
+atlas = ExtResource("2_28t0f")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qfemx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_608w7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otlfl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivq1n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iidls")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43xix")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gsgl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rsh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxvvd")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6qdq"]
+size = Vector2(126, 46)
+
+[node name="Truck" type="CharacterBody2D" unique_id=996336315]
+script = ExtResource("1_28t0f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2136940000]
+position = Vector2(7.6293945e-06, -7.6293945e-06)
+scale = Vector2(1.8541666, 1.8541666)
+sprite_frames = SubResource("SpriteFrames_qfemx")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1677580378]
+position = Vector2(10, 56)
+shape = SubResource("RectangleShape2D_d6qdq")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1657013785]

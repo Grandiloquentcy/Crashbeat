@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://dyfywb1rvvyjd"]
+
+[ext_resource type="Texture2D" uid="uid://bt3dj067sfyqn" path="res://art/Cyborg_idle.png" id="1_6mxd4"]
+[ext_resource type="Script" uid="uid://0bmx1fm4atgn" path="res://objects/enemies/cyborg.gd" id="1_hu5ps"]
+[ext_resource type="Texture2D" uid="uid://c7xtnwir3u6lb" path="res://art/Cyborg_run.png" id="2_hu5ps"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpyn8"]
+atlas = ExtResource("1_6mxd4")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0mf0"]
+atlas = ExtResource("1_6mxd4")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idykj"]
+atlas = ExtResource("1_6mxd4")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yc5uc"]
+atlas = ExtResource("1_6mxd4")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p72p3"]
+atlas = ExtResource("2_hu5ps")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol3jt"]
+atlas = ExtResource("2_hu5ps")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4l6ce"]
+atlas = ExtResource("2_hu5ps")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhu4x"]
+atlas = ExtResource("2_hu5ps")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2r5p"]
+atlas = ExtResource("2_hu5ps")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abyjv"]
+atlas = ExtResource("2_hu5ps")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rg5rb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpyn8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0mf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idykj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yc5uc")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p72p3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol3jt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4l6ce")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhu4x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q2r5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abyjv")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yphud"]
+
+[node name="Cyborg" type="CharacterBody2D" unique_id=2003251091]
+script = ExtResource("1_hu5ps")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=387385043]
+position = Vector2(9, -7)
+sprite_frames = SubResource("SpriteFrames_rg5rb")
+animation = &"idle"
+frame_progress = 0.35319266
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1984245165]
+shape = SubResource("CircleShape2D_yphud")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=960360392]

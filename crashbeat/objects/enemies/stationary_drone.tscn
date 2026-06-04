@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://wx3qqkp06vc5"]
+
+[ext_resource type="Texture2D" uid="uid://ddjjpq7nm5obc" path="res://art/stationarydroneidle.png" id="1_g6xiv"]
+[ext_resource type="Script" uid="uid://d27h6qp6rsgyj" path="res://objects/enemies/stationary_drone.gd" id="1_ji3v3"]
+[ext_resource type="Texture2D" uid="uid://d1fpjfvl2g2ba" path="res://art/stationarydronewalk.png" id="2_ji3v3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_degck"]
+atlas = ExtResource("1_g6xiv")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahmon"]
+atlas = ExtResource("1_g6xiv")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i17um"]
+atlas = ExtResource("1_g6xiv")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e5tnw"]
+atlas = ExtResource("1_g6xiv")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ogsdb"]
+atlas = ExtResource("2_ji3v3")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_indwk"]
+atlas = ExtResource("2_ji3v3")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cl3n2"]
+atlas = ExtResource("2_ji3v3")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yk2fj"]
+atlas = ExtResource("2_ji3v3")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jbhuu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_degck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahmon")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i17um")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e5tnw")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ogsdb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_indwk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cl3n2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yk2fj")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gk3no"]
+
+[node name="StationaryDrone" type="CharacterBody2D" unique_id=452061961]
+script = ExtResource("1_ji3v3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1539643647]
+sprite_frames = SubResource("SpriteFrames_jbhuu")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1949822085]
+shape = SubResource("CircleShape2D_gk3no")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=125171072]
