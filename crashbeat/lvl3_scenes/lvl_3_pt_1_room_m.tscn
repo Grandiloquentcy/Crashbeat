@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_droom"]
 [ext_resource type="Texture2D" uid="uid://7gfmmdj3quca" path="res://art/lvl1pt1_tilemap.png" id="2_3132l"]
 [ext_resource type="Texture2D" uid="uid://cki6jqqyrtw1d" path="res://art/The Roguelike 1-15-17 Alpha.png" id="3_uyg16"]
-[ext_resource type="PackedScene" path="res://lvl3_scenes/lvl3_door_wall_we.tscn" id="100_dwwe"]
+[ext_resource type="PackedScene" uid="uid://b6m6k75krce01" path="res://lvl3_scenes/lvl3_door_wall_we.tscn" id="100_dwwe"]
 [ext_resource type="PackedScene" path="res://lvl3_scenes/lvl3_door_wall_ns.tscn" id="101_dwns"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c5lgc"]
@@ -8265,7 +8265,7 @@ texture = ExtResource("3_uyg16")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_o228a")
 
-[node name="RoomM" type="Node2D" unique_id=1776152775]
+[node name="RoomM2" type="Node2D" unique_id=1776152775]
 script = ExtResource("1_droom")
 room_size_cells = Vector2i(2, 1)
 outline_color = Color(0.2, 0.5, 1, 1)
@@ -8299,24 +8299,26 @@ texture_filter = 1
 scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_3h14t")
 
+[node name="DoorWalls" type="Node2D" parent="." unique_id=406467805]
 
-[node name="DoorWalls" type="Node2D" parent="."]
+[node name="DoorNorth" parent="DoorWalls" unique_id=1083577075 instance=ExtResource("101_dwns")]
+position = Vector2(-152, -153)
 
-[node name="DoorNorth" parent="DoorWalls" instance=ExtResource("101_dwns")]
-position = Vector2(0, -160)
-visible = false
+[node name="DoorNorth2" parent="DoorWalls" unique_id=1639033267 instance=ExtResource("101_dwns")]
+position = Vector2(163, -152)
 
-[node name="DoorSouth" parent="DoorWalls" instance=ExtResource("101_dwns")]
-position = Vector2(0, 160)
-visible = false
+[node name="DoorSouth" parent="DoorWalls" unique_id=1850403430 instance=ExtResource("101_dwns")]
+position = Vector2(-158, 151)
 
-[node name="DoorEast" parent="DoorWalls" instance=ExtResource("100_dwwe")]
+[node name="DoorSouth2" parent="DoorWalls" unique_id=1843281876 instance=ExtResource("101_dwns")]
+position = Vector2(160, 151)
+
+[node name="DoorEast" parent="DoorWalls" unique_id=2125936532 instance=ExtResource("100_dwwe")]
 position = Vector2(320, 0)
-visible = false
 
-[node name="DoorWest" parent="DoorWalls" instance=ExtResource("100_dwwe")]
+[node name="DoorWest" parent="DoorWalls" unique_id=1688504352 instance=ExtResource("100_dwwe")]
 position = Vector2(-320, 0)
-visible = false
+
 [node name="Walls" type="TileMapLayer" parent="." unique_id=2001966287]
 texture_filter = 1
 scale = Vector2(2, 2)
