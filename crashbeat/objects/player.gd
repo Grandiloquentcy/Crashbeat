@@ -46,6 +46,8 @@ var _apophis_stacks: Dictionary = {}
 
 var _overhead_layer: TileMapLayer = null
 
+var dev_invincible: bool = false # keeps track of whether in dev mode, to avoid interference from dashing invincibility in that case
+
 func _ready():
 	Signals.Attack_Success.connect(attack_success)
 	Signals.Attack_Failure.connect(attack_failure)
@@ -186,6 +188,8 @@ func _start_invincibility() -> void:
 	ghost_sprite.visible = false
 
 func _stop_invincibility() -> void:
+	if dev_invincible: # don't want to turn off invincibility overall if dev is invincible from console
+		return
 	is_invincible = false
 	sprite.modulate = Color(1.0, 1.0, 1.0)
 

@@ -36,7 +36,7 @@ func _refresh() -> void:
 	
 func _is_invincible() -> bool:
 	var p = _get_player()
-	return p.is_invincible if p else false
+	return p.dev_invincible if p else false
 
 func _get_player() -> Node:
 	var players = get_tree().get_nodes_in_group("player")
@@ -168,12 +168,11 @@ func _toggle_invincibility() -> void: # function to toggle player invincibility
 	var p = _get_player()
 	if p == null: 
 		return
-	if p.is_invincible:
-		p._stop_invincibility()
-		p.extra_invincibility_timer = 0.0 # makes sure extra invincibility timer doesn't re-enable it
-	else:
+	p.dev_invincible = not p.dev_invincible
+	if p.dev_invincible:
 		p._start_invincibility()
-		p.extra_invincibility_timer = 999999.0 # keep on the invincibility by starting large timer. we reuse the invincibility system we already had for dashing to make our life easier here
+	else:
+		p._stop_invincibility()
 	_refresh()
 	
 func _heal_full() -> void: # function to heal player to max health

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://shdb7o5s0lvq"]
+
+[ext_resource type="Script" uid="uid://v0hhpe6yjffp" path="res://objects/health_vial.gd" id="1_5dost"]
+[ext_resource type="Texture2D" uid="uid://ccomkshuu7py7" path="res://art/healthpotion.png" id="2_buvkr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sinaa"]
+radius = 27.0
+
+[node name="HealthVial" type="Area2D" unique_id=1636201195]
+script = ExtResource("1_5dost")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=796011101]
+texture = ExtResource("2_buvkr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1128670379]
+shape = SubResource("CircleShape2D_sinaa")
+
+[node name="InteractLabel" type="Label" parent="." unique_id=1541588407]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = 3.0
+offset_right = 45.0
+offset_bottom = 26.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 14

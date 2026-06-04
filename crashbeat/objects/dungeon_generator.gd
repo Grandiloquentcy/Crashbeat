@@ -25,6 +25,10 @@ const BASIC_ROOM_ENEMY_CHANCE := 0.30
 const ENEMY_JITTER_1X1 := 85.0
 const ENEMY_JITTER_MULTI := 60.0
 
+const HEALTH_VIAL_SCENE = preload("res://objects/health_vial.tscn")
+const MIN_VIALS_PER_LEVEL: int = 1
+const MAX_VIALS_PER_LEVEL: int = 3
+
 const ROOM_PATHS_LVL1 = {
 	"start": "res://lvl1_scenes/lvl_1_start_room.tscn",
 	"boss": "res://lvl1_scenes/lvl_1_pt_1_boss_room.tscn",
@@ -1061,6 +1065,7 @@ func generate_internal() -> void:
 	_move_player_to_start()
 	await _build_navmesh() # bake a navmesh from placed rooms so enemy pathfinding works
 	_spawn_room_triggers() # spawn area2ds to detect player entrance
+	_spawn_health_vials() # spawn health vials
 	Signals.Dungeon_Gen_Progress.emit(7, 7)
 	await get_tree().process_frame
 	
@@ -1136,3 +1141,34 @@ func _spawn_room_triggers() -> void: # spawn area2ds in each room after generati
 		# Area2D position is relative to inst's global_position (which is the room center)
 		# so offset back to center of the room footprint
 		area.position = Vector2.ZERO
+
+func _spawn_health_vials() -> void: # Note: I used Claude SOnnet 4.6 to help generate this function. I edited its code and commented as appropriate.
+	# exclude "special" rooms like the start room, boss room, empty room
+	var excluded = ["start", "boss", "empty", "mountain_wall"]
+	var eligible_roots: Array = []
+	var seen_roots: Dictionary = {}
+	
+	for cell in grid:
+		var data = grid[cell]
+		if data["root_cell"] != cell:
+			continue
+		if data["room_id"] in excluded:
+			continue
+		eligible_roots.append(cell)
+		
+	eligible_roots.shuffle()
+	var count = mini(randi_range(MIN_VIALS_PER_LEVEL, MAX_VIALS_PER_LEVEL), eligible_roots.size())
+
+	for i in count:
+		var root_cell: Vector2i = eligible_roots[i]
+		var inst = grid[root_cell]["instance"]
+		var sz: Vector2i = inst.room_size_cells
+		var vial = HEALTH_VIAL_SCENE.instantiate()
+		inst.add_child(vial)
+		# keep padding between walls and vial, but randomize specific position in room
+		var half_x = (sz.x * 320.0) * 0.5 - 40.0
+		var half_y = (sz.y * 320.0) * 0.5 - 40.0
+		vial.position = Vector2(
+			randf_range(-half_x, half_x),
+			randf_range(-half_y, half_y)
+		)
