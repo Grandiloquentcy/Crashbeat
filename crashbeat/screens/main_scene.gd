@@ -13,7 +13,6 @@ const LOADING_SCREEN_SCENE = preload("res://ui/loading_screen.tscn")
 @onready var _dungeon_gen = $DungeonGenerator
 
 func _ready():
-	#SaveManager.load_save()
 	var players = get_tree().get_nodes_in_group("player")
 	if players.size() > 0:
 		players[0].current_health = PlayerStats.current_health
@@ -32,9 +31,9 @@ func _ready():
 	await get_tree().process_frame
 	
 	# load in save data as needed
+	PlayerStats.reset()
 	var data = SaveManager.load_save()
 	if data.is_empty():
-		PlayerStats.reset() # fresh run, meaning we should clear leftover upgrades if they exist
 		await _dungeon_gen.generate()
 	else:
 		_dungeon_gen.set_level(data["level"])

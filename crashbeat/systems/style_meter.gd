@@ -90,7 +90,6 @@ signal combo_kill()
 func _ready() -> void:
 	Signals.Enemy_Killed.connect(_on_enemy_killed)
 	Signals.Player_Dodged.connect(_on_player_dodged)
-	_dprint("StyleMeter ready.")
 
 
 func _process(delta: float) -> void:
@@ -120,15 +119,12 @@ func _get_threshold(rank_index: int) -> float:
 # --- Public API: small per-hit gains ---
 
 func add_on_beat_hit() -> void:
-	_dprint("[STYLE] On-beat hit (+%.0f)" % SCORE_ON_BEAT_HIT)
 	_add_score(SCORE_ON_BEAT_HIT)
 
 func add_off_beat_hit() -> void:
-	_dprint("[STYLE] Off-beat hit (+%.0f)" % SCORE_OFF_BEAT_HIT)
 	_add_score(SCORE_OFF_BEAT_HIT)
 
 func add_combo_step() -> void:
-	_dprint("[STYLE] Combo step (+%.0f)" % SCORE_COMBO_STEP)
 	_add_score(SCORE_COMBO_STEP)
 
 
@@ -166,19 +162,16 @@ func on_attack_missed() -> void:
 	# Locked In: no style loss
 	if PlayerStats.has_locked_in:
 		return
-	_dprint("[STYLE] PENALTY: Attack missed — dropping %d rank(s)" % PENALTY_MISS_ATTACK)
 	_drop_ranks(PENALTY_MISS_ATTACK)
 
 func on_combo_broken() -> void:
 	if PlayerStats.has_locked_in:
 		return
-	_dprint("[STYLE] PENALTY: Combo broken — dropping %d rank(s)" % PENALTY_MISS_COMBO)
 	_drop_ranks(PENALTY_MISS_COMBO)
 
 func on_player_damaged() -> void:
 	if PlayerStats.has_locked_in:
 		return
-	_dprint("[STYLE] PENALTY: Player damaged — dropping %d rank(s)" % PENALTY_TAKE_DAMAGE)
 	_drop_ranks(PENALTY_TAKE_DAMAGE)
 
 
@@ -195,7 +188,6 @@ func get_rank_name() -> String:
 	return RANK_NAMES[current_rank]
 
 func reset() -> void:
-	_dprint("[STYLE] Reset")
 	_set_score(0.0)
 	_multikill_count = 0
 	_multikill_timer = 0.0
@@ -207,8 +199,7 @@ func _on_enemy_killed(enemy: Node, damage_overkill: float, attacker_position: Ve
 	var enemy_name: String = "<freed>"
 	if is_instance_valid(enemy):
 		enemy_name = enemy.name
-	_dprint("[STYLE] Enemy_Killed: enemy=%s overkill=%.1f source=%s" % [enemy_name, damage_overkill, kill_source])
-
+	
 	award_kill()
 
 	if damage_overkill >= OVERKILL_EXCESS_THRESHOLD:
@@ -216,7 +207,6 @@ func _on_enemy_killed(enemy: Node, damage_overkill: float, attacker_position: Ve
 
 	if enemy != null and enemy is Node2D:
 		var dist: float = (enemy as Node2D).global_position.distance_to(attacker_position)
-		_dprint("[STYLE] Kill distance: %.1f px (threshold %.1f)" % [dist, LONG_DISTANCE_THRESHOLD])
 		if dist >= LONG_DISTANCE_THRESHOLD:
 			award_long_distance()
 
@@ -229,10 +219,8 @@ func _on_enemy_killed(enemy: Node, damage_overkill: float, attacker_position: Ve
 
 	_multikill_count += 1
 	_multikill_timer = MULTIKILL_WINDOW
-	_dprint("[STYLE] Multi-kill chain: %d (timer reset)" % _multikill_count)
-
+	
 func _on_player_dodged() -> void:
-	_dprint("[STYLE] Player_Dodged received")
 	award_dodge()
 
 func _resolve_multikill() -> void:
@@ -256,7 +244,6 @@ func _award_bonus(bonus_name: String, points: float) -> void:
 	# Flatline: all style bonuses ×2
 	if PlayerStats.has_flatline:
 		points *= 2.0
-	_dprint("[STYLE] BONUS: %s (+%.0f)" % [bonus_name, points])
 	_add_score(points)
 	bonus_triggered.emit(bonus_name, points)
 
@@ -294,10 +281,8 @@ func _set_score(new_score: float) -> void:
 		var old_rank: int = current_rank
 		current_rank = new_rank
 		if new_rank > old_rank:
-			_dprint("[STYLE] RANK UP: %s -> %s" % [RANK_NAMES[old_rank], RANK_NAMES[new_rank]])
 			rank_increased.emit(new_rank, RANK_NAMES[new_rank])
 		else:
-			_dprint("[STYLE] RANK DOWN: %s -> %s" % [RANK_NAMES[old_rank], RANK_NAMES[new_rank]])
 			rank_decreased.emit(new_rank, RANK_NAMES[new_rank])
 
 	style_changed.emit(score, current_rank, RANK_NAMES[current_rank])
@@ -311,7 +296,3 @@ func _calculate_rank(s: float) -> int:
 		else:
 			break
 	return r
-
-func _dprint(msg: String) -> void:
-	if DEBUG_PRINTS:
-		print(msg)

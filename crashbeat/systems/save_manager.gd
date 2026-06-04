@@ -36,6 +36,7 @@ func load_save() -> Dictionary:
 	PlayerStats.currency = config.get_value("player", "currency", 0)
 	PlayerStats.current_health = config.get_value("player", "current_health", PlayerStats.max_health)
 	_load_upgrades(config) # load upgrades before returning to save
+	Signals.Currency_Changed.emit(PlayerStats.currency)
 	# load in player position
 	var player = Engine.get_main_loop().get_nodes_in_group("player")
 	return {
@@ -74,6 +75,7 @@ func _save_upgrades(config: ConfigFile) -> void:
 		"dash_speed": PlayerStats.dash_speed,
 		"dash_duration": PlayerStats.dash_duration,
 		"dash_cooldown": PlayerStats.dash_cooldown,
+		"currency": PlayerStats.currency,
 		"sword_damage_success": PlayerStats.sword_damage_success,
 		"sword_damage_failure": PlayerStats.sword_damage_failure,
 		"spear_damage_success": PlayerStats.spear_damage_success,
@@ -136,6 +138,7 @@ func _load_upgrades(config: ConfigFile) -> void:
 	PlayerStats.dash_speed = upgrade_data.get("dash_speed", 650.0)
 	PlayerStats.dash_duration = upgrade_data.get("dash_duration", 0.15)
 	PlayerStats.dash_cooldown = upgrade_data.get("dash_cooldown", 0.5)
+	PlayerStats.currency = upgrade_data.get("currency", 0)
 	PlayerStats.sword_damage_success = upgrade_data.get("sword_damage_success", 10.0)
 	PlayerStats.sword_damage_failure = upgrade_data.get("sword_damage_failure", 5.0)
 	PlayerStats.spear_damage_success = upgrade_data.get("spear_damage_success", 20.0)
