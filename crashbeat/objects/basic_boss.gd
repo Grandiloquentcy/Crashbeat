@@ -41,7 +41,7 @@ const FAST_BULLET = preload("res://objects/sniper_bullet.tscn")
 
 func _ready() -> void:
 	var shape = detection.get_node("CollisionShape2D").shape
-	shape.radius = 600.0
+	shape.radius = 300.0
 	detection.body_entered.connect(_on_player_entered)
 
 func _physics_process(delta: float) -> void:

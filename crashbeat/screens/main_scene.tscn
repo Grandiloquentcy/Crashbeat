@@ -30,8 +30,9 @@
 [ext_resource type="Script" uid="uid://b26j3q574pejd" path="res://objects/dungeon_generator.gd" id="31_dgen"]
 [ext_resource type="PackedScene" uid="uid://bgf0qdr14skx3" path="res://objects/enemies/ra.tscn" id="31_g3us1"]
 [ext_resource type="PackedScene" uid="uid://bqrd86wm773en" path="res://objects/enemies/tomb.tscn" id="31_hcoxo"]
-[ext_resource type="PackedScene" path="res://objects/upgrade_item2.tscn" id="32_g3us1"]
+[ext_resource type="PackedScene" uid="uid://b70v2ps81u1a5" path="res://objects/upgrade_item2.tscn" id="32_g3us1"]
 [ext_resource type="PackedScene" path="res://ui/loading_screen.tscn" id="32_lscr"]
+[ext_resource type="PackedScene" uid="uid://cxcpm6ew7xk5d" path="res://objects/enemies/snake.tscn" id="33_6qadq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wajwy"]
 texture = ExtResource("2_wuhwf")
@@ -4233,3 +4234,6 @@ position = Vector2(180, -369)
 
 [node name="UpgradeItem3" parent="." unique_id=1635510094 instance=ExtResource("22_csi2k")]
 position = Vector2(362, -365)
+
+[node name="Snake" parent="." unique_id=1701492801 instance=ExtResource("33_6qadq")]
+position = Vector2(-4263, 690)

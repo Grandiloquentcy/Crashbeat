@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cc1c8nhyaong6"]
 
-[ext_resource type="Script" uid="uid://dkke1si0lb38w" path="res://statue.gd" id="1_6ysn4"]
+[ext_resource type="Script" uid="uid://dkke1si0lb38w" path="res://objects/enemies/statue.gd" id="1_6ysn4"]
 [ext_resource type="Texture2D" uid="uid://cy6xos60fxgyr" path="res://art/statue.png" id="2_atq3m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsf2o"]

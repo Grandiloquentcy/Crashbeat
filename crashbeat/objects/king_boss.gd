@@ -70,7 +70,7 @@ var state = State.IDLE
 
 func _ready() -> void:
 	var shape = detection.get_node("CollisionShape2D").shape
-	shape.radius = 900.0
+	shape.radius = 300.0
 	detection.body_entered.connect(_on_player_entered)
 	Signals.Player_Died.connect(_on_player_died)
 
