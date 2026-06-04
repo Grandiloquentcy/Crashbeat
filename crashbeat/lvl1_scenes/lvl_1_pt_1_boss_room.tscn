@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://7gfmmdj3quca" path="res://art/lvl1pt1_tilemap.png" id="1_vhy47"]
 [ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="2_droom"]
 [ext_resource type="PackedScene" uid="uid://se1ucw18cf1d" path="res://objects/med_boss_spawner.tscn" id="3_emeh2"]
+[ext_resource type="PackedScene" uid="uid://b07nhhdh6x0xu" path="res://objects/upgrade_item.tscn" id="4_sfnhw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ec35u"]
 texture = ExtResource("1_vhy47")
@@ -5734,3 +5735,6 @@ tile_set = SubResource("TileSet_kpnp1")
 position = Vector2(-320, 0)
 
 [node name="MedBossSpawner" parent="." unique_id=1680956664 instance=ExtResource("3_emeh2")]
+
+[node name="UpgradeItem" parent="." unique_id=1736094596 instance=ExtResource("4_sfnhw")]
+position = Vector2(-241, -55)

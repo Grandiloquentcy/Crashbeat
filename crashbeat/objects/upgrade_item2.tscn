@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b70v2ps81u1a5"]
+[gd_scene format=3 uid="uid://c0drjxc1den1u"]
 
 [ext_resource type="Script" uid="uid://bmqnbacptr3u4" path="res://objects/upgrade_item2.gd" id="1_smopi"]
 [ext_resource type="Texture2D" uid="uid://doaleju57af1c" path="res://art/12.png" id="2_mkckq"]
