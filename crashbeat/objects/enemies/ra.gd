@@ -96,7 +96,10 @@ const CURRENCY_SCENE = preload("res://objects/currency.tscn")
 func _ready() -> void:
 	add_to_group("enemies")
 	var shape = detection.get_node("CollisionShape2D").shape
-	shape.radius = 600.0
+	# Ra is scaled 0.6, so this radius is multiplied by 0.6 in world space.
+	# 250 * 0.6 = 150 effective units, matching the snake boss so the fight only
+	# triggers once the player is inside the boss room (not on level load).
+	shape.radius = 250.0
 	detection.body_entered.connect(_on_player_entered)
 	Signals.Player_Died.connect(_on_player_died)
 

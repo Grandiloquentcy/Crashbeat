@@ -21,6 +21,14 @@ var move_speed: float = 30.0
 var charge_speed: float = 50.0
 var steer_speed: float = 3.0
 
+# --- arena confinement ---
+# Captured from the spawn point in _ready (which is the boss room center).
+# The boss head is clamped to stay this many units inside the room center on
+# each axis. A 2x2 room reaches ~320 from center, so this keeps it just inside
+# the walls.
+var _arena_center: Vector2 = Vector2.ZERO
+@export var arena_half_extent: float = 260.0
+
 var head_contact_damage: float = 5.0
 var body_contact_damage: float = 2.0
 
@@ -60,9 +68,13 @@ func _ready() -> void:
 	add_to_group("enemies")
 
 	var shape = detection.get_node("CollisionShape2D").shape
-	shape.radius = 300.0
+	shape.radius = 150.0
 	detection.body_entered.connect(_on_player_entered)
 	Signals.Player_Died.connect(_on_player_died)
+
+	# Lock the arena to the spawn point (room center) so the snake can't roam
+	# out of the boss room while chasing the player.
+	_arena_center = global_position
 
 	_path_history.append(global_position)
 
@@ -140,10 +152,18 @@ func _physics_process(delta: float) -> void:
 			move_and_slide()
 
 	if state != State.IDLE:
+		_clamp_to_arena()
 		_record_path()
 		_update_segments()
 
 	queue_redraw()
+
+# Keep the snake head just inside the boss room bounds.
+func _clamp_to_arena() -> void:
+	global_position = Vector2(
+		clampf(global_position.x, _arena_center.x - arena_half_extent, _arena_center.x + arena_half_extent),
+		clampf(global_position.y, _arena_center.y - arena_half_extent, _arena_center.y + arena_half_extent)
+	)
 
 # ---------- cutscene ----------
 
@@ -169,6 +189,10 @@ func _process_circling(delta: float) -> void:
 	_circle_angle += delta * 0.8
 	var circle_radius = 400.0
 	var target_pos = player.global_position + Vector2(cos(_circle_angle), sin(_circle_angle)) * circle_radius
+	# Keep the steering target inside the arena so the snake circles within the
+	# room instead of grinding against the walls trying to reach an outside point.
+	target_pos.x = clampf(target_pos.x, _arena_center.x - arena_half_extent, _arena_center.x + arena_half_extent)
+	target_pos.y = clampf(target_pos.y, _arena_center.y - arena_half_extent, _arena_center.y + arena_half_extent)
 
 	var direction_to_target = global_position.direction_to(target_pos)
 	var desired_rotation = direction_to_target.angle() + sin(_slither_time * 6.0) * 0.4
