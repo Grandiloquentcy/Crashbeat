@@ -13010,6 +13010,7 @@ tile_map_data = PackedByteArray("AADx/wAABQAGAHsAAADx/wEABQAGAHwAAADx/wIABQAGAH0
 tile_set = SubResource("TileSet_ioguh")
 
 [node name="Ysort" type="TileMapLayer" parent="." unique_id=189540713]
+texture_filter = 1
 
 [node name="Label" type="Label" parent="." unique_id=171374215]
 offset_left = -480.0

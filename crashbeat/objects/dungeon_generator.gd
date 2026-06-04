@@ -17,6 +17,14 @@ const PATH_PRIMARY_WEIGHT: int = 8
 const PATH_SECONDARY_WEIGHT: int = 1
 const PATH_NOISE_CHANCE: float = 0.08
 
+const ENEMY_PATHS_LVL1 := ["res://objects/enemies/lowknight.tscn", "res://objects/enemies/medknight.tscn", "res://objects/enemies/highknight.tscn", "res://objects/enemies/ballista.tscn", "res://objects/enemies/catapult.tscn"]
+# Egypt-themed roaming set. snake/ra/scribe/tomb/scarab_swarm_spawner intentionally excluded (boss/special/stationary) — add here to opt in.
+const ENEMY_PATHS_LVL2 := ["res://objects/enemies/jackal.tscn", "res://objects/enemies/scarab.tscn", "res://objects/enemies/statue.tscn"]
+const ENEMY_PATHS_LVL3 := ["res://objects/enemies/lowknight.tscn", "res://objects/enemies/medknight.tscn", "res://objects/enemies/highknight.tscn"]
+const BASIC_ROOM_ENEMY_CHANCE := 0.30
+const ENEMY_JITTER_1X1 := 85.0
+const ENEMY_JITTER_MULTI := 60.0
+
 const ROOM_PATHS_LVL1 = {
 	"start": "res://lvl1_scenes/lvl_1_start_room.tscn",
 	"boss": "res://lvl1_scenes/lvl_1_pt_1_boss_room.tscn",
@@ -170,12 +178,73 @@ func _get_room_paths() -> Dictionary:
 	return ROOM_PATHS_LVL1
 
 
+func _get_enemy_paths() -> Array:
+	if level == 2:
+		return ENEMY_PATHS_LVL2
+	elif level == 3:
+		return ENEMY_PATHS_LVL3
+	return ENEMY_PATHS_LVL1
+
+
 # Lazily load (and cache) the PackedScene for a room id in the current level.
 func _get_room_scene(room_id: String) -> PackedScene:
 	var path: String = _get_room_paths()[room_id]
 	if not _scene_cache.has(path):
 		_scene_cache[path] = load(path)
 	return _scene_cache[path]
+
+
+# Lazily load (and cache) a knight enemy PackedScene by path.
+func _get_enemy_scene(path: String) -> PackedScene:
+	if not _scene_cache.has(path):
+		_scene_cache[path] = load(path)
+	return _scene_cache[path]
+
+
+# Spawn enemies from the current level's pool inside a room instance, frozen until the player enters.
+# Returns the array of spawned enemy nodes.
+func _spawn_room_enemies(inst, sz, root_cell) -> Array:
+	var spawned: Array = []
+	var pool: Array = _get_enemy_paths()
+	var cell_count: int = sz.x * sz.y
+	var count: int = 0
+	if cell_count == 1:
+		if randf() >= BASIC_ROOM_ENEMY_CHANCE:
+			return []
+		count = randi_range(1, 2)
+	elif cell_count == 2:
+		count = randi_range(3, 4)
+	elif cell_count == 4:
+		count = randi_range(4, 6)
+	else:
+		return []
+
+	for i in count:
+		var path: String = pool[randi() % pool.size()]
+		var enemy = _get_enemy_scene(path).instantiate()
+		inst.add_child(enemy)
+		enemy.add_to_group("enemies")
+		if cell_count == 1:
+			enemy.global_position = inst.global_position + Vector2(
+				randf_range(-ENEMY_JITTER_1X1, ENEMY_JITTER_1X1),
+				randf_range(-ENEMY_JITTER_1X1, ENEMY_JITTER_1X1)
+			)
+		else:
+			var ci = i % cell_count
+			var cx = ci % sz.x
+			var cy = ci / sz.x
+			var local_offset = Vector2(
+				(cx - (sz.x - 1) / 2.0) * CELL_SIZE,
+				(cy - (sz.y - 1) / 2.0) * CELL_SIZE
+			)
+			enemy.global_position = inst.global_position + local_offset + Vector2(
+				randf_range(-ENEMY_JITTER_MULTI, ENEMY_JITTER_MULTI),
+				randf_range(-ENEMY_JITTER_MULTI, ENEMY_JITTER_MULTI)
+			)
+		# Freeze AFTER add_child so the enemy's _ready has already run.
+		enemy.set_physics_process(false)
+		spawned.append(enemy)
+	return spawned
 
 
 func _unique_ids_for_level() -> Array:
@@ -990,10 +1059,45 @@ func generate_internal() -> void:
 
 	# Phase 6: Move player to start (final placement after the full layout exists)
 	_move_player_to_start()
+	await _build_navmesh() # bake a navmesh from placed rooms so enemy pathfinding works
 	_spawn_room_triggers() # spawn area2ds to detect player entrance
 	Signals.Dungeon_Gen_Progress.emit(7, 7)
 	await get_tree().process_frame
 	
+# Build a NavigationPolygon from the placed-room rectangles and assign it to nav_region.
+# Each room rect is expanded outward by a margin so adjacent rooms overlap and the baker
+# unions them into one connected mesh. World points are converted to region-local with
+# nav_region.to_local() because DungeonTileMap (the region's parent) is offset and 2x scaled.
+func _build_navmesh() -> void:
+	if nav_region == null:
+		return
+	var nav_poly := NavigationPolygon.new()
+	var source := NavigationMeshSourceGeometryData2D.new()
+	var margin := 12.0  # expand each rect so adjacent rooms overlap and union into one mesh
+	for cell in grid:
+		var data = grid[cell]
+		if data["root_cell"] != cell:
+			continue
+		if data["room_id"] == "empty" or data["room_id"] == "mountain_wall":
+			continue
+		var inst = data["instance"]
+		var sz: Vector2i = inst.room_size_cells
+		var center: Vector2 = inst.global_position
+		var half := Vector2(sz.x * CELL_SIZE, sz.y * CELL_SIZE) * 0.5
+		var wtl: Vector2 = center - half - Vector2(margin, margin)
+		var wbr: Vector2 = center + half + Vector2(margin, margin)
+		var p0 := nav_region.to_local(Vector2(wtl.x, wtl.y))
+		var p1 := nav_region.to_local(Vector2(wbr.x, wtl.y))
+		var p2 := nav_region.to_local(Vector2(wbr.x, wbr.y))
+		var p3 := nav_region.to_local(Vector2(wtl.x, wbr.y))
+		source.add_traversable_outline(PackedVector2Array([p0, p1, p2, p3]))
+	nav_poly.agent_radius = 0.0
+	nav_poly.cell_size = 1.0
+	NavigationServer2D.bake_from_source_geometry_data(nav_poly, source)
+	nav_region.navigation_polygon = nav_poly
+	await get_tree().physics_frame
+
+
 func _spawn_room_triggers() -> void: # spawn area2ds in each room after generation to detect when player enters them
 	# I generated this function with Claude Sonnet 4.6
 	for cell in grid:
@@ -1006,6 +1110,11 @@ func _spawn_room_triggers() -> void: # spawn area2ds in each room after generati
 		var inst = data["instance"]
 		var sz: Vector2i = inst.room_size_cells
 
+		var room_enemies: Array = []
+		if data["room_id"] != "start" and data["room_id"] != "boss":
+			room_enemies = _spawn_room_enemies(inst, sz, cell)
+		var activated := [false]
+
 		var area = Area2D.new()
 		var shape = CollisionShape2D.new()
 		var rect = RectangleShape2D.new()
@@ -1013,8 +1122,15 @@ func _spawn_room_triggers() -> void: # spawn area2ds in each room after generati
 		shape.shape = rect
 		area.add_child(shape)
 		area.body_entered.connect(func(body):
-			if body.is_in_group("player"):
-				SaveManager.save(self) 
+			if not body.is_in_group("player"):
+				return
+			SaveManager.save(self)
+			if activated[0]:
+				return
+			activated[0] = true
+			for e in room_enemies:
+				if is_instance_valid(e):
+					e.set_physics_process(true)
 		)
 		inst.add_child(area)
 		# Area2D position is relative to inst's global_position (which is the room center)

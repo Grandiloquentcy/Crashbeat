@@ -44,7 +44,7 @@ height = 328.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_rn0mr"]
 radius = 640.01953
 
-[node name="medknight" type="CharacterBody2D" unique_id=1975117950]
+[node name="medknight" type="CharacterBody2D" unique_id=1975117950 groups=["enemies"]]
 scale = Vector2(0.13, 0.13)
 collision_layer = 2
 script = ExtResource("1_7nsrt")
