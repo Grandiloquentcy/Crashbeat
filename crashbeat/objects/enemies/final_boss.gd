@@ -132,10 +132,7 @@ func _ready() -> void:
 
 
 func _pin_to_room() -> void:
-	if fixed_position == Vector2.ZERO:
-		fixed_position = global_position
-	global_position = fixed_position
-
+	fixed_position = global_position
 
 func _physics_process(delta: float) -> void:
 	if _is_dying or player == null:
