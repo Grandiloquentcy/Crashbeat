@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bgf0qdr14skx3"]
 
-[ext_resource type="Script" uid="uid://cenbyd6c4hdx2" path="res://ra.gd" id="1_yt2jx"]
+[ext_resource type="Script" uid="uid://cenbyd6c4hdx2" path="res://objects/enemies/ra.gd" id="1_yt2jx"]
 [ext_resource type="Texture2D" uid="uid://ydaslarovt3c" path="res://art/sun-1.png (3).png" id="2_oxao5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eks3n"]

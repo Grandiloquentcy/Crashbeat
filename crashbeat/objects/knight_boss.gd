@@ -62,7 +62,7 @@ const CONE_EXPLOSION = preload("res://objects/cone_explosion.tscn")
 
 func _ready() -> void:
 	var shape = detection.get_node("CollisionShape2D").shape
-	shape.radius = 800.0
+	shape.radius = 300.0
 	detection.body_entered.connect(_on_player_entered)
 	body_detector.body_entered.connect(_on_body_contact)
 	sprite.flip_h = true

@@ -2,8 +2,8 @@ extends Node2D
 
 # which bosses to pick from — add or remove paths here as needed
 var boss_scenes: Array = [
-	preload("res://objects/knight_boss.tscn"),
-	preload("res://objects/king_boss.tscn")
+	preload("res://objects/king_boss.tscn"),
+	preload("res://objects/knight_boss.tscn")
 ]
 
 func _ready() -> void:

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cxcpm6ew7xk5d"]
+
+[ext_resource type="Script" uid="uid://b8670aikr33th" path="res://objects/enemies/snake.gd" id="1_5uwvq"]
+[ext_resource type="Texture2D" uid="uid://h34le8xotics" path="res://art/snake.png" id="2_1thye"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_56wr4"]
+size = Vector2(38, 44)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5uwvq"]
+radius = 170.5755
+
+[node name="Snake" type="CharacterBody2D" unique_id=1701492801]
+script = ExtResource("1_5uwvq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=506802828]
+texture = ExtResource("2_1thye")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=758900439 groups=["enemies"]]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_56wr4")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=493518438]
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1779578028]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=916987140]
+shape = SubResource("CircleShape2D_5uwvq")
