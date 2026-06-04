@@ -56,7 +56,11 @@ func _do_chase() -> void:
 		velocity = Vector2.ZERO
 		_start_windup()
 	else:
-		nav_agent.target_position = player.global_position
+		# Clamp the target onto the navmesh. Feeding target_position an off-mesh point
+		# (player behind a wall / in an unreachable region) makes the path query fail
+		# with "is_reachable == false" and spam errors every physics frame.
+		var nav_map: RID = nav_agent.get_navigation_map()
+		nav_agent.target_position = NavigationServer2D.map_get_closest_point(nav_map, player.global_position)
 		if not nav_agent.is_navigation_finished():
 			var next = nav_agent.get_next_path_position()
 			velocity = (next - global_position).normalized() * speed

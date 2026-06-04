@@ -78,7 +78,14 @@ func _input(event):
 func _on_boss_defeated(_boss: Node, boss_position: Vector2) -> void:
 	if _dungeon_gen.level >= 3:
 		return
-	# Guard against multiple portals
+	# Boss death fires from inside a physics contact callback (a hitbox body_entered),
+	# so the physics server is mid-flush. Adding the portal's Area2D now throws
+	# "Can't change this state while flushing queries" — defer it to after the flush.
+	_spawn_boss_portal.call_deferred(boss_position)
+
+
+func _spawn_boss_portal(boss_position: Vector2) -> void:
+	# Guard against multiple portals (also covers two defeat signals queued same frame).
 	for c in get_children():
 		if c.scene_file_path == PORTAL_SCENE.resource_path:
 			return

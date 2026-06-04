@@ -108,7 +108,6 @@ const CURRENCY_SCENE: PackedScene = preload("res://objects/currency.tscn")
 
 func _ready() -> void:
 	add_to_group("enemies")
-	global_position = fixed_position
 
 	# Safely configure detection area and connect trigger signal
 	if detection:
@@ -117,12 +116,25 @@ func _ready() -> void:
 			collision_shape.shape.radius = 1200.0
 		else:
 			push_warning("FinalBoss: DetectionArea is missing a CollisionShape2D with a CircleShape2D!")
-			
+
 		detection.body_entered.connect(_on_player_entered)
 	else:
 		push_error("FinalBoss: 'DetectionArea' node not found in scene tree!")
 
 	Signals.Player_Died.connect(_on_player_died)
+
+	# The dungeon generator adds our room to the tree (firing this _ready) and only
+	# then positions it, so global_position isn't final here. Defer pinning until the
+	# room is placed; otherwise the default fixed_position (zero) snaps the boss onto
+	# world origin — right by the start room — and the fight triggers the moment the
+	# level loads.
+	_pin_to_room.call_deferred()
+
+
+func _pin_to_room() -> void:
+	if fixed_position == Vector2.ZERO:
+		fixed_position = global_position
+	global_position = fixed_position
 
 
 func _physics_process(delta: float) -> void:
