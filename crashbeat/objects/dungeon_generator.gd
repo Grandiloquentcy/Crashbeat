@@ -1113,12 +1113,33 @@ func _spawn_room_triggers() -> void: # spawn area2ds in each room after generati
 		var room_enemies: Array = []
 		if data["room_id"] != "start" and data["room_id"] != "boss":
 			room_enemies = _spawn_room_enemies(inst, sz, cell)
+
+		# Door-walls baked into the room scene under a "DoorWalls" node. Hand them
+		# to a lock that seals on entry and opens when the room is cleared (or, for
+		# the boss room, when the boss fight ends).
+		var lock: RoomLock = null
+		var door_walls_node = inst.get_node_or_null("DoorWalls")
+		if door_walls_node != null and door_walls_node.get_child_count() > 0:
+			var door_walls: Array = door_walls_node.get_children()
+			lock = RoomLock.new()
+			inst.add_child(lock)
+			if data["room_id"] == "boss":
+				lock.setup_boss(door_walls)
+			else:
+				lock.setup(room_enemies, door_walls)
+
 		var activated := [false]
 
 		var area = Area2D.new()
 		var shape = CollisionShape2D.new()
 		var rect = RectangleShape2D.new()
-		rect.size = Vector2(sz.x * CELL_SIZE, sz.y * CELL_SIZE)
+		# Inset from the room edges so the lock fires once the player is past the
+		# doorways, letting the doors close behind them rather than on top of them.
+		var lock_margin := 80.0
+		rect.size = Vector2(
+			max(sz.x * CELL_SIZE - 2.0 * lock_margin, CELL_SIZE * 0.5),
+			max(sz.y * CELL_SIZE - 2.0 * lock_margin, CELL_SIZE * 0.5)
+		)
 		shape.shape = rect
 		area.add_child(shape)
 		area.body_entered.connect(func(body):
@@ -1128,6 +1149,8 @@ func _spawn_room_triggers() -> void: # spawn area2ds in each room after generati
 			if activated[0]:
 				return
 			activated[0] = true
+			if lock != null:
+				lock.lock()
 			for e in room_enemies:
 				if is_instance_valid(e):
 					e.set_physics_process(true)

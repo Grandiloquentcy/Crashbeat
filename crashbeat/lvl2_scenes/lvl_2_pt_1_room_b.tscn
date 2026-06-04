@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://7gfmmdj3quca" path="res://art/lvl1pt1_tilemap.png" id="1_8mn75"]
 [ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="2_droom"]
 [ext_resource type="Texture2D" uid="uid://cki6jqqyrtw1d" path="res://art/The Roguelike 1-15-17 Alpha.png" id="3_dw3ln"]
+[ext_resource type="PackedScene" path="res://lvl2_scenes/lvl2_door_wall_we.tscn" id="100_dwwe"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c3v5s"]
 texture = ExtResource("1_8mn75")
@@ -8261,6 +8262,16 @@ texture_filter = 1
 scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_kpnp1")
 
+
+[node name="DoorWalls" type="Node2D" parent="."]
+
+[node name="DoorEast" parent="DoorWalls" instance=ExtResource("100_dwwe")]
+position = Vector2(160, 0)
+visible = false
+
+[node name="DoorWest" parent="DoorWalls" instance=ExtResource("100_dwwe")]
+position = Vector2(-160, 0)
+visible = false
 [node name="Walls" type="TileMapLayer" parent="." unique_id=1031949545]
 texture_filter = 1
 scale = Vector2(2, 2)

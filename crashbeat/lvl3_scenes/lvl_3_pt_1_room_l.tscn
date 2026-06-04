@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_droom"]
 [ext_resource type="Texture2D" uid="uid://7gfmmdj3quca" path="res://art/lvl1pt1_tilemap.png" id="2_5pgsn"]
 [ext_resource type="Texture2D" uid="uid://cki6jqqyrtw1d" path="res://art/The Roguelike 1-15-17 Alpha.png" id="3_jbir1"]
+[ext_resource type="PackedScene" uid="uid://b6m6k75krce01" path="res://lvl3_scenes/lvl3_door_wall_we.tscn" id="100_dwwe"]
+[ext_resource type="PackedScene" uid="uid://bgu28430d87ut" path="res://lvl3_scenes/lvl3_door_wall_ns.tscn" id="101_dwns"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lv2y2"]
 texture = ExtResource("2_5pgsn")
@@ -8296,6 +8298,28 @@ tile_set = SubResource("TileSet_sm2e7")
 texture_filter = 1
 scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_sm2e7")
+
+[node name="DoorWalls" type="Node2D" parent="." unique_id=329998413]
+
+[node name="DoorNorth" parent="DoorWalls" unique_id=617931596 instance=ExtResource("101_dwns")]
+visible = false
+position = Vector2(0, -320)
+
+[node name="DoorSouth" parent="DoorWalls" unique_id=1025300202 instance=ExtResource("101_dwns")]
+visible = false
+position = Vector2(0, 320)
+
+[node name="DoorEast" parent="DoorWalls" unique_id=1370998988 instance=ExtResource("100_dwwe")]
+position = Vector2(153, -164)
+
+[node name="DoorEast2" parent="DoorWalls" unique_id=881159377 instance=ExtResource("100_dwwe")]
+position = Vector2(148, 160)
+
+[node name="DoorWest2" parent="DoorWalls" unique_id=1405814685 instance=ExtResource("100_dwwe")]
+position = Vector2(-154, 155)
+
+[node name="DoorWest" parent="DoorWalls" unique_id=959590235 instance=ExtResource("100_dwwe")]
+position = Vector2(-154, -166)
 
 [node name="Walls" type="TileMapLayer" parent="." unique_id=997571022]
 texture_filter = 1

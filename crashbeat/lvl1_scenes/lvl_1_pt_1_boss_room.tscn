@@ -2,7 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://7gfmmdj3quca" path="res://art/lvl1pt1_tilemap.png" id="1_vhy47"]
 [ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="2_droom"]
-[ext_resource type="PackedScene" uid="uid://se1ucw18cf1d" path="res://objects/med_boss_spawner.tscn" id="3_emeh2"]
+[ext_resource type="PackedScene" path="res://objects/med_boss_spawner.tscn" id="3_emeh2"]
+[ext_resource type="PackedScene" uid="uid://bq2mwxvhsmdjc" path="res://lvl1_scenes/lvl1_door_wall_we.tscn" id="100_dwwe"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ec35u"]
 texture = ExtResource("1_vhy47")
@@ -5708,6 +5709,14 @@ texture_filter = 1
 scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AAAGAAYAAwAJABsAAAD5/wQAAwAJABsAAAD7//r/AwAJABsAAAD8//n/AwAHABsAAAAGAPr/AwAHABsAAAAFAAUAAwAIABsAAAAEAAEAAwAIABsAAAAFAAAAAwAJABsAAAD7/wIAAwAMAAkAAAD8/wIAAwAMAAkAAAD8/wMAAwAMAAkAAAD9/wMAAwAMAAkAAAD+/wMAAwAMAAkAAAD+/wIAAwAMAAkAAAD9/wIAAwAMAAkAAAD8/wEAAwAMAAkAAAD7/wEAAwAMAAkAAAD7/wMAAwAMAAkAAAD+/wQAAwAMAAkAAAD9/wQAAwAMAAkAAAD6/wIAAwAMAAkAAAAAAPv/AwALAAkAAAAAAPz/AwALAAkAAAABAPz/AwALAAkAAAAAAP3/AwALAAkAAAABAP3/AwALAAkAAAACAP3/AwALAAkAAAACAPz/AwALAAkAAAADAPz/AwALAAkAAAACAPv/AwALAAkAAAACAPr/AwALAAkAAAABAPr/AwALAAkAAAABAPv/AwALAAkAAAD///v/AwALAAkAAAD///z/AwALAAkAAAD+//z/AwALAAkAAAAAAPr/AwALAAkAAAD//wUAAwAEAAgAAAAEAAIAAwAEAAgAAAD8//7/AwAEAAgAAAD9//v/AwAEAAgAAAADAPv/AwAEAAgAAAA=")
 tile_set = SubResource("TileSet_kpnp1")
+
+[node name="DoorWalls" type="Node2D" parent="." unique_id=2057484121]
+
+[node name="DoorWest2" parent="DoorWalls" unique_id=1468373087 instance=ExtResource("100_dwwe")]
+position = Vector2(-319, -161)
+
+[node name="DoorWest" parent="DoorWalls" unique_id=1551183897 instance=ExtResource("100_dwwe")]
+position = Vector2(-316, 158)
 
 [node name="Walls1" type="TileMapLayer" parent="." unique_id=1457236938]
 texture_filter = 1

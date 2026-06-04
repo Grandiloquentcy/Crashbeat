@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://copyvwx0yr3eh"]
 
 [ext_resource type="Script" uid="uid://b5b3xc4skpk7e" path="res://objects/dungeon_room.gd" id="1_droom"]
+[ext_resource type="PackedScene" path="res://lvl2_scenes/lvl2_door_wall_we.tscn" id="100_dwwe"]
+[ext_resource type="PackedScene" path="res://lvl2_scenes/lvl2_door_wall_ns.tscn" id="101_dwns"]
 
 [node name="UniqueDesertTown" type="Node2D"]
 script = ExtResource("1_droom")
@@ -15,6 +17,24 @@ text = "Desert Town"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+
+[node name="DoorWalls" type="Node2D" parent="."]
+
+[node name="DoorNorth" parent="DoorWalls" instance=ExtResource("101_dwns")]
+position = Vector2(0, -320)
+visible = false
+
+[node name="DoorSouth" parent="DoorWalls" instance=ExtResource("101_dwns")]
+position = Vector2(0, 320)
+visible = false
+
+[node name="DoorEast" parent="DoorWalls" instance=ExtResource("100_dwwe")]
+position = Vector2(480, 0)
+visible = false
+
+[node name="DoorWest" parent="DoorWalls" instance=ExtResource("100_dwwe")]
+position = Vector2(-480, 0)
+visible = false
 [node name="Connectors" type="Node2D" parent="."]
 
 [node name="North" type="Node2D" parent="Connectors"]
